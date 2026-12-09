@@ -83,10 +83,7 @@ def load_data(
         file_path = str(Path(file).absolute())
 
     # Ensure file_path is str for ScanDesc
-    if isinstance(file_path, int):
-        file_path_str = str(file_path)
-    else:
-        file_path_str = file_path
+    file_path_str = str(file_path) if isinstance(file_path, int) else file_path
 
     location_str = location if location is not None else ""
 

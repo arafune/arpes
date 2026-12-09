@@ -16,6 +16,7 @@ from arpes.utilities import normalize_to_spectrum
 
 if TYPE_CHECKING:
     import numpy as np
+    import sklearn
     from numpy.typing import NDArray
     from sklearn.base import BaseEstimator
 

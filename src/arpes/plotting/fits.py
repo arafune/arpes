@@ -11,9 +11,8 @@ from matplotlib.axes import Axes
 from .utils import simple_ax_grid
 
 if TYPE_CHECKING:
-    from numpy.typing import NDArray
-
     import lmfit as lf
+    from numpy.typing import NDArray
 
 __all__ = (
     "plot_fit",
