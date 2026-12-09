@@ -82,9 +82,17 @@ def load_data(
         assert isinstance(file, (str, Path))
         file_path = str(Path(file).absolute())
 
+    # Ensure file_path is str for ScanDesc
+    if isinstance(file_path, int):
+        file_path_str = str(file_path)
+    else:
+        file_path_str = file_path
+    
+    location_str = location if location is not None else ""
+
     desc: ScanDesc = {
-        "file": file_path,  # type:ignore[typeddict-item]
-        "location": location,  # type:ignore[typeddict-item]
+        "file": file_path_str,
+        "location": location_str,
     }
 
     if location is None:
