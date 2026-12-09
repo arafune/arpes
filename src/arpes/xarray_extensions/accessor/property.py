@@ -119,9 +119,9 @@ class ARPESAngleProperty[DataType]:
 
     def lookup_coord(self, name: str) -> xr.DataArray | float:
         """Return the coordinates, if not return np.nan."""
-        if name in self._obj.coords:  # type: ignore
-            return unwrap_xarray_item(self._obj.coords[name])  # type: ignore
-        self._obj.coords[name] = np.nan  # type: ignore
+        if name in self._obj.coords:  # type: ignore[attr-defined]
+            return unwrap_xarray_item(self._obj.coords[name])  # type: ignore[attr-defined]
+        self._obj.coords[name] = np.nan  # type: ignore[attr-defined]
         return np.nan
 
     @property
@@ -214,8 +214,8 @@ class ARPESPhysicalProperty[DataType]:
             Test, Consider if it should be in "S"
         """
         for option in ["sherman", "sherman_function", "SHERMAN"]:
-            if option in self._obj.attrs:  # type: ignore
-                return self._obj.attrs[option]  # type: ignore
+            if option in self._obj.attrs:  # type: ignore[attr-defined]
+                return self._obj.attrs[option]  # type: ignore[attr-defined]
         msg = "No Sherman function could be found on the data. Is this a spin dataset?"
         raise ValueError(msg)
 
@@ -253,8 +253,8 @@ class ARPESPhysicalProperty[DataType]:
             "temperature_cryotip",
         ]
         for attr in prefered_attrs:
-            if attr in self._obj.attrs:  # type: ignore
-                return self._obj.attrs[attr]  # type: ignore
+            if attr in self._obj.attrs:  # type: ignore[attr-defined]
+                return self._obj.attrs[attr]  # type: ignore[attr-defined]
         msg = "Could not read temperature off any standard attr"
         logger.debug(msg, stacklevel=2)
         return np.nan
@@ -280,7 +280,7 @@ class ARPESPhysicalProperty[DataType]:
         Todo:
             Test
         """
-        if "epu_pol" in self._obj.attrs:  # type: ignore
+        if "epu_pol" in self._obj.attrs:  # type: ignore[attr-defined]
             # merlin: TODO normalize these
             # check and complete
             try:
@@ -288,42 +288,42 @@ class ARPESPhysicalProperty[DataType]:
                     0: "p",
                     1: "rc",
                     2: "s",
-                }.get(int(self._obj.attrs["epu_pol"]), np.nan)  # type: ignore
+                }.get(int(self._obj.attrs["epu_pol"]), np.nan)  # type: ignore[attr-defined]
             except ValueError:
-                return self._obj.attrs["epu_pol"]  # type: ignore
-        if "pol" in self._obj.attrs:  # type: ignore
-            return self._obj.attrs["pol"]  # type: ignore
+                return self._obj.attrs["epu_pol"]  # type: ignore[attr-defined]
+        if "pol" in self._obj.attrs:  # type: ignore[attr-defined]
+            return self._obj.attrs["pol"]  # type: ignore[attr-defined]
         return np.nan
 
     @property
     def sample_pos(self) -> tuple[float, float, float]:
         """The sample position, x, y, and z."""
         return (
-            float(self._obj.attrs["x"]),  # type: ignore
-            float(self._obj.attrs["y"]),  # type: ignore
-            float(self._obj.attrs["z"]),  # type: ignore
+            float(self._obj.attrs["x"]),  # type: ignore[attr-defined]
+            float(self._obj.attrs["y"]),  # type: ignore[attr-defined]
+            float(self._obj.attrs["z"]),  # type: ignore[attr-defined]
         )
 
     @property
     def probe_polarization(self) -> tuple[float, float]:
         """The probe polarization of the UV/x-ray source."""
         return (
-            self._obj.attrs.get("probe_polarization_theta", np.nan),  # type: ignore
-            self._obj.attrs.get("probe_polarization_alpha", np.nan),  # type: ignore
+            self._obj.attrs.get("probe_polarization_theta", np.nan),  # type: ignore[attr-defined]
+            self._obj.attrs.get("probe_polarization_alpha", np.nan),  # type: ignore[attr-defined]
         )
 
     @property
     def pump_polarization(self) -> tuple[float, float]:
         """The pump polarization for Tr-ARPES experiments."""
         return (
-            self._obj.attrs.get("pump_polarization_theta", np.nan),  # type: ignore
-            self._obj.attrs.get("pump_polarization_alpha", np.nan),  # type: ignore
+            self._obj.attrs.get("pump_polarization_theta", np.nan),  # type: ignore[attr-defined]
+            self._obj.attrs.get("pump_polarization_alpha", np.nan),  # type: ignore[attr-defined]
         )
 
     @property
     def energy_notation(self) -> EnergyNotation:
         """The energy notation ("Binding" energy or "Final" state energy)."""
-        notation = self._obj.attrs.get("energy_notation", EnergyNotation.BINDING.value)  # type: ignore
+        notation = self._obj.attrs.get("energy_notation", EnergyNotation.BINDING.value)  # type: ignore[attr-defined]
         final_notations = {"kinetic", "kinetic energy", "final", "final state energy"}
         if notation.lower() in final_notations:
             self._obj.attrs["energy_notation"] = "Final"
@@ -353,19 +353,18 @@ class ARPESPhysicalProperty[DataType]:
         Args:
             nonlinear_order (int): order of the nonliniarity, default to 1
         """
-        if self._obj.coords["hv"].ndim != 0:  # type: ignore
+        if self._obj.coords["hv"].ndim != 0:  # type: ignore[attr-defined]
             msg = "Not implemented yet."
             raise RuntimeError(msg)
 
         energy_notation = self.energy_notation
 
-        shift = nonlinear_order * self._obj.coords["hv"]  # type: ignore
-
+        shift = nonlinear_order * self._obj.coords["hv"]  # type: ignore[attr-defined]
         if energy_notation is EnergyNotation.BINDING:
-            self._obj.coords["eV"] = self._obj.coords["eV"] + shift  # type: ignore
+            self._obj.coords["eV"] = self._obj.coords["eV"] + shift  # type: ignore[attr-defined]
             self.energy_notation = EnergyNotation.FINAL
         else:  # "Final""
-            self._obj.coords["eV"] = self._obj.coords["eV"] - shift  # type: ignore
+            self._obj.coords["eV"] = self._obj.coords["eV"] - shift  # type: ignore[attr-defined]
             self.energy_notation = EnergyNotation.BINDING
 
 

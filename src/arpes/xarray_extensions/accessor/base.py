@@ -252,9 +252,8 @@ class GenericAccessorBase[DataType]:
             stacklevel=2,
         )
         assert isinstance(self._obj, xr.DataArray | xr.Dataset)
-        assert len(self._obj.dims) == 1  # type: ignore
-
-        dim = self._obj.dims[0]  # type: ignore
+        assert len(self._obj.dims) == 1  # type: ignore[attr-defined]
+        dim = self._obj.dims[0]  # type: ignore[attr-defined]
         if as_coordinate_name is None:
             as_coordinate_name = str(dim)
 
@@ -278,13 +277,12 @@ class GenericAccessorBase[DataType]:
             which shows the relationship between pixel position and physical (like "eV" and "phi").
         """
         assert isinstance(self._obj, xr.DataArray | xr.Dataset)
-        dim_names = dim_names or tuple(self._obj.dims)  # type: ignore
+        dim_names = dim_names or tuple(self._obj.dims)  # type: ignore[attr-defined]
         dim_names = [dim_names] if isinstance(dim_names, str) else dim_names
-        coords_list = [self._obj.coords[d].values for d in dim_names]  # type: ignore
+        coords_list = [self._obj.coords[d].values for d in dim_names]  # type: ignore[attr-defined]
         for indices in itertools.product(*[range(len(c)) for c in coords_list]):
             cut_coords = [cs[index] for cs, index in zip(coords_list, indices, strict=True)]
-            yield indices, dict(zip(self._obj.dims, cut_coords, strict=True))  # type: ignore
-
+            yield indices, dict(zip(self._obj.dims, cut_coords, strict=True))  # type: ignore[attr-defined]
     def iter_coords(
         self,
         dim_names: Sequence[Hashable] = (),
@@ -301,9 +299,9 @@ class GenericAccessorBase[DataType]:
             Iterator of the physical position like ("eV" and "phi")
             {'phi': -0.2178031280148764, 'eV': 9.002}
         """
-        dim_names = dim_names or tuple(self._obj.dims)  # type: ignore
+        dim_names = dim_names or tuple(self._obj.dims)  # type: ignore[attr-defined]
         dim_names = [dim_names] if isinstance(dim_names, str) else dim_names
-        the_iterator: Iterator = itertools.product(*[self._obj.coords[d].values for d in dim_names])  # type: ignore
+        the_iterator: Iterator = itertools.product(*[self._obj.coords[d].values for d in dim_names])  # type: ignore[attr-defined]
         the_iterator = always_reversible(the_iterator) if reverse else the_iterator
         for ts in the_iterator:
             yield dict(zip(dim_names, ts, strict=True))
@@ -321,10 +319,10 @@ class GenericAccessorBase[DataType]:
         Returns: (dict[str, tuple[float, float]])
             The range of each dimension.
         """
-        indexed_coords = [self._obj.coords[d] for d in self._obj.dims]  # type: ignore
+        indexed_coords = [self._obj.coords[d] for d in self._obj.dims]  # type: ignore[attr-defined]
         indexed_ranges = [(coord.min().item(), coord.max().item()) for coord in indexed_coords]
 
-        dim_names: list[str] | tuple[Hashable, ...] = tuple(self._obj.dims)  # type: ignore
+        dim_names: list[str] | tuple[Hashable, ...] = tuple(self._obj.dims)  # type: ignore[attr-defined]
         if generic_dim_names:
             dim_names = NORMALIZED_DIM_NAMES[: len(dim_names)]
 
@@ -346,13 +344,13 @@ class GenericAccessorBase[DataType]:
         """
         indexed_strides: list[float] = [
             coords.is_equally_spaced(
-                self._obj.coords[dim],  # type: ignore
+                self._obj.coords[dim],  # type: ignore[attr-defined]
                 dim,
             )
-            for dim in self._obj.dims  # type: ignore
+            for dim in self._obj.dims  # type: ignore[attr-defined]
         ]
 
-        dim_names: list[str] | tuple[Hashable, ...] = tuple(self._obj.dims)  # type: ignore
+        dim_names: list[str] | tuple[Hashable, ...] = tuple(self._obj.dims)  # type: ignore[attr-defined]
         if generic_dim_names:
             dim_names = NORMALIZED_DIM_NAMES[: len(dim_names)]
 

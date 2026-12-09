@@ -123,7 +123,7 @@ def apply_over_impl(
     else:
         combined_selections = {**(selections or {}), **selections_kwargs}
 
-    selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore
+    selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[attr-defined]
     transformed = fn(selected)
 
     if isinstance(transformed, xr.DataArray | xr.Dataset):
