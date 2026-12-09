@@ -355,4 +355,4 @@ def read_separated_pxt(
         f.coords[scan_coord] = f.attrs[scan_coord]
 
     frames.sort(key=lambda x: x.coords[scan_coord])
-    return xr.concat(frames, scan_coord)
+    return xr.concat(frames, dim=scan_coord)

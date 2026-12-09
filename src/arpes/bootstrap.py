@@ -215,7 +215,9 @@ def bootstrap_counts(
         for _ in tqdm(range(n_samples), desc=f"Resampling{desc_fragment}...")
     ]
 
-    resampled_arr = np.stack([s.values for s in resampled_sets], axis=0)
+    # Convert list of values to numpy arrays for stacking
+    values_list = [np.asarray(s.values) for s in resampled_sets]
+    resampled_arr = np.stack(values_list, axis=0)
     std = np.std(resampled_arr, axis=0)
     std = xr.DataArray(std, data.coords, tuple(data.dims))
     mean = np.mean(resampled_arr, axis=0)

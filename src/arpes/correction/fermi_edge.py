@@ -213,7 +213,8 @@ def build_quadratic_fermi_edge_correction(
     )
 
     size_phi = len(arr.coords["phi"])
-    not_nanny = (np.logical_not(np.isnan(arr)) * 1).sum("eV") > size_phi * 0.30
+    not_nan_values = np.logical_not(np.isnan(arr.values)) * 1
+    not_nanny = xr.DataArray(not_nan_values, arr.coords, arr.dims).sum("eV") > size_phi * 0.30
     condition = np.logical_and(edge_fit.F.s("center") < fit_limit, not_nanny)
 
     quadratic_corr = QuadraticModel().fit(edge_fit.F.p("center"), weights=condition * 2)
