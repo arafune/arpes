@@ -72,6 +72,8 @@ class ARPESAngleProperty[DataType]:
     @property
     def angle_unit(self) -> AngleUnit:
         """Return Angle unit Enum ("Degrees" or "Radians")."""
+        if not hasattr(self._obj, 'attrs'):
+            return AngleUnit.RAD
         unit_str: str = self._obj.attrs.get("angle_unit", AngleUnit.RAD.value)
         if unit_str.lower().startswith("deg"):
             return AngleUnit.DEG
@@ -89,6 +91,8 @@ class ARPESAngleProperty[DataType]:
         Args:
             angle_unit: AngleUnit.DEG or AngleUnit.RAD
         """
+        if not hasattr(self._obj, 'attrs'):
+            return
         self._obj.attrs["angle_unit"] = angle_unit.value
 
         if isinstance(self._obj, xr.Dataset):
