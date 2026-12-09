@@ -65,7 +65,8 @@ def discretize_path(
 
     order = list(path.data_vars)
     if isinstance(scaling, dict):
-        scaling = np.array([float(scaling[d]) for d in order], dtype=np.float64)  # type: ignore[assignment]
+        scaling_array: NDArray[np.float64] = np.array([float(scaling[d]) for d in order], dtype=np.float64)
+        scaling = scaling_array
 
     assert isinstance(scaling, np.ndarray | float)
 

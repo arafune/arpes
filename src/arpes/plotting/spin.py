@@ -70,7 +70,7 @@ def spin_colored_spectrum(
             pol_colors = mpl.colormaps.get_cmap("RdBu")(pol.values)
             ax.scatter(coord.values, intensity.values, c=pol_colors, s=1.5)
         else:
-            segments: Sequence[ArrayLike] = np.concatenate([points[:-1], points[1:]], axis=1)
+            segments: NDArray = np.concatenate([points[:-1], points[1:]], axis=1)
             lc = LineCollection(segments, colors=pol_colors)
 
             ax.add_collection(lc)
@@ -136,7 +136,7 @@ def spin_difference_spectrum(
             pol_colors = mpl.colormaps.get_cmap("RdBu")(pol.values)
             ax.scatter(coord.values, intensity.values, c=pol_colors, s=1.5)
         else:
-            segments: Sequence[ArrayLike] = np.concatenate([points[:-1], points[1:]], axis=1)
+            segments: NDArray = np.concatenate([points[:-1], points[1:]], axis=1)
             lc = LineCollection(segments, colors=pol_colors)
 
             ax.add_collection(lc)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import warnings
 from collections import defaultdict
-from typing import TYPE_CHECKING, Literal, TypedDict, Unpack
+from typing import TYPE_CHECKING, Any, Literal, TypedDict, Unpack
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -26,9 +26,9 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
     from pathlib import Path
 
+    from numpy.typing import NDArray
     from matplotlib.colors import Colormap, Normalize
     from matplotlib.figure import Figure, FigureBase
-    from numpy.typing import NDArray
 
     from arpes._typing.base import XrTypes
     from arpes._typing.plotting import LabeledFermiSurfaceParam, PColorMeshKwargs
@@ -156,7 +156,7 @@ def cut_dispersion_plot(  # noqa: PLR0913, PLR0915  # type: ignore[arg-type]
     fermi_surface = data.S.fat_sel(eV=0.0)
     Xs, Ys = np.meshgrid(x_coords, y_coords)
 
-    Zs = np.zeros(fermi_surface.data.shape)
+    Zs: NDArray[np.floating[Any]] = np.zeros(fermi_surface.data.shape, dtype=np.float64)
     Zs[bz_mask] = np.nan
     scale_colors = max(np.max(fermi_surface.data), np.max(floor.data))
     ax.plot_surface(

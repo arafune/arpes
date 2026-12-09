@@ -191,8 +191,9 @@ def corrected_coords(
 
     corrected_data = data.copy(deep=True)
 
+    valid_offsets = get_args(CoordsOffset)
     for correction_type in correction_types:
-        assert correction_type in get_args(CoordsOffset.__value__)
+        assert correction_type in valid_offsets
 
         if "_offset" in correction_type:
             coord_name: LiteralString = correction_type.split("_offset")[0]

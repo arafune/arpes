@@ -141,11 +141,13 @@ def _gradient_modulus(
     values: NDArray[np.floating] = spectrum.values
     gradient_vector = np.zeros(shape=(8, *values.shape))
 
-    gradient_vector[0, :-delta, :] = _vector_diff(values, (delta, 0))
-    gradient_vector[1, :, :-delta] = _vector_diff(values, (0, delta))
-    gradient_vector[2, delta:, :] = _vector_diff(values, (-delta, 0))
+    # Cast delta to DELTA type for type checker
+    delta = cast(DELTA, delta)
+    gradient_vector[0, :-delta, :] = _vector_diff(values, (delta, cast(DELTA, 0)))
+    gradient_vector[1, :, :-delta] = _vector_diff(values, (cast(DELTA, 0), delta))
+    gradient_vector[2, delta:, :] = _vector_diff(values, (-delta, cast(DELTA, 0)))
     gradient_vector[4, :-delta, :-delta] = _vector_diff(values, (delta, delta))
-    gradient_vector[3, :, delta:] = _vector_diff(values, (0, -delta))
+    gradient_vector[3, :, delta:] = _vector_diff(values, (cast(DELTA, 0), -delta))
     gradient_vector[5, :-delta, delta:] = _vector_diff(values, (delta, -delta))
     gradient_vector[6, delta:, :-delta] = _vector_diff(values, (-delta, delta))
     gradient_vector[7, delta:, delta:] = _vector_diff(values, (-delta, -delta))
