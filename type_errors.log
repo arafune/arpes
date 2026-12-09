@@ -1,0 +1,665 @@
+/Users/arafune/src/arpes/src/arpes/analysis/background.py
+  /Users/arafune/src/arpes/src/arpes/analysis/background.py:35:16 - error: Type "DataTree" is not assignable to return type "DataArray"
+    "DataTree" is not assignable to "DataArray" (reportReturnType)
+  /Users/arafune/src/arpes/src/arpes/analysis/background.py:46:55 - error: Argument of type "Literal['extrapolate']" cannot be assigned to parameter "fill_value" of type "float" in function "__init__"
+    "Literal['extrapolate']" is not assignable to "float" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/analysis/band_analysis.py
+  /Users/arafune/src/arpes/src/arpes/analysis/band_analysis.py:431:28 - error: Argument of type "ParametersArgs" cannot be assigned to parameter "params" of type "dict[Hashable, ParametersArgs]" in function "_correct_params_with_stray_marginal"
+    "ParametersArgs" is not assignable to "dict[Hashable, ParametersArgs]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/band_analysis.py:467:46 - error: Argument of type "Unknown | BandDescription" cannot be assigned to parameter "partial_band" of type "dict[str, Any]" in function "_instantiate_band"
+    Type "Unknown | BandDescription" is not assignable to type "dict[str, Any]"
+      "BandDescription" is not assignable to "dict[str, Any]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/band_analysis.py:511:12 - error: Type "bool_" is not assignable to return type "bool"
+    "numpy.bool[builtins.bool]" is not assignable to "bool" (reportReturnType)
+  /Users/arafune/src/arpes/src/arpes/analysis/band_analysis.py:565:21 - error: Argument missing for parameter "func" (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/analysis/band_analysis.py:598:28 - error: Argument missing for parameter "func" (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/analysis/band_analysis.py:601:60 - error: "items" is not a known attribute of "None" (reportOptionalMemberAccess)
+/Users/arafune/src/arpes/src/arpes/analysis/decomposition.py
+  /Users/arafune/src/arpes/src/arpes/analysis/decomposition.py:144:15 - error: Expected class but received "ModuleType | Any"
+    "ModuleType" is not a class (reportGeneralTypeIssues)
+/Users/arafune/src/arpes/src/arpes/analysis/deconvolution.py
+  /Users/arafune/src/arpes/src/arpes/analysis/deconvolution.py:190:66 - error: Argument of type "_Array[tuple[int, int], float64]" cannot be assigned to parameter "cov" of type "int" in function "__call__"
+    "ndarray[tuple[int, int], dtype[float64]]" is not assignable to "int" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/analysis/filters.py
+  /Users/arafune/src/arpes/src/arpes/analysis/filters.py:122:18 - error: Argument of type "tuple[int, ...]" cannot be assigned to parameter "size" of type "int" in function "uniform_filter"
+    "tuple[int, ...]" is not assignable to "int" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/analysis/forward_conversion.py
+  /Users/arafune/src/arpes/src/arpes/analysis/forward_conversion.py:135:29 - error: Argument of type "dict[Hashable, _Array1D[float64]]" cannot be assigned to parameter "a_dict" of type "dict[Hashable, NDArray[floating[Any]]] | dict[str, NDArray[floating[Any]]]" in function "is_dict_kspacecoords"
+    Type "dict[Hashable, _Array1D[float64]]" is not assignable to type "dict[Hashable, NDArray[floating[Any]]] | dict[str, NDArray[floating[Any]]]"
+      "dict[Hashable, _Array1D[float64]]" is not assignable to "dict[Hashable, NDArray[floating[Any]]]"
+        Type parameter "_VT@dict" is invariant, but "_Array1D[float64]" is not the same as "NDArray[floating[Any]]"
+        Consider switching from "dict" to "Mapping" which is covariant in the value type
+      "dict[Hashable, _Array1D[float64]]" is not assignable to "dict[str, NDArray[floating[Any]]]"
+        Type parameter "_KT@dict" is invariant, but "Hashable" is not the same as "str"
+        Type parameter "_VT@dict" is invariant, but "_Array1D[float64]" is not the same as "NDArray[floating[Any]]" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/analysis/gap.py
+  /Users/arafune/src/arpes/src/arpes/analysis/gap.py:112:61 - error: Argument of type "DataType@normalize_by_fermi_dirac" cannot be assigned to parameter "data" of type "DataArray" in function "determine_broadened_fermi_distribution"
+    Type "DataArray* | Dataset*" is not assignable to type "DataArray"
+      "Dataset*" is not assignable to "DataArray" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/gap.py:131:28 - error: "__getitem__" method not defined on type "object" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/analysis/gap.py:167:19 - error: Operator "/" not supported for types "DataArray" and "ndarray[Unknown, dtype[float64]] | ndarray[Unknown, dtype[complex128]] | list[Unknown] | tuple[Unknown, ...] | Series | NotImplementedType | Unknown | object"
+    Operator "/" not supported for types "DataArray" and "object" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/analysis/gap.py:178:12 - error: Type "Any | DataArray | Dataset | Unknown" is not assignable to return type "DataArray"
+    Type "Any | DataArray | Dataset | Unknown" is not assignable to type "DataArray"
+      "Dataset" is not assignable to "DataArray" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/analysis/general.py
+  /Users/arafune/src/arpes/src/arpes/analysis/general.py:163:30 - error: Argument of type "DataArray* | Dataset*" cannot be assigned to parameter "other" of type "DataArray*" in function "combine_first"
+    Type "DataArray* | Dataset*" is not assignable to type "DataArray*"
+      "Dataset*" is not assignable to "DataArray*" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/general.py:163:30 - error: Argument of type "DataArray* | Dataset*" cannot be assigned to parameter "other" of type "Dataset*" in function "combine_first"
+    Type "DataArray* | Dataset*" is not assignable to type "Dataset*"
+      "DataArray*" is not assignable to "Dataset*" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/analysis/moire.py
+  /Users/arafune/src/arpes/src/arpes/analysis/moire.py:118:12 - error: Type "NDArray[floating[Any]]" is not assignable to return type "NDArray[float64]"
+    "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to "ndarray[_AnyShape, dtype[float64]]"
+      Type parameter "_DTypeT_co@ndarray" is covariant, but "dtype[floating[Any]]" is not a subtype of "dtype[float64]"
+        "dtype[floating[Any]]" is not assignable to "dtype[float64]"
+          Type parameter "_ScalarT_co@dtype" is covariant, but "floating[Any]" is not a subtype of "float64"
+            "floating[Any]" is not assignable to "float64" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/analysis/path.py
+  /Users/arafune/src/arpes/src/arpes/analysis/path.py:68:62 - error: Argument of type "Hashable" cannot be assigned to parameter "key" of type "str" in function "__getitem__"
+    "Hashable" is not assignable to "str" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/path.py:69:19 - error: Type "NDArray[float64]" is not assignable to declared type "float | Dataset | dict[str, float] | None"
+    Type "NDArray[float64]" is not assignable to type "float | Dataset | dict[str, float] | None"
+      "ndarray[_AnyShape, dtype[float64]]" is not assignable to "float"
+      "ndarray[_AnyShape, dtype[float64]]" is not assignable to "Dataset"
+      "ndarray[_AnyShape, dtype[float64]]" is not assignable to "dict[str, float]"
+      "ndarray[_AnyShape, dtype[float64]]" is not assignable to "None" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/path.py:113:40 - error: Argument of type "Hashable" cannot be assigned to parameter "name" of type "str" in function "to_dataarray"
+    "Hashable" is not assignable to "str" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/path.py:328:23 - error: Class overlaps "Hashable" unsafely and could produce a match at runtime
+    Attributes of "dict" have the same names as the protocol (reportGeneralTypeIssues)
+/Users/arafune/src/arpes/src/arpes/analysis/pocket.py
+  /Users/arafune/src/arpes/src/arpes/analysis/pocket.py:203:20 - error: Type "int_" is not assignable to declared type "int"
+    "signedinteger[_NBitIntP]" is not assignable to "int" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/pocket.py:216:13 - error: Argument of type "NDArray[Any]" cannot be assigned to parameter "interpolation_points" of type "list[Hashable | dict[Hashable, float]]" in function "slice_along_path"
+    "ndarray[_AnyShape, dtype[Any]]" is not assignable to "list[Hashable | dict[Hashable, float]]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/analysis/pocket.py:241:12 - error: Type "tuple[list[Dataset], _Array1D[float64]]" is not assignable to return type "tuple[list[DataArray], list[float]]"
+    "list[Dataset]" is not assignable to "list[DataArray]"
+      Type parameter "_T@list" is invariant, but "Dataset" is not the same as "DataArray"
+      Consider switching from "list" to "Sequence" which is covariant
+    "ndarray[tuple[int], dtype[float64]]" is not assignable to "list[float]" (reportReturnType)
+  /Users/arafune/src/arpes/src/arpes/analysis/pocket.py:273:26 - error: Cannot access attribute "guess_fit" for class "CompositeModel"
+    Attribute "guess_fit" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/analysis/pocket.py:273:41 - error: "slice_arr" is possibly unbound (reportPossiblyUnboundVariable)
+  /Users/arafune/src/arpes/src/arpes/analysis/pocket.py:302:42 - error: Argument of type "XrTypes" cannot be assigned to parameter "data" of type "DataArray" in function "curves_along_pocket"
+    Type "XrTypes" is not assignable to type "DataArray"
+      "Dataset" is not assignable to "DataArray" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/analysis/spectrum_edges.py
+  /Users/arafune/src/arpes/src/arpes/analysis/spectrum_edges.py:219:17 - error: Type "_Array1D[intp]" is not assignable to declared type "NDArray[bool_]"
+    "ndarray[tuple[int], dtype[intp]]" is not assignable to "ndarray[_AnyShape, dtype[bool_]]"
+      Type parameter "_DTypeT_co@ndarray" is covariant, but "dtype[intp]" is not a subtype of "dtype[bool_]"
+        "dtype[intp]" is not assignable to "dtype[bool_]"
+          Type parameter "_ScalarT_co@dtype" is covariant, but "intp" is not a subtype of "bool_"
+            "signedinteger[_NBitIntP]" is not assignable to "numpy.bool[builtins.bool]" (reportAssignmentType)
+/Users/arafune/src/arpes/src/arpes/correction/background.py
+  /Users/arafune/src/arpes/src/arpes/correction/background.py:50:38 - error: No overloads for "sum" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/correction/background.py:50:85 - error: Argument of type "Literal['eV']" cannot be assigned to parameter "axis" of type "int | tuple[int, ...]" in function "sum"
+    Type "Literal['eV']" is not assignable to type "int | tuple[int, ...]"
+      "Literal['eV']" is not assignable to "int"
+      "Literal['eV']" is not assignable to "tuple[int, ...]" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/correction/fermi_edge.py
+  /Users/arafune/src/arpes/src/arpes/correction/fermi_edge.py:136:27 - error: Type "dict[str, str | <subclass of DataArray and Dataset>]" is not assignable to declared type "Provenance"
+    "<subclass of DataArray and Dataset>" is not assignable to "list[NDArray[floating[Any]]]" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/correction/fermi_edge.py:216:17 - error: No overloads for "sum" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/correction/fermi_edge.py:216:57 - error: Argument of type "Literal['eV']" cannot be assigned to parameter "axis" of type "int | tuple[int, ...]" in function "sum"
+    Type "Literal['eV']" is not assignable to type "int | tuple[int, ...]"
+      "Literal['eV']" is not assignable to "int"
+      "Literal['eV']" is not assignable to "tuple[int, ...]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/correction/fermi_edge.py:317:26 - error: Operator "-" not supported for types "ndarray[Unknown, dtype[float64]] | ndarray[Unknown, dtype[complex128]] | list[Unknown] | tuple[Unknown, ...] | Series | NotImplementedType | Unknown | object" and "float"
+    Operator "-" not supported for types "list[Unknown]" and "float"
+    Operator "-" not supported for types "tuple[Unknown, ...]" and "float"
+    Operator "-" not supported for types "object" and "float" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/correction/fermi_edge.py:319:20 - error: Operator "-" not supported for type "NDArray[float64] | NDArray[complex128] | Unknown | Series | ndarray[Unknown, dtype[float64]] | ndarray[Unknown, dtype[complex128]] | list[Unknown] | tuple[Unknown, ...] | NotImplementedType | object" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/correction/fermi_edge.py:339:27 - error: Type "dict[str, str | dict[Unknown, Unknown] | Unknown]" is not assignable to declared type "Provenance"
+    Type "dict[Unknown, Unknown] | Unknown" is not assignable to type "list[NDArray[floating[Any]]]"
+      "dict[Unknown, Unknown]" is not assignable to "list[NDArray[floating[Any]]]" (reportAssignmentType)
+/Users/arafune/src/arpes/src/arpes/correction/trapezoid.py
+  /Users/arafune/src/arpes/src/arpes/correction/trapezoid.py:365:24 - error: Argument of type "list[float] | tuple[float, float]" cannot be assigned to parameter "rectangle_phis" of type "list[float]" in function "__init__"
+    Type "list[float] | tuple[float, float]" is not assignable to type "list[float]"
+      "tuple[float, float]" is not assignable to "list[float]" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/deep_learning/interpret.py
+  /Users/arafune/src/arpes/src/arpes/deep_learning/interpret.py:20:12 - error: Import "pytorch_lightning" could not be resolved (reportMissingImports)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/interpret.py:21:12 - error: Import "torch" could not be resolved (reportMissingImports)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/interpret.py:24:10 - error: Import "torch.utils.data" could not be resolved (reportMissingImports)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/interpret.py:25:10 - error: Import "torch.utils.data.dataset" could not be resolved (reportMissingImports)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/interpret.py:182:21 - error: No overloads for "__getitem__" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/interpret.py:182:21 - error: Argument of type "slice[None, tuple[int, int] | int, None]" cannot be assigned to parameter "s" of type "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    "slice[None, tuple[int, int] | int, None]" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      Type parameter "_StopT_co@slice" is covariant, but "tuple[int, int] | int" is not a subtype of "SupportsIndex | None"
+        Type "tuple[int, int] | int" is not assignable to type "SupportsIndex | None"
+          Type "tuple[int, int]" is not assignable to type "SupportsIndex | None"
+            "tuple[int, int]" is incompatible with protocol "SupportsIndex"
+            "tuple[int, int]" is not assignable to "None" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/interpret.py:191:33 - error: Argument of type "Unknown | list[InterpretationItem] | None" cannot be assigned to parameter "iterable" of type "Iterable[_T@list]" in function "__init__"
+    Type "Unknown | list[InterpretationItem] | None" is not assignable to type "Iterable[InterpretationItem]"
+      "None" is incompatible with protocol "Iterable[InterpretationItem]"
+        "__iter__" is not present (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/deep_learning/models/regression.py
+  /Users/arafune/src/arpes/src/arpes/deep_learning/models/regression.py:8:12 - error: Import "pytorch_lightning" could not be resolved (reportMissingImports)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/models/regression.py:9:12 - error: Import "torch" could not be resolved (reportMissingImports)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/models/regression.py:11:10 - error: Import "torch" could not be resolved (reportMissingImports)
+  /Users/arafune/src/arpes/src/arpes/deep_learning/models/regression.py:12:10 - error: Import "torch.nn" could not be resolved (reportMissingImports)
+/Users/arafune/src/arpes/src/arpes/deep_learning/transforms.py
+  /Users/arafune/src/arpes/src/arpes/deep_learning/transforms.py:71:16 - error: Object of type "Field[Unknown]" is not callable
+    Attribute "__call__" is unknown (reportCallIssue)
+/Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:179:24 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:180:28 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:181:24 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:182:39 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:182:61 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:184:28 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:185:32 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:186:28 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:192:28 - error: Cannot access attribute "header" for class "HDUList"
+    Attribute "header" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:207:13 - error: Argument of type "HDUList | Unknown" cannot be assigned to parameter "hdu" of type "BinTableHDU" in function "find_clean_coords"
+    Type "HDUList | Unknown" is not assignable to type "BinTableHDU"
+      "HDUList" is not assignable to "BinTableHDU" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:233:16 - error: Operator "in" not supported for types "str" and "ScanDesc | None"
+    Operator "in" not supported for types "str" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:239:25 - error: Cannot access attribute "columns" for class "HDUList"
+    Attribute "columns" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:241:32 - error: Cannot access attribute "columns" for class "HDUList"
+    Attribute "columns" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:261:16 - error: Operator "in" not supported for types "Literal['Fixed_Spectra']" and "str | None"
+    Operator "in" not supported for types "Literal['Fixed_Spectra']" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:265:72 - error: "split" is not a known attribute of "None" (reportOptionalMemberAccess)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:267:16 - error: Operator "in" not supported for types "Literal['Swept_Spectra']" and "str | None"
+    Operator "in" not supported for types "Literal['Swept_Spectra']" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:271:72 - error: "split" is not a known attribute of "None" (reportOptionalMemberAccess)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:279:36 - error: Cannot access attribute "data" for class "HDUList"
+    Attribute "data" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:284:35 - error: Cannot access attribute "data" for class "HDUList"
+    Attribute "data" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:289:39 - error: Cannot access attribute "data" for class "HDUList"
+    Attribute "data" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/fits_endstation.py:367:20 - error: Expected mapping for dictionary unpack operator (reportGeneralTypeIssues)
+/Users/arafune/src/arpes/src/arpes/endstations/nexus_utils.py
+  /Users/arafune/src/arpes/src/arpes/endstations/nexus_utils.py:51:12 - error: Type "ndarray[Unknown, Unknown] | Unknown" is not assignable to return type "Dataset"
+    Type "ndarray[Unknown, Unknown] | Unknown" is not assignable to type "Dataset"
+      "ndarray[Unknown, Unknown]" is not assignable to "Dataset" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/endstations/plugin/HERS.py
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/HERS.py:74:64 - error: Argument of type "HDUList | Unknown" cannot be assigned to parameter "hdu" of type "BinTableHDU" in function "find_clean_coords"
+    Type "HDUList | Unknown" is not assignable to type "BinTableHDU"
+      "HDUList" is not assignable to "BinTableHDU" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/HERS.py:74:69 - error: Argument of type "ScanDesc" cannot be assigned to parameter "attrs" of type "dict[str, Any]" in function "find_clean_coords"
+    "ScanDesc" is not assignable to "dict[str, Any]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/HERS.py:75:23 - error: Cannot access attribute "columns" for class "HDUList"
+    Attribute "columns" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/HERS.py:84:21 - error: Type "dict[str, object]" is not assignable to declared type "ScanDesc | None"
+    Type "dict[str, object]" is not assignable to type "ScanDesc | None"
+      "dict[str, object]" is not assignable to "ScanDesc"
+      "dict[str, object]" is not assignable to "None" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/HERS.py:91:21 - error: Cannot access attribute "data" for class "HDUList"
+    Attribute "data" is unknown (reportAttributeAccessIssue)
+/Users/arafune/src/arpes/src/arpes/endstations/plugin/MBS.py
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/MBS.py:49:9 - error: Method "resolve_frame_locations" overrides class "EndstationBase" in an incompatible manner
+    Return type mismatch: base method returns type "list[Path]", override returns type "list[Path | str]"
+      "list[Path | str]" is not assignable to "list[Path]"
+        Type parameter "_T@list" is invariant, but "Path | str" is not the same as "Path"
+        Consider switching from "list" to "Sequence" which is covariant (reportIncompatibleMethodOverride)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/MBS.py:56:17 - error: Type "list[str | Path | None]" is not assignable to return type "list[Path | str]"
+    Type "str | Path | None" is not assignable to type "Path | str"
+      Type "None" is not assignable to type "Path | str"
+        "None" is not assignable to "Path"
+        "None" is not assignable to "str" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/endstations/plugin/SToF_DLD.py
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/SToF_DLD.py:53:25 - error: Could not access item in TypedDict
+    "file" is not a required key in "ScanDesc", so access may result in runtime exception (reportTypedDictNotRequiredAccess)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/SToF_DLD.py:62:20 - error: "__getitem__" method not defined on type "Datatype" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/SToF_DLD.py:63:20 - error: "__getitem__" method not defined on type "Datatype" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/SToF_DLD.py:68:19 - error: Argument of type "ItemsViewHDF5" cannot be assigned to parameter "attrs" of type "Mapping[Unknown, Unknown] | None" in function "__init__"
+    Type "ItemsViewHDF5" is not assignable to type "Mapping[Unknown, Unknown] | None"
+      "ItemsViewHDF5" is not assignable to "Mapping[Unknown, Unknown]"
+      "ItemsViewHDF5" is not assignable to "None" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/endstations/plugin/fallback.py
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/fallback.py:97:31 - error: Argument of type "str | Path" cannot be assigned to parameter "x" of type "ConvertibleToInt" in function "__new__"
+    Type "str | Path" is not assignable to type "ConvertibleToInt"
+      Type "Path" is not assignable to type "ConvertibleToInt"
+        "Path" is not assignable to "str"
+        "Path" is incompatible with protocol "Buffer"
+          "__buffer__" is not present
+        "Path" is incompatible with protocol "SupportsInt"
+          "__int__" is not present
+        "Path" is incompatible with protocol "SupportsIndex"
+    ... (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/fallback.py:97:31 - error: Argument of type "str | Path" cannot be assigned to parameter "x" of type "ConvertibleToInt" in function "__new__"
+    Type "str | Path" is not assignable to type "ConvertibleToInt"
+      Type "Path" is not assignable to type "ConvertibleToInt"
+        "Path" is not assignable to "str"
+        "Path" is incompatible with protocol "Buffer"
+          "__buffer__" is not present
+        "Path" is incompatible with protocol "SupportsInt"
+          "__int__" is not present
+        "Path" is incompatible with protocol "SupportsIndex" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:108:33 - error: "__getitem__" method not defined on type "Empty" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:108:35 - error: Operator "+" not supported for types "Literal['/']" and "Unknown | None"
+    Operator "+" not supported for types "Literal['/']" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:122:19 - error: "__getitem__" method not defined on type "Empty" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:122:21 - error: Operator "+" not supported for types "Literal['/']" and "Unknown | None"
+    Operator "+" not supported for types "Literal['/']" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:123:20 - error: "__getitem__" method not defined on type "Datatype" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:123:22 - error: Operator "+" not supported for types "Literal['/']" and "Unknown | None"
+    Operator "+" not supported for types "Literal['/']" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:126:66 - error: Cannot access attribute "shape" for class "Group"
+    Attribute "shape" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:126:66 - error: Cannot access attribute "shape" for class "Datatype"
+    Attribute "shape" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:126:85 - error: Cannot access attribute "shape" for class "Group"
+    Attribute "shape" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/plugin/igor_export.py:126:85 - error: Cannot access attribute "shape" for class "Datatype"
+    Attribute "shape" is unknown (reportAttributeAccessIssue)
+/Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:152:33 - error: "__getitem__" method not defined on type "Empty" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:152:35 - error: Operator "+" not supported for types "Literal['/']" and "Unknown | None"
+    Operator "+" not supported for types "Literal['/']" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:169:19 - error: "__getitem__" method not defined on type "Empty" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:169:21 - error: Operator "+" not supported for types "Literal['/']" and "Unknown | None"
+    Operator "+" not supported for types "Literal['/']" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:170:20 - error: "__getitem__" method not defined on type "Datatype" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:170:22 - error: Operator "+" not supported for types "Literal['/']" and "Unknown | None"
+    Operator "+" not supported for types "Literal['/']" and "None" (reportOperatorIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:175:48 - error: Cannot access attribute "shape" for class "Group"
+    Attribute "shape" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:175:48 - error: Cannot access attribute "shape" for class "Datatype"
+    Attribute "shape" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:176:26 - error: Cannot access attribute "shape" for class "Group"
+    Attribute "shape" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/endstations/ses_endstation.py:176:26 - error: Cannot access attribute "shape" for class "Datatype"
+    Attribute "shape" is unknown (reportAttributeAccessIssue)
+/Users/arafune/src/arpes/src/arpes/fits/fit_models/dirac.py
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/dirac.py:81:20 - error: Type "ndarray[_AnyShape, dtype[Any]] | (() -> ValuesView[DataArray])" is not assignable to declared type "NDArray[floating[Any]] | DataArray | Dataset"
+    Type "ndarray[_AnyShape, dtype[Any]] | (() -> ValuesView[DataArray])" is not assignable to type "NDArray[floating[Any]] | DataArray | Dataset"
+      Type "() -> ValuesView[DataArray]" is not assignable to type "NDArray[floating[Any]] | DataArray | Dataset"
+        "MethodType" is not assignable to "ndarray[_AnyShape, dtype[floating[Any]]]"
+        "MethodType" is not assignable to "DataArray"
+        "MethodType" is not assignable to "Dataset" (reportAssignmentType)
+/Users/arafune/src/arpes/src/arpes/fits/fit_models/fermi_edge.py
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/fermi_edge.py:273:47 - error: Cannot access attribute "slope" for class "_"
+    Attribute "slope" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/fermi_edge.py:310:23 - error: Argument of type "NDArray[floating[Any]]" cannot be assigned to parameter "x" of type "NDArray[float64]" in function "band_edge_bkg"
+    "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to "ndarray[_AnyShape, dtype[float64]]"
+      Type parameter "_DTypeT_co@ndarray" is covariant, but "dtype[floating[Any]]" is not a subtype of "dtype[float64]"
+        "dtype[floating[Any]]" is not assignable to "dtype[float64]"
+          Type parameter "_ScalarT_co@dtype" is covariant, but "floating[Any]" is not a subtype of "float64"
+            "floating[Any]" is not assignable to "float64" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/fermi_edge.py:362:47 - error: Cannot access attribute "slope" for class "_"
+    Attribute "slope" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/fermi_edge.py:391:23 - error: Argument of type "NDArray[floating[Any]]" cannot be assigned to parameter "x" of type "NDArray[float64]" in function "gstepb"
+    "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to "ndarray[_AnyShape, dtype[float64]]"
+      Type parameter "_DTypeT_co@ndarray" is covariant, but "dtype[floating[Any]]" is not a subtype of "dtype[float64]"
+        "dtype[floating[Any]]" is not assignable to "dtype[float64]"
+          Type parameter "_ScalarT_co@dtype" is covariant, but "floating[Any]" is not a subtype of "float64"
+            "floating[Any]" is not assignable to "float64" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/fits/fit_models/misc.py
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/misc.py:67:29 - error: Argument of type "TypeAliasType" cannot be assigned to parameter "class_or_tuple" of type "_ClassInfo" in function "isinstance"
+    Type "TypeAliasType" is not assignable to type "_ClassInfo"
+      "TypeAliasType" is not assignable to "type"
+      "TypeAliasType" is not assignable to "UnionType"
+      "TypeAliasType" is not assignable to "tuple[_ClassInfo, ...]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/misc.py:68:36 - error: Cannot access attribute "values" for class "NDArray[floating[Any]]"
+    Attribute "values" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/misc.py:128:29 - error: Argument of type "TypeAliasType" cannot be assigned to parameter "class_or_tuple" of type "_ClassInfo" in function "isinstance"
+    Type "TypeAliasType" is not assignable to type "_ClassInfo"
+      "TypeAliasType" is not assignable to "type"
+      "TypeAliasType" is not assignable to "UnionType"
+      "TypeAliasType" is not assignable to "tuple[_ClassInfo, ...]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/misc.py:129:36 - error: Cannot access attribute "values" for class "NDArray[floating[Any]]"
+    Attribute "values" is unknown (reportAttributeAccessIssue)
+/Users/arafune/src/arpes/src/arpes/fits/fit_models/two_dimensional.py
+  /Users/arafune/src/arpes/src/arpes/fits/fit_models/two_dimensional.py:136:9 - error: Method "guess" overrides class "Model" in an incompatible manner
+    Positional parameter count mismatch; base method has 4, but override has 5
+    Parameter 3 name mismatch: base parameter is named "x", override parameter is named "eV" (reportIncompatibleMethodOverride)
+/Users/arafune/src/arpes/src/arpes/io.py
+  /Users/arafune/src/arpes/src/arpes/io.py:362:12 - error: Could not access item in TypedDict
+    "file" is not a required key in "ScanDesc", so access may result in runtime exception
+    "path" is not a required key in "ScanDesc", so access may result in runtime exception (reportTypedDictNotRequiredAccess)
+/Users/arafune/src/arpes/src/arpes/load_pxt.py
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:119:29 - error: "int" is not iterable
+    "__iter__" method not defined (reportGeneralTypeIssues)
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:126:29 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:127:29 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:130:17 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:131:17 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:131:55 - error: "__getitem__" method not defined on type "int" (reportIndexIssue)
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:337:45 - error: Argument of type "str | None" cannot be assigned to parameter "byte_order" of type "Literal['>', '=', '<', '']" in function "read_single_pxt"
+    Type "str | None" is not assignable to type "Literal['>', '=', '<', '']"
+      Type "str" is not assignable to type "Literal['>', '=', '<', '']"
+        "str" is not assignable to type "Literal['>']"
+        "str" is not assignable to type "Literal['=']"
+        "str" is not assignable to type "Literal['<']"
+        "str" is not assignable to type "Literal['']" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:358:12 - error: No overloads for "concat" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/load_pxt.py:358:22 - error: Argument of type "list[XrTypes]" cannot be assigned to parameter "objs" of type "Iterable[T_DataArray@concat]" in function "concat"
+    "list[XrTypes]" is not assignable to "Iterable[T_DataArray@concat]"
+      Type parameter "_T_co@Iterable" is covariant, but "XrTypes" is not a subtype of "T_DataArray@concat"
+        Type "XrTypes" is not assignable to type "DataArray"
+          Type "XrTypes" is not assignable to type "DataArray"
+            "Dataset" is not assignable to "DataArray" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/plotting/__init__.py
+  /Users/arafune/src/arpes/src/arpes/plotting/__init__.py:34:5 - warning: "output_animation" is specified in __all__ but is not present in module (reportUnsupportedDunderAll)
+/Users/arafune/src/arpes/src/arpes/plotting/annotations.py
+  /Users/arafune/src/arpes/src/arpes/plotting/annotations.py:125:30 - error: Cannot access attribute "replace" for class "int"
+    Attribute "replace" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/plotting/annotations.py:240:9 - error: Argument missing for parameter "z" (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/plotting/annotations.py:243:15 - error: "label" is possibly unbound (reportPossiblyUnboundVariable)
+  /Users/arafune/src/arpes/src/arpes/plotting/annotations.py:261:13 - error: "label" is possibly unbound (reportPossiblyUnboundVariable)
+/Users/arafune/src/arpes/src/arpes/plotting/basic.py
+  /Users/arafune/src/arpes/src/arpes/plotting/basic.py:73:14 - error: Type "Series | Unknown | Self@DataFrame" is not assignable to declared type "DataFrame"
+    Type "Series | Unknown | DataFrame*" is not assignable to type "DataFrame"
+      "Series" is not assignable to "DataFrame" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/basic.py:80:30 - error: Argument of type "Hashable" cannot be assigned to parameter "file" of type "str | Path" in function "load_data"
+    Type "Hashable" is not assignable to type "str | Path"
+      "Hashable" is not assignable to "str"
+      "Hashable" is not assignable to "Path" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/plotting/bz.py
+  /Users/arafune/src/arpes/src/arpes/plotting/bz.py:264:52 - error: Argument of type "dict[str, list[float]]" cannot be assigned to parameter "mask" of type "dict[str, NDArray[float64] | Iterable[Iterable[float]]]" in function "apply_mask_to_coords"
+    "dict[str, list[float]]" is not assignable to "dict[str, NDArray[float64] | Iterable[Iterable[float]]]"
+      Type parameter "_VT@dict" is invariant, but "list[float]" is not the same as "NDArray[float64] | Iterable[Iterable[float]]"
+      Consider switching from "dict" to "Mapping" which is covariant in the value type (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/bz.py:264:80 - error: Argument of type "tuple[Hashable, ...]" cannot be assigned to parameter "dims" of type "list[str]" in function "apply_mask_to_coords"
+    "tuple[Hashable, ...]" is not assignable to "list[str]" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/plotting/dark_bg.py
+  /Users/arafune/src/arpes/src/arpes/plotting/dark_bg.py:164:25 - error: Argument of type "dict[str, object]" cannot be assigned to parameter "rc" of type "dict[RcKeyType, Any] | None"
+    Type "dict[str, object]" is not assignable to type "dict[RcKeyType, Any] | None"
+      "dict[str, object]" is not assignable to "dict[RcKeyType, Any]"
+        Type parameter "_KT@dict" is invariant, but "str" is not the same as "RcKeyType"
+      "dict[str, object]" is not assignable to "None" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/plotting/dispersion.py
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:160:5 - error: No overloads for "__setitem__" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:160:5 - error: Argument of type "NDArray[floating[Any]]" cannot be assigned to parameter "key" of type "_ToIndices" in function "__setitem__"
+    Type "NDArray[floating[Any]]" is not assignable to type "_ToIndices"
+      "ndarray[_AnyShape, dtype[floating[Any]]]" is incompatible with protocol "SupportsIndex"
+        Could not bind method "__index__" because "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to parameter "self"
+          "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to "ndarray[_AnyShape, dtype[integer[Any]]]"
+            Type parameter "_DTypeT_co@ndarray" is covariant, but "dtype[floating[Any]]" is not a subtype of "dtype[integer[Any]]"
+      "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to "slice[Any, Any, Any]"
+      "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to "EllipsisType"
+      "ndarray[_AnyShape, dtype[floating[Any]]]" is incompatible with protocol "_SupportsArray[dtype[numpy.bool[builtins.bool] | integer[Any]]]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:245:19 - error: Argument of type "float" cannot be assigned to parameter "axis_name" of type "str" in function "slice_along_path"
+    "float" is not assignable to "str" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:273:19 - error: Argument of type "float" cannot be assigned to parameter "axis_name" of type "str" in function "slice_along_path"
+    "float" is not assignable to "str" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:304:15 - error: Cannot access attribute "get_zlim3d" for class "Axes3D"
+    Attribute "get_zlim3d" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:308:25 - error: Argument of type "tuple[Any]" cannot be assigned to parameter "zs" of type "int" in function "scatter"
+    "tuple[Any]" is not assignable to "int" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:308:25 - error: Argument of type "tuple[Any]" cannot be assigned to parameter "zdir" of type "str" in function "scatter"
+    "tuple[Any]" is not assignable to "str" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:308:25 - error: Argument of type "tuple[Any]" cannot be assigned to parameter "s" of type "int" in function "scatter"
+    "tuple[Any]" is not assignable to "int" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:312:17 - error: Expected 5 positional arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:409:49 - error: Argument of type "DataArray" cannot be assigned to parameter "reference_arr" of type "DataType@remap_coords_to" in function "remap_coords_to"
+    "DataArray" is not assignable to "Dataset" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/dispersion.py:477:17 - error: Argument of type "list[Any]" cannot be assigned to parameter "xy" of type "tuple[Any, Any]" in function "annotate"
+    "list[Any]" is not assignable to "tuple[Any, Any]" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/plotting/fermi_surface.py
+  /Users/arafune/src/arpes/src/arpes/plotting/fermi_surface.py:156:13 - error: Argument of type "float" cannot be assigned to parameter "xy" of type "tuple[float, float]" in function "__init__"
+    "float" is not assignable to "tuple[float, float]" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/plotting/fits.py
+  /Users/arafune/src/arpes/src/arpes/plotting/fits.py:50:9 - error: Argument of type "Unknown | None" cannot be assigned to parameter "y" of type "ArrayLike | float" in function "scatter"
+    Type "Unknown | None" is not assignable to type "ArrayLike | float"
+      Type "None" is not assignable to type "ArrayLike | float"
+        "None" is not assignable to "float"
+        "None" is incompatible with protocol "Buffer"
+          "__buffer__" is not present
+        "None" is incompatible with protocol "_SupportsArray[dtype[Any]]"
+          "__array__" is not present
+        "None" is incompatible with protocol "_NestedSequence[_SupportsArray[dtype[Any]]]"
+    ... (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/fits.py:61:9 - error: Argument of type "None" cannot be assigned to parameter "y" of type "ArrayLike | float" in function "scatter"
+    Type "None" is not assignable to type "ArrayLike | float"
+      "None" is not assignable to "float"
+      "None" is incompatible with protocol "Buffer"
+        "__buffer__" is not present
+      "None" is incompatible with protocol "_SupportsArray[dtype[Any]]"
+        "__array__" is not present
+      "None" is incompatible with protocol "_NestedSequence[_SupportsArray[dtype[Any]]]"
+        "__len__" is not present
+    ... (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/plotting/spatial.py
+  /Users/arafune/src/arpes/src/arpes/plotting/spatial.py:294:17 - error: Parameter "delta" is already assigned (reportCallIssue)
+/Users/arafune/src/arpes/src/arpes/plotting/spin.py
+  /Users/arafune/src/arpes/src/arpes/plotting/spin.py:74:33 - error: Argument of type "NDArray[Unknown]" cannot be assigned to parameter "segments" of type "Sequence[ArrayLike]" in function "__init__"
+    "ndarray[_AnyShape, dtype[Unknown]]" is not assignable to "Sequence[ArrayLike]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/spin.py:140:33 - error: Argument of type "NDArray[Unknown]" cannot be assigned to parameter "segments" of type "Sequence[ArrayLike]" in function "__init__"
+    "ndarray[_AnyShape, dtype[Unknown]]" is not assignable to "Sequence[ArrayLike]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/spin.py:206:9 - warning: Expression value is unused (reportUnusedExpression)
+  /Users/arafune/src/arpes/src/arpes/plotting/spin.py:211:5 - warning: Expression value is unused (reportUnusedExpression)
+/Users/arafune/src/arpes/src/arpes/plotting/ui/base.py
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/base.py:224:33 - error: Type "QuadMesh | Unknown | Any | None" is not assignable to declared type "QuadMesh | Image"
+    Type "QuadMesh | Unknown | Any | None" is not assignable to type "QuadMesh | Image"
+      Type "None" is not assignable to type "QuadMesh | Image"
+        "None" is not assignable to "QuadMesh"
+        "None" is not assignable to "Image" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/base.py:226:15 - error: Type "Image | Unknown | Any | None" is not assignable to declared type "QuadMesh | Image"
+    Type "Image | Unknown | Any | None" is not assignable to type "QuadMesh | Image"
+      Type "None" is not assignable to type "QuadMesh | Image"
+        "None" is not assignable to "QuadMesh"
+        "None" is not assignable to "Image" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/base.py:277:12 - error: Type "DynamicMap | Unknown | Any | None" is not assignable to return type "DynamicMap"
+    Type "DynamicMap | Unknown | Any | None" is not assignable to type "DynamicMap"
+      "None" is not assignable to "DynamicMap" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/plotting/ui/combine.py
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/combine.py:248:16 - error: Type "QuadMesh | Unknown | Any | None" is not assignable to return type "QuadMesh | Image"
+    Type "QuadMesh | Unknown | Any | None" is not assignable to type "QuadMesh | Image"
+      Type "None" is not assignable to type "QuadMesh | Image"
+        "None" is not assignable to "QuadMesh"
+        "None" is not assignable to "Image" (reportReturnType)
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/combine.py:256:12 - error: Type "Unknown | DynamicMap | Any" is not assignable to return type "Dynamic"
+    Type "Unknown | DynamicMap | Any" is not assignable to type "Dynamic"
+      "DynamicMap" is not assignable to "Dynamic" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/plotting/ui/fit.py
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/fit.py:97:23 - error: Cannot access attribute "PointerX" for class "type[annotate]"
+    Attribute "PointerX" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/fit.py:116:33 - error: Type "QuadMesh | Unknown | Any | None" is not assignable to declared type "QuadMesh | Image"
+    Type "QuadMesh | Unknown | Any | None" is not assignable to type "QuadMesh | Image"
+      Type "None" is not assignable to type "QuadMesh | Image"
+        "None" is not assignable to "QuadMesh"
+        "None" is not assignable to "Image" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/fit.py:118:15 - error: Type "Image | Unknown | Any | None" is not assignable to declared type "QuadMesh | Image"
+    Type "Image | Unknown | Any | None" is not assignable to type "QuadMesh | Image"
+      Type "None" is not assignable to type "QuadMesh | Image"
+        "None" is not assignable to "QuadMesh"
+        "None" is not assignable to "Image" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/plotting/ui/fit.py:163:12 - error: Operator "<<" not supported for types "DynamicMap | Unknown | NotImplementedType | UniformNdMapping | Overlay" and "DynamicMap* | Unknown | HoloMap | DynamicMap | HoloMap* | NotImplementedType | Any | Self@UniformNdMapping"
+    Operator "<<" not supported for types "UniformNdMapping" and "DynamicMap*"
+    Operator "<<" not supported for types "UniformNdMapping" and "HoloMap"
+    Operator "<<" not supported for types "UniformNdMapping" and "DynamicMap"
+    Operator "<<" not supported for types "UniformNdMapping" and "HoloMap*"
+    Operator "<<" not supported for types "UniformNdMapping" and "DynamicMap*"
+    Operator "<<" not supported for types "UniformNdMapping" and "UniformNdMapping*" (reportOperatorIssue)
+/Users/arafune/src/arpes/src/arpes/preparation/axis.py
+  /Users/arafune/src/arpes/src/arpes/preparation/axis.py:298:24 - error: Argument of type "tuple[float, ...]" cannot be assigned to parameter "array" of type "DataArray | Dataset" in function "__call__"
+    Type "tuple[float, ...]" is not assignable to type "DataArray | Dataset"
+      "tuple[float, ...]" is not assignable to "DataArray"
+      "tuple[float, ...]" is not assignable to "Dataset" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/preparation/axis.py:326:30 - error: Argument of type "Hashable" cannot be assigned to parameter of type "str"
+    "Hashable" is not assignable to "str" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/preparation/hemisphere.py
+  /Users/arafune/src/arpes/src/arpes/preparation/hemisphere.py:46:12 - error: "delta_low" is possibly unbound (reportPossiblyUnboundVariable)
+  /Users/arafune/src/arpes/src/arpes/preparation/hemisphere.py:46:29 - error: "delta_high" is possibly unbound (reportPossiblyUnboundVariable)
+  /Users/arafune/src/arpes/src/arpes/preparation/hemisphere.py:47:17 - error: "delta_low" is possibly unbound (reportPossiblyUnboundVariable)
+  /Users/arafune/src/arpes/src/arpes/preparation/hemisphere.py:49:17 - error: "delta_high" is possibly unbound (reportPossiblyUnboundVariable)
+  /Users/arafune/src/arpes/src/arpes/preparation/hemisphere.py:50:9 - error: Operator "+=" not supported for types "int | None" and "Literal[1]"
+    Operator "+" not supported for types "None" and "Literal[1]" (reportOperatorIssue)
+/Users/arafune/src/arpes/src/arpes/preparation/tof.py
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:137:9 - error: No overloads for "__setitem__" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:137:9 - error: Argument of type "str" cannot be assigned to parameter "key" of type "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__setitem__"
+    "str" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:141:12 - error: Type "(coords: DataArray, axis: str = "") -> tuple[DataArray, ...]" is not assignable to return type "(...) -> tuple[DataArray]"
+    Type "(coords: DataArray, axis: str = "") -> tuple[DataArray, ...]" is not assignable to type "(...) -> tuple[DataArray]"
+      Function return type "tuple[DataArray, ...]" is incompatible with type "tuple[DataArray]"
+        "tuple[DataArray, ...]" is not assignable to "tuple[DataArray]"
+          Tuple size mismatch; expected 1 but received indeterminate (reportReturnType)
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:186:9 - error: No overloads for "__setitem__" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:186:9 - error: Argument of type "str" cannot be assigned to parameter "key" of type "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__setitem__"
+    "str" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:210:49 - error: Argument of type "Hashable" cannot be assigned to parameter "dataarray" of type "DataArray"
+    "Hashable" is not assignable to "DataArray" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:233:14 - error: Argument of type "(...) -> tuple[DataArray]" cannot be assigned to parameter "func" of type "AxisCallable" in function "transform_dataarray_axis"
+    Type "(...) -> tuple[DataArray]" is not assignable to type "(array: DataArray | Dataset, /, ..., axis: int) -> NDArray[floating[Any]]"
+      Function return type "tuple[DataArray]" is incompatible with type "NDArray[floating[Any]]"
+        "tuple[DataArray]" is not assignable to "ndarray[_AnyShape, dtype[floating[Any]]]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:263:14 - error: Argument of type "(...) -> tuple[DataArray]" cannot be assigned to parameter "func" of type "AxisCallable" in function "transform_dataarray_axis"
+    Type "(...) -> tuple[DataArray]" is not assignable to type "(array: DataArray | Dataset, /, ..., axis: int) -> NDArray[floating[Any]]"
+      Function return type "tuple[DataArray]" is incompatible with type "NDArray[floating[Any]]"
+        "tuple[DataArray]" is not assignable to "ndarray[_AnyShape, dtype[floating[Any]]]" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/preparation/tof.py:267:19 - error: Argument of type "() -> Literal['kinetic_spectrum']" cannot be assigned to parameter "prep_name" of type "(str) -> str" in function "transform_dataarray_axis"
+    Type "() -> Literal['kinetic_spectrum']" is not assignable to type "(str) -> str"
+      Function accepts too few positional parameters; expected 1 but received 0 (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/simulation.py
+  /Users/arafune/src/arpes/src/arpes/simulation.py:368:27 - error: Argument of type "ndarray[tuple[int], dtype[float64]] | ndarray[_AnyShape, dtype[floating[Any]]]" cannot be assigned to parameter "x" of type "NDArray[float64]" in function "fermi_dirac"
+    Type "ndarray[tuple[int], dtype[float64]] | ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to type "NDArray[float64]"
+      "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to "ndarray[_AnyShape, dtype[float64]]"
+        Type parameter "_DTypeT_co@ndarray" is covariant, but "dtype[floating[Any]]" is not a subtype of "dtype[float64]"
+          "dtype[floating[Any]]" is not assignable to "dtype[float64]"
+            Type parameter "_ScalarT_co@dtype" is covariant, but "floating[Any]" is not a subtype of "float64" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/simulation.py:524:9 - error: No overloads for "imag" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/simulation.py:524:17 - error: Argument of type "tuple[Dispatchable]" cannot be assigned to parameter "val" of type "ArrayLike" in function "imag"
+    Type "tuple[Dispatchable]" is not assignable to type "ArrayLike"
+      "tuple[Dispatchable]" is incompatible with protocol "Buffer"
+        "__buffer__" is not present
+      "tuple[Dispatchable]" is incompatible with protocol "_SupportsArray[dtype[Any]]"
+        "__array__" is not present
+      "tuple[Dispatchable]" is incompatible with protocol "_NestedSequence[_SupportsArray[dtype[Any]]]"
+        "__getitem__" is an incompatible type
+          No overloaded function matches type "(index: int, /) -> (_T_co@_NestedSequence | _NestedSequence[_T_co@_NestedSequence])"
+    ... (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/utilities/combine.py
+  /Users/arafune/src/arpes/src/arpes/utilities/combine.py:100:16 - error: Type "tuple[str | int | tuple[int, ...] | tuple[str, ...], int | str | tuple[int, ...] | tuple[str, ...]]" is not assignable to return type "tuple[int | str, ...]"
+    Type "str | int | tuple[int, ...] | tuple[str, ...]" is not assignable to type "int | str"
+      Type "tuple[int, ...]" is not assignable to type "int | str"
+        "tuple[int, ...]" is not assignable to "int"
+        "tuple[int, ...]" is not assignable to "str"
+    Type "int | str | tuple[int, ...] | tuple[str, ...]" is not assignable to type "int | str"
+      Type "tuple[int, ...]" is not assignable to type "int | str"
+        "tuple[int, ...]" is not assignable to "int"
+        "tuple[int, ...]" is not assignable to "str" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/utilities/conversion/api.py
+  /Users/arafune/src/arpes/src/arpes/utilities/conversion/api.py:208:20 - error: Argument of type "dict[MOMENTUM, float] | None" cannot be assigned to parameter "resolution" of type "dict[str, float] | None" in function "get_coordinates"
+    Type "dict[MOMENTUM, float] | None" is not assignable to type "dict[str, float] | None"
+      Type "dict[MOMENTUM, float]" is not assignable to type "dict[str, float] | None"
+        "dict[MOMENTUM, float]" is not assignable to "dict[str, float]"
+          Type parameter "_KT@dict" is invariant, but "MOMENTUM" is not the same as "str"
+        "dict[MOMENTUM, float]" is not assignable to "None" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/utilities/conversion/api.py:209:16 - error: Argument of type "dict[MOMENTUM, tuple[float, float]]" cannot be assigned to parameter "bounds" of type "dict[str, tuple[float, float]] | None" in function "get_coordinates"
+    Type "dict[MOMENTUM, tuple[float, float]]" is not assignable to type "dict[str, tuple[float, float]] | None"
+      "dict[MOMENTUM, tuple[float, float]]" is not assignable to "dict[str, tuple[float, float]]"
+        Type parameter "_KT@dict" is invariant, but "MOMENTUM" is not the same as "str"
+      "dict[MOMENTUM, tuple[float, float]]" is not assignable to "None" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/utilities/conversion/api.py:275:12 - error: Type "DataTree" is not assignable to return type "DataArray"
+    "DataTree" is not assignable to "DataArray" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/utilities/funcutils.py
+  /Users/arafune/src/arpes/src/arpes/utilities/funcutils.py:60:5 - error: Parameter declaration "is_leaf" is obscured by a declaration of the same name (reportRedeclaration)
+  /Users/arafune/src/arpes/src/arpes/utilities/funcutils.py:87:50 - error: Type parameter "DataType" is not included in the type parameter list for "lift_dataarray_to_generic" (reportGeneralTypeIssues)
+  /Users/arafune/src/arpes/src/arpes/utilities/funcutils.py:88:27 - error: Type parameter "DataType" is not included in the type parameter list for "lift_dataarray_to_generic" (reportGeneralTypeIssues)
+  /Users/arafune/src/arpes/src/arpes/utilities/funcutils.py:88:41 - error: Type parameter "DataType" is not included in the type parameter list for "lift_dataarray_to_generic" (reportGeneralTypeIssues)
+  /Users/arafune/src/arpes/src/arpes/utilities/funcutils.py:97:20 - error: Type "DataType@lift_dataarray_to_generic" is not assignable to return type "DataType@func_wrapper"
+    Type "DataType@lift_dataarray_to_generic" is not assignable to type "DataType@func_wrapper"
+    Type "DataArray* | Dataset*" is not assignable to type "DataArray"
+      "Dataset*" is not assignable to "DataArray" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/utilities/region.py
+  /Users/arafune/src/arpes/src/arpes/utilities/region.py:215:20 - error: Type "object" is not assignable to return type "slice[Any, Any, Any] | ((...) -> slice[Any, Any, Any])"
+    Type "object" is not assignable to type "slice[Any, Any, Any] | ((...) -> slice[Any, Any, Any])"
+      "object" is not assignable to "slice[Any, Any, Any]"
+      Type "object" is not assignable to type "(...) -> slice[Any, Any, Any]" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/utilities/selections.py
+  /Users/arafune/src/arpes/src/arpes/utilities/selections.py:102:38 - error: Type "dict[str, float | None]" is not assignable to declared type "dict[str, float]" (reportAssignmentType)
+  /Users/arafune/src/arpes/src/arpes/utilities/selections.py:354:16 - error: Type "NDArray[Incomplete] | NDArray[bool_]" is not assignable to return type "NDArray[floating[Any]]"
+    Type "NDArray[Incomplete] | NDArray[bool_]" is not assignable to type "NDArray[floating[Any]]"
+      "ndarray[_AnyShape, dtype[bool_]]" is not assignable to "ndarray[_AnyShape, dtype[floating[Any]]]"
+        Type parameter "_DTypeT_co@ndarray" is covariant, but "dtype[bool_]" is not a subtype of "dtype[floating[Any]]"
+          "dtype[bool_]" is not assignable to "dtype[floating[Any]]"
+            Type parameter "_ScalarT_co@dtype" is covariant, but "bool_" is not a subtype of "floating[Any]" (reportReturnType)
+  /Users/arafune/src/arpes/src/arpes/utilities/selections.py:356:12 - error: Type "ndarray[_AnyShape, dtype[Incomplete]] | ndarray[_AnyShape, dtype[bool_]]" is not assignable to return type "NDArray[floating[Any]]"
+    Type "ndarray[_AnyShape, dtype[Incomplete]] | ndarray[_AnyShape, dtype[bool_]]" is not assignable to type "NDArray[floating[Any]]"
+      "ndarray[_AnyShape, dtype[bool_]]" is not assignable to "ndarray[_AnyShape, dtype[floating[Any]]]"
+        Type parameter "_DTypeT_co@ndarray" is covariant, but "dtype[bool_]" is not a subtype of "dtype[floating[Any]]"
+          "dtype[bool_]" is not assignable to "dtype[floating[Any]]"
+            Type parameter "_ScalarT_co@dtype" is covariant, but "bool_" is not a subtype of "floating[Any]" (reportReturnType)
+  /Users/arafune/src/arpes/src/arpes/utilities/selections.py:402:50 - error: No overloads for "__getitem__" match the provided arguments (reportCallIssue)
+  /Users/arafune/src/arpes/src/arpes/utilities/selections.py:402:50 - error: Argument of type "NDArray[Incomplete] | NDArray[floating[Any]]" cannot be assigned to parameter "key" of type "list[str]" in function "__getitem__"
+    Type "NDArray[Incomplete] | NDArray[floating[Any]]" is not assignable to type "list[str]"
+      "ndarray[_AnyShape, dtype[floating[Any]]]" is not assignable to "list[str]" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/xarray_extensions/_helper/general.py
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/_helper/general.py:45:12 - error: Type "dict[Hashable, int* | slice[Any, Any, Any]* | NDArray[bool_] | Unknown] | dict[Hashable, Unknown]" is not assignable to return type "dict[str, float | int]"
+    Type "dict[Hashable, int* | slice[Any, Any, Any]* | NDArray[bool_] | Unknown] | dict[Hashable, Unknown]" is not assignable to type "dict[str, float | int]"
+      "dict[Hashable, int* | slice[Any, Any, Any]* | NDArray[bool_] | Unknown]" is not assignable to "dict[str, float | int]"
+        Type parameter "_KT@dict" is invariant, but "Hashable" is not the same as "str"
+        Type parameter "_VT@dict" is invariant, but "int* | slice[Any, Any, Any]* | NDArray[bool_] | Unknown" is not the same as "float | int" (reportReturnType)
+/Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/fit.py
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/fit.py:287:55 - error: Argument of type "DataArray" cannot be assigned to parameter "data" of type "Dataset | None" in function "__init__"
+    Type "DataArray" is not assignable to type "Dataset | None"
+      "DataArray" is not assignable to "Dataset"
+      "DataArray" is not assignable to "None" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/general.py
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/general.py:622:28 - error: Expression of type "None" cannot be assigned to parameter of type "DTypeLike"
+    Type "None" is not assignable to type "DTypeLike"
+      "None" is not assignable to "type"
+      "None" is not assignable to "str"
+      "None" is not assignable to "dtype[Any]"
+      "None" is incompatible with protocol "_HasDType[dtype[Any]]"
+        "dtype" is not present
+      "None" is incompatible with protocol "_HasNumPyDType[dtype[Any]]"
+        "__numpy_dtype__" is not present
+    ... (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/general.py:675:28 - error: Argument of type "DataArray" cannot be assigned to parameter of type "DataType@map_axes"
+    Type "DataArray" is not assignable to type "DataType@map_axes" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/general.py:692:28 - error: Expression of type "None" cannot be assigned to parameter of type "DTypeLike"
+    Type "None" is not assignable to type "DTypeLike"
+      "None" is not assignable to "type"
+      "None" is not assignable to "str"
+      "None" is not assignable to "dtype[Any]"
+      "None" is incompatible with protocol "_HasDType[dtype[Any]]"
+        "dtype" is not present
+      "None" is incompatible with protocol "_HasNumPyDType[dtype[Any]]"
+        "__numpy_dtype__" is not present
+    ... (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py:75:35 - error: Cannot access attribute "attrs" for class "object*"
+    Attribute "attrs" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py:92:19 - error: Cannot access attribute "attrs" for class "object*"
+    Attribute "attrs" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py:107:47 - error: Argument of type "DataType@ARPESAngleProperty" cannot be assigned to parameter "data" of type "DataType@switched_angle_unit" in function "switched_angle_unit"
+    Type "DataType@ARPESAngleProperty" is not assignable to constrained type variable "DataType" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py:114:45 - error: Argument of type "DataType@ARPESAngleProperty" cannot be assigned to parameter "data" of type "DataType@switch_angle_unit" in function "switch_angle_unit"
+    Type "DataType@ARPESAngleProperty" is not assignable to constrained type variable "DataType" (reportArgumentType)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py:325:23 - error: Cannot access attribute "attrs" for class "object*"
+    Attribute "attrs" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py:328:23 - error: Cannot access attribute "attrs" for class "object*"
+    Attribute "attrs" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py:340:19 - error: Cannot access attribute "attrs" for class "object*"
+    Attribute "attrs" is unknown (reportAttributeAccessIssue)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/property.py:989:24 - error: Argument of type "Literal['parent_id']" cannot be assigned to parameter "key" of type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" in function "__getitem__"
+    Type "Literal['parent_id']" is not assignable to type "SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]"
+      "Literal['parent_id']" is incompatible with protocol "SupportsIndex"
+        "__index__" is not present
+      "Literal['parent_id']" is not assignable to "slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None]" (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/spectroscopy.py
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/spectroscopy.py:289:16 - error: Type "Figure" is not assignable to return type "Axes | Path | tuple[Figure, NDArray[object_]]"
+    Type "Figure" is not assignable to type "Axes | Path | tuple[Figure, NDArray[object_]]"
+      "Figure" is not assignable to "Axes"
+      "Figure" is not assignable to "Path"
+      "Figure" is not assignable to "tuple[Figure, NDArray[object_]]" (reportReturnType)
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/spectroscopy.py:289:50 - error: Argument of type "Self@ARPESDataArrayAccessor" cannot be assigned to parameter "owner" of type "SpectrumOwner" in function "reference_plot"
+    "ARPESDataArrayAccessor*" is incompatible with protocol "SpectrumOwner"
+      "_referenced_scans_for_spatial_plot" is an incompatible type
+        Type "(*, use_id: bool = True, pattern: str = "{}.png", out: str | Path = "") -> (Path | tuple[Figure, NDArray[object_]])" is not assignable to type "(**kwargs: Incomplete) -> (Axes | Path | tuple[Figure, NDArray[object_]])"
+          Parameter "**kwargs" has no corresponding parameter (reportArgumentType)
+/Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/spectrum_type.py
+  /Users/arafune/src/arpes/src/arpes/xarray_extensions/accessor/spectrum_type.py:134:16 - error: Type "Axes | Path | tuple[Figure, NDArray[object_]]" is not assignable to return type "Figure"
+    Type "Axes | Path | tuple[Figure, NDArray[object_]]" is not assignable to type "Figure"
+      "Axes" is not assignable to "Figure" (reportReturnType)
+211 errors, 3 warnings, 0 informations

@@ -131,6 +131,10 @@ def cut_dispersion_plot(  # noqa: PLR0913, PLR0915  # type: ignore[arg-type]
         return left_mask if x.shape == left_mask.shape else right_mask
 
     x_dim, y_dim, z_dim = tuple(new_dim_order)
+    # Cast dimensions to str for use in dict unpacking
+    x_dim_str = str(x_dim)
+    y_dim_str = str(y_dim)
+    z_dim_str = str(z_dim)
     x_coords, y_coords, _ = (
         data.coords[x_dim],
         data.coords[y_dim],
@@ -173,9 +177,9 @@ def cut_dispersion_plot(  # noqa: PLR0913, PLR0915  # type: ignore[arg-type]
     )
 
     # color right edge
-    right_sel = {}
+    right_sel: dict[str, Any] = {}
     edge_val = np.max(lower_part.coords[x_dim].data)
-    right_sel[x_dim] = edge_val
+    right_sel[x_dim_str] = edge_val
     right_edge = lower_part.S.fat_sel(**right_sel)
 
     Ys, Zs = np.meshgrid(lower_part.coords[y_dim], lower_part.coords[z_dim])
@@ -195,9 +199,9 @@ def cut_dispersion_plot(  # noqa: PLR0913, PLR0915  # type: ignore[arg-type]
     )
 
     # color left edge
-    left_sel = {}
+    left_sel: dict[str, Any] = {}
     edge_val = np.min(lower_part.coords[y_dim].data)
-    left_sel[y_dim] = edge_val
+    left_sel[y_dim_str] = edge_val
     left_edge = lower_part.S.fat_sel(**left_sel)
 
     Xs, Zs = np.meshgrid(lower_part.coords[x_dim], lower_part.coords[z_dim])
@@ -235,8 +239,8 @@ def cut_dispersion_plot(  # noqa: PLR0913, PLR0915  # type: ignore[arg-type]
     )
 
     # determine the axis along X, Y
-    axis_X = bz.axis_along(data, "X")
-    axis_Y = bz.axis_along(data, "Y")
+    axis_X = str(bz.axis_along(data, "X"))
+    axis_Y = str(bz.axis_along(data, "Y"))
 
     # left and right inset faces
     inset_face = slice_along_path(
@@ -334,6 +338,7 @@ def hv_reference_scan(
     """A reference plot for photon energy scans. Used internally by other code."""
     fs = data.S.fat_sel(eV=e_cut)
     fs = normalize_dim(fs, "hv", keep_id=True)
+    assert isinstance(fs, xr.DataArray)
     fs.data -= bkg_subtraction * np.mean(fs.data)
     fs.data[fs.data < 0] = 0
 
@@ -405,6 +410,7 @@ def reference_scan_fermi_surface(
     handles = []
     for index, row in referenced_scans.iterrows():
         scan = load_data(row.id)
+        assert isinstance(scan, type(data))
 
         remapped_coords = remap_coords_to(scan, data)
         dim_order = [ax.get_xlabel(), ax.get_ylabel()]
@@ -470,7 +476,7 @@ def labeled_fermi_surface(  # noqa: PLR0913
     if include_symmetry_points:
         for point_name, point_location in data.S.iter_symmetry_points:
             warnings.warn("Symmetry point locations are not k-converted", stacklevel=2)
-            coords: Sequence[float] = [point_location[d] for d in dim_order]
+            coords: tuple[float, ...] = tuple(point_location[d] for d in dim_order)
             ax.plot(*coords, marker=".", color=marker_color)
             ax.annotate(
                 label_for_symmetry_point(point_name),

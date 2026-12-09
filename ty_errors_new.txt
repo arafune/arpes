@@ -1,0 +1,2632 @@
+error[invalid-argument-type]: Method `__getitem__` of type `Overload[(key: _ArrayInt_co | tuple[_ArrayInt_co, ...], /) -> ndarray[_AnyShape, dtype[Unknown]], (key: SupportsIndex | tuple[SupportsIndex, ...], /) -> Any, (key: _ToIndices, /) -> ndarray[_AnyShape, dtype[Unknown]], (key: str, /) -> ndarray[_AnyShape, dtype[Any]], (key: list[str], /) -> ndarray[_AnyShape, dtype[void]]]` cannot be called with key of type `list[Any | signedinteger[_NBitIntP] | ndarray[_AnyShape, dtype[signedinteger[_NBitIntP]]] | int]` on object of type `ndarray[_AnyShape, dtype[Unknown]]`
+  --> src/arpes/analysis/background.py:45:15
+   |
+45 |     support = points[xis]
+   |               ^^^^^^
+
+error[invalid-argument-type]: Argument to function `_correct_params_with_stray_marginal` is incorrect
+   --> src/arpes/analysis/band_analysis.py:431:21
+    |
+431 |                     params=params,
+    |                     ^^^^^^^^^^^^^ Expected `dict[Hashable, ParametersArgs]`, found `ParametersArgs`
+info: TypedDict `ParametersArgs` is not assignable to `dict`
+help: A TypedDict is not usually assignable to any `dict[..]` type; `dict` types allow destructive operations like `clear()`
+help: Consider using `Mapping[..]` instead of `dict[..]`
+info: Function defined here
+   --> src/arpes/analysis/band_analysis.py:674:5
+    |
+674 | def _correct_params_with_stray_marginal(
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+675 |     params: dict[Hashable, ParametersArgs],
+    |     -------------------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `_instantiate_band` is incorrect
+   --> src/arpes/analysis/band_analysis.py:467:46
+    |
+467 |         internal_models = [_instantiate_band(b) for bs in partial_bands for b in bs]
+    |                                              ^ Expected `dict[str, Any]`, found `BandDescription | dict[str, bool | type[Band] | str | dict[Unknown, Unknown]]`
+info: element `BandDescription` of union `BandDescription | dict[str, bool | type[Band] | str | dict[Unknown, Unknown]]` is not assignable to `dict[str, Any]`
+info: └── TypedDict `BandDescription` is not assignable to `dict`
+help: A TypedDict is not usually assignable to any `dict[..]` type; `dict` types allow destructive operations like `clear()`
+help: Consider using `Mapping[..]` instead of `dict[..]`
+info: Function defined here
+   --> src/arpes/analysis/band_analysis.py:514:5
+    |
+514 | def _instantiate_band(partial_band: dict[str, Any]) -> lf.Model:
+    |     ^^^^^^^^^^^^^^^^^ ---------------------------- Parameter declared here
+
+error[missing-argument]: No argument provided for required parameter `func` of `Model.__init__`
+   --> src/arpes/analysis/band_analysis.py:565:21
+    |
+565 |         fit_model = band_inst.fit_cls(prefix=band_inst.label)
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+info: Parameter declared here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/lmfit/model.py:217:24
+    |
+217 |     def __init__(self, func, independent_vars=None, param_names=None,
+    |                        ^^^^
+
+error[missing-argument]: No argument provided for required parameter `func` of `Model.__init__`
+   --> src/arpes/analysis/band_analysis.py:598:28
+    |
+598 |         internal_models = [band.fit_cls(prefix=band.label) for band in raw_bands]
+    |                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+info: Parameter declared here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/lmfit/model.py:217:24
+    |
+217 |     def __init__(self, func, independent_vars=None, param_names=None,
+    |                        ^^^^
+
+error[missing-union-attribute]: Attribute `items` is not defined on `None` in union `None | Unknown`
+   --> src/arpes/analysis/band_analysis.py:601:39
+    |
+601 |             **{k: v.value for k, v in closest_model_params.items()},
+    |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-typed-dict-field]: Cannot overwrite TypedDict field `n_composition` while merging base classes
+  --> src/arpes/analysis/decomposition.py:83:7
+   |
+83 | class DecompositionParam(PCAParam, FastICAParam, NMFParam, FactorAnalysisParam):  # type: ignore[misc,invalid-typed-dict-field]
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Inherited mutable field type `int | Literal["auto"] | None` is incompatible with `float | Literal["mle", "auto"] | None`
+info: Field declaration
+  --> src/arpes/analysis/decomposition.py:32:5
+   |
+32 |     n_composition: float | Literal["mle", "auto"] | None
+   |     ---------------------------------------------------- Field `n_composition` already inherited from another base here
+info: Field declaration
+  --> src/arpes/analysis/decomposition.py:57:5
+   |
+57 |     n_composition: int | Literal["auto"] | None
+   |     ------------------------------------------- Inherited field `n_composition` declared here on base `NMFParam`
+
+error[invalid-typed-dict-field]: Cannot overwrite TypedDict field `whiten` while merging base classes
+  --> src/arpes/analysis/decomposition.py:83:7
+   |
+83 | class DecompositionParam(PCAParam, FastICAParam, NMFParam, FactorAnalysisParam):  # type: ignore[misc,invalid-typed-dict-field]
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Inherited mutable field type `bool | Literal["unit-variance", "arbitrary-variance"]` is incompatible with `str | bool`
+info: Field declaration
+  --> src/arpes/analysis/decomposition.py:34:5
+   |
+34 |     whiten: str | bool | Literal["unit-variance", "arbitrary-variance"]
+   |     ------------------------------------------------------------------- Field `whiten` already inherited from another base here
+info: Field declaration
+  --> src/arpes/analysis/decomposition.py:46:5
+   |
+46 |     whiten: bool | Literal["unit-variance", "arbitrary-variance"]
+   |     ------------------------------------------------------------- Inherited field `whiten` declared here on base `FastICAParam`
+
+warning[redundant-cast]: Value is already of type `Literal[0, 1, -1]`
+   --> src/arpes/analysis/derivative.py:145:9
+    |
+145 |     d = cast(DELTA, delta)
+    |         ^^^^^^^^^^^^^^^^^^
+help: Remove the redundant `cast`
+    |
+144 |     # Cast delta to DELTA type for type checker
+    -     d = cast(DELTA, delta)
+145 +     d = delta
+146 |     neg_d = cast(DELTA, -delta)  # type: ignore[arg-type]
+    |
+
+error[invalid-argument-type]: Argument to function `is_dict_kspacecoords` is incorrect
+   --> src/arpes/analysis/forward_conversion.py:135:29
+    |
+135 |     if is_dict_kspacecoords(coords_around_target):
+    |                             ^^^^^^^^^^^^^^^^^^^^ Expected `dict[Hashable, NDArray[floating[Any]]] | dict[str, NDArray[floating[Any]]]`, found `dict[Hashable, _Array1D[float64]]`
+info: Function defined here
+  --> src/arpes/_typing/utils.py:50:5
+   |
+50 | def is_dict_kspacecoords(
+   |     ^^^^^^^^^^^^^^^^^^^^
+51 |     a_dict: dict[Hashable, NDArray[np.floating]] | dict[str, NDArray[np.floating]],
+   |     ------------------------------------------------------------------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/analysis/forward_conversion.py:138:13
+    |
+138 |             coords=coords_around_target,
+    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `KspaceCoords | None`, found `dict[Hashable, _Array1D[float64]]`
+
+error[invalid-argument-type]: Argument to function `determine_broadened_fermi_distribution` is incorrect
+   --> src/arpes/analysis/gap.py:112:61
+    |
+112 |     broadening_fit = determine_broadened_fermi_distribution(reference_data, **kwargs)
+    |                                                             ^^^^^^^^^^^^^^ Expected `DataArray`, found `DataType@normalize_by_fermi_dirac`
+info: Function defined here
+  --> src/arpes/analysis/gap.py:30:5
+   |
+30 | def determine_broadened_fermi_distribution(
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+31 |     data: xr.DataArray,
+   |     ------------------ Parameter declared here
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/analysis/moire.py:118:12
+    |
+116 | ) -> NDArray[np.float64]:
+    |      ------------------- Expected `NDArray[float64]` because of return type
+117 |     moded = np.stack([mod_points_to_lattice(x, a, b) for x in pts], axis=1)
+118 |     return np.min(np.stack([pdist(x) for x in moded], axis=-1), axis=0)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `NDArray[float64]`, found `NDArray[floating[Any]]`
+
+error[invalid-argument-type]: Method `__getitem__` of type `bound method dict[str, float].__getitem__(key: str, /) -> float` cannot be called with key of type `Hashable` on object of type `dict[str, float]`
+  --> src/arpes/analysis/path.py:68:62
+   |
+68 |         scaling_array: NDArray[np.float64] = np.array([float(scaling[d]) for d in order], dtype=np.float64)
+   |                                                              ^^^^^^^
+
+error[invalid-assignment]: Object of type `NDArray[float64]` is not assignable to `float | Dataset | dict[str, float] | None`
+  --> src/arpes/analysis/path.py:69:19
+   |
+69 |         scaling = scaling_array
+   |                   ^^^^^^^^^^^^^ Incompatible value of type `NDArray[float64]`
+   |
+  ::: src/arpes/analysis/path.py:43:14
+   |
+43 |     scaling: float | xr.Dataset | dict[str, float] | None = None,
+   |              -------------------------------------------- Declared type
+
+error[invalid-argument-type]: Argument to function `to_dataarray` is incorrect
+   --> src/arpes/analysis/path.py:113:40
+    |
+113 |     return xr.Dataset({k: to_dataarray(k) for k in order})
+    |                                        ^ Expected `str`, found `Hashable`
+info: Function defined here
+   --> src/arpes/analysis/path.py:107:9
+    |
+107 |     def to_dataarray(name: str) -> xr.DataArray:
+    |         ^^^^^^^^^^^^ --------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `slice_along_path` is incorrect
+   --> src/arpes/analysis/pocket.py:216:13
+    |
+216 | /             np.array(
+217 | |                 [
+218 | |                     dict(zip(fermi_surface_dims, point, strict=True))
+219 | |                     for point in [center_as_vector, far]
+220 | |                 ],
+221 | |             ),
+    | |_____________^ Expected `list[Hashable | dict[Hashable, float]]`, found `NDArray[Unknown]`
+info: Function defined here
+   --> src/arpes/analysis/path.py:158:5
+    |
+158 | def slice_along_path(  # noqa: PLR0913
+    |     ^^^^^^^^^^^^^^^^
+159 |     arr: xr.DataArray,
+160 |     interpolation_points: list[Hashable | dict[Hashable, float]],
+    |     ------------------------------------------------------------ Parameter declared here
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/analysis/pocket.py:241:12
+    |
+241 |     return slices, angles
+    |            ^^^^^^^^^^^^^^ expected `tuple[list[DataArray], list[float]]`, found `tuple[list[Dataset], _Array1D[float64]]`
+    |
+   ::: src/arpes/analysis/pocket.py:168:6
+    |
+168 | ) -> tuple[list[xr.DataArray], list[float]]:
+    |      -------------------------------------- Expected `tuple[list[DataArray], list[float]]` because of return type
+info: the first tuple element is not compatible: `list[Dataset]` is not assignable to `list[DataArray]`
+
+error[invalid-argument-type]: Argument to function `curves_along_pocket` is incorrect
+   --> src/arpes/analysis/pocket.py:302:42
+    |
+302 |     slices, angles = curves_along_pocket(data, **kwargs)
+    |                                          ^^^^ Expected `DataArray`, found `XrTypes`
+info: element `Dataset` of union `DataArray | Dataset` is not assignable to `DataArray`
+info: Function defined here
+   --> src/arpes/analysis/pocket.py:162:5
+    |
+162 | def curves_along_pocket(
+    |     ^^^^^^^^^^^^^^^^^^^
+163 |     data: xr.DataArray,
+    |     ------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument to function `lift_dataarray_to_generic` is incorrect
+  --> src/arpes/analysis/statistics.py:21:1
+   |
+21 | @lift_dataarray_to_generic
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `(DataArray, /, *args: Unknown, **kwargs: Unknown) -> DataType@lift_dataarray_to_generic`, found `def mean_and_deviation(data: DataArray, axis: str = "", name: str = "") -> Dataset`
+info: incompatible return types: `Dataset` is not assignable to `DataType@lift_dataarray_to_generic`
+info: Function defined here
+  --> src/arpes/utilities/funcutils.py:86:5
+   |
+86 | def lift_dataarray_to_generic[**P](
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+87 |     func: Callable[Concatenate[xr.DataArray, P], DataType],
+   |     ------------------------------------------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/analysis/tarpes.py:158:34
+    |
+158 |         spectrum = normalize_dim(spectrum, "delay")
+    |                                  ^^^^^^^^ Expected `DataType@lift_dataarray_to_generic`, found `DataArray`
+
+error[invalid-argument-type]: Argument to function `find_t_for_max_intensity` is incorrect
+   --> src/arpes/analysis/tarpes.py:163:39
+    |
+163 |         t0 = find_t_for_max_intensity(spectrum)
+    |                                       ^^^^^^^^ Expected `DataArray`, found `DataArray | DataType@lift_dataarray_to_generic`
+info: element `DataType@lift_dataarray_to_generic` of union `DataArray | DataType@lift_dataarray_to_generic` is not assignable to `DataArray`
+info: Function defined here
+   --> src/arpes/analysis/tarpes.py:179:5
+    |
+179 | def find_t_for_max_intensity(
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+180 |     data: xr.DataArray,
+    |     ------------------ Parameter declared here
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/analysis/tarpes.py:176:12
+    |
+176 |     return subtracted
+    |            ^^^^^^^^^^ expected `DataArray`, found `DataArray | DataType@lift_dataarray_to_generic | Unknown`
+    |
+   ::: src/arpes/analysis/tarpes.py:137:6
+    |
+137 | ) -> xr.DataArray:
+    |      ------------ Expected `DataArray` because of return type
+info: element `DataType@lift_dataarray_to_generic` of union `DataArray | DataType@lift_dataarray_to_generic | Unknown` is not assignable to `DataArray`
+
+error[invalid-argument-type]: Argument to function `lift_dataarray_to_generic` is incorrect
+   --> src/arpes/bootstrap.py:102:1
+    |
+102 | @lift_dataarray_to_generic
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `(DataArray, /, *args: Unknown, **kwargs: Unknown) -> DataType@lift_dataarray_to_generic`, found `def resample_cycle(data: DataArray, prior_adjustment: float = 1) -> DataArray`
+info: incompatible return types: `DataArray` is not assignable to `DataType@lift_dataarray_to_generic`
+info: Function defined here
+  --> src/arpes/utilities/funcutils.py:86:5
+   |
+86 | def lift_dataarray_to_generic[**P](
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+87 |     func: Callable[Concatenate[xr.DataArray, P], DataType],
+   |     ------------------------------------------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument to function `lift_dataarray_to_generic` is incorrect
+   --> src/arpes/bootstrap.py:132:1
+    |
+132 | @lift_dataarray_to_generic
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `(DataArray, /, *args: Unknown, **kwargs: Unknown) -> DataType@lift_dataarray_to_generic`, found `def resample(data: DataArray, prior_adjustment: float = 1) -> DataArray`
+info: incompatible return types: `DataArray` is not assignable to `DataType@lift_dataarray_to_generic`
+info: Function defined here
+  --> src/arpes/utilities/funcutils.py:86:5
+   |
+86 | def lift_dataarray_to_generic[**P](
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+87 |     func: Callable[Concatenate[xr.DataArray, P], DataType],
+   |     ------------------------------------------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument to function `lift_dataarray_to_generic` is incorrect
+   --> src/arpes/bootstrap.py:155:1
+    |
+155 | @lift_dataarray_to_generic
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `(DataArray, /, *args: Unknown, **kwargs: Unknown) -> DataType@lift_dataarray_to_generic`, found `def resample_true_counts(data: DataArray) -> DataArray`
+info: incompatible return types: `DataArray` is not assignable to `DataType@lift_dataarray_to_generic`
+info: Function defined here
+  --> src/arpes/utilities/funcutils.py:86:5
+   |
+86 | def lift_dataarray_to_generic[**P](
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+87 |     func: Callable[Concatenate[xr.DataArray, P], DataType],
+   |     ------------------------------------------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument to function `lift_dataarray_to_generic` is incorrect
+   --> src/arpes/bootstrap.py:184:1
+    |
+184 | @lift_dataarray_to_generic
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `(DataArray, /, *args: Unknown, **kwargs: Unknown) -> DataType@lift_dataarray_to_generic`, found `def bootstrap_counts(data: DataArray, n_samples: int = 1000, name: str | None = None) -> Dataset`
+info: incompatible return types: `Dataset` is not assignable to `DataType@lift_dataarray_to_generic`
+info: Function defined here
+  --> src/arpes/utilities/funcutils.py:86:5
+   |
+86 | def lift_dataarray_to_generic[**P](
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+87 |     func: Callable[Concatenate[xr.DataArray, P], DataType],
+   |     ------------------------------------------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/bootstrap.py:214:30
+    |
+214 |         resample_true_counts(data)
+    |                              ^^^^ Expected `DataType@lift_dataarray_to_generic`, found `DataArray`
+
+error[no-matching-overload]: No overload of function `stack` matches arguments
+   --> src/arpes/bootstrap.py:218:21
+    |
+218 |     resampled_arr = np.stack([s.values for s in resampled_sets], axis=0)
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+info: First overload defined here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/numpy/_core/shape_base.pyi:146:1
+    |
+146 | / @overload
+147 | | def stack[ScalarT: np.generic](
+148 | |     arrays: Sequence[_ArrayLike[ScalarT]],
+149 | |     axis: SupportsIndex = 0,
+150 | |     out: None = None,
+151 | |     *,
+152 | |     dtype: None = None,
+153 | |     casting: _CastingKind = "same_kind"
+154 | | ) -> NDArray[ScalarT]: ...
+    | |__________________________^ First overload defined here
+info: Possible overloads for function `stack`:
+info:   [ScalarT](arrays: Sequence[_ArrayLike[ScalarT]], axis: SupportsIndex = 0, out: None = None, *, dtype: None = None, casting: _CastingKind = "same_kind") -> NDArray[ScalarT]
+info:   [ScalarT](arrays: Sequence[ArrayLike], axis: SupportsIndex = 0, out: None = None, *, dtype: _DTypeLike[ScalarT], casting: _CastingKind = "same_kind") -> NDArray[ScalarT]
+info:   (arrays: Sequence[ArrayLike], axis: SupportsIndex = 0, out: None = None, *, dtype: DTypeLike | None = None, casting: _CastingKind = "same_kind") -> NDArray[Any]
+info:   [OutT](arrays: Sequence[ArrayLike], axis: SupportsIndex, out: OutT, *, dtype: DTypeLike | None = None, casting: _CastingKind = "same_kind") -> OutT
+info:   [OutT](arrays: Sequence[ArrayLike], axis: SupportsIndex = 0, *, out: OutT, dtype: DTypeLike | None = None, casting: _CastingKind = "same_kind") -> OutT
+
+error[unsupported-operator]: Unsupported `not in` operation
+   --> src/arpes/bootstrap.py:377:64
+    |
+377 |             if isinstance(arg, (xr.DataArray, xr.Dataset)) and i not in skip
+    |                                                                -^^^^^^^^----
+    |                                                                |        |
+    |                                                                |        Has type `Iterable[int] | None`
+    |                                                                Has type `int`
+info: Operation fails because operator `not in` is not supported between objects of type `int` and `None`
+
+error[unsupported-operator]: Unsupported `not in` operation
+   --> src/arpes/bootstrap.py:387:77
+    |
+387 |             k for k, v in kwargs.items() if isinstance(v, xr.DataArray) and k not in skip
+    |                                                                             -^^^^^^^^----
+    |                                                                             |        |
+    |                                                                             |        Has type `Iterable[int] | None`
+    |                                                                             Has type `str`
+info: Operation fails because operator `not in` is not supported between objects of type `str` and `None`
+
+error[no-matching-overload]: No overload of bound method `ndarray.sum` matches arguments
+  --> src/arpes/correction/background.py:50:38
+   |
+50 |     density = background.sum("eV") / (np.logical_not(np.isnan(background)) * 1).sum("eV")
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+info: First overload defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/numpy/__init__.pyi:2644:5
+     |
+2644 | /     @override  # type: ignore[override]
+2645 | |     @overload  # ~inexact | timedelta64
+2646 | |     def sum[ScalarT: inexact | timedelta64](
+2647 | |         self: NDArray[ScalarT],
+2648 | |         axis: None = None,
+2649 | |         dtype: None = None,
+2650 | |         out: None = None,
+2651 | |         *,
+2652 | |         keepdims: L[False] | _NoValueType = ...,
+2653 | |         initial: _NumberLike_co | _NoValueType = ...,
+2654 | |         where: _ArrayLikeBool_co | _NoValueType = ...,
+2655 | |     ) -> ScalarT: ...
+     | |_____________________^ First overload defined here
+info: Possible overloads for bound method `sum`:
+info:   [ScalarT](self: NDArray[ScalarT], axis: None = None, dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ScalarT
+info:   [ScalarT](self: NDArray[ScalarT], axis: int | tuple[int, ...], dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> NDArray[ScalarT]
+info:   [ArrayT](self: ArrayT, axis: int | tuple[int, ...] | None = None, dtype: None = None, out: None = None, *, keepdims: Literal[True], initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ArrayT
+info:   (self: NDArray[integer[Any] | bool[bool]], axis: None = None, dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _IntLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> signedinteger[_NBitIntP]
+info:   (self: NDArray[integer[Any] | bool[bool]], axis: int | tuple[int, ...], dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _IntLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> NDArray[signedinteger[_NBitIntP]]
+info:   (self: NDArray[integer[Any] | bool[bool]], axis: int | tuple[int, ...] | None = None, dtype: None = None, out: None = None, *, keepdims: Literal[True], initial: _IntLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_ShapeT_co@ndarray, dtype[signedinteger[_NBitIntP]]]
+info:   (self: NDArray[object_], axis: None = None, dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> Any
+info:   [ScalarT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: None = None, *, dtype: _DTypeLike[ScalarT], out: None = None, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ScalarT
+info:   [ScalarT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None = None, *, dtype: _DTypeLike[ScalarT], out: None = None, keepdims: Literal[True], initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_ShapeT_co@ndarray, dtype[ScalarT]]
+info:   [ScalarT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None, dtype: _DTypeLike[ScalarT], out: None = None, *, keepdims: Literal[True], initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_ShapeT_co@ndarray, dtype[ScalarT]]
+info:   [ScalarT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...], dtype: _DTypeLike[ScalarT], out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> NDArray[ScalarT]
+info:   [ArrayT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None = None, dtype: DTypeLike | None = None, *, out: ArrayT, keepdims: bool | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ArrayT
+info:   [ArrayT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None, dtype: DTypeLike | None, out: ArrayT, *, keepdims: bool | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ArrayT
+info:   (self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: None = None, dtype: DTypeLike | None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> Any
+info:   (self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...], dtype: DTypeLike | None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_AnyShape, dtype[Any]]
+info:   (self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None = None, dtype: DTypeLike | None = None, out: None = None, *, keepdims: Literal[True], initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_ShapeT_co@ndarray, dtype[Any]]
+
+error[invalid-assignment]: Object of type `tuple[Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals] | (Sequence[CoordsOffset] & str)]` is not assignable to `CoordsOffset | Sequence[CoordsOffset]`
+   --> src/arpes/correction/coords.py:190:28
+    |
+190 |         correction_types = (correction_types,)  # type: ignore[assignment]
+    |                            ^^^^^^^^^^^^^^^^^^^ Incompatible value of type `tuple[Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals] | (Sequence[CoordsOffset] & str)]`
+    |
+   ::: src/arpes/correction/coords.py:177:23
+    |
+177 |     correction_types: CoordsOffset | Sequence[CoordsOffset],
+    |                       ------------------------------------- Declared type
+info: type `tuple[Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals] | (Sequence[CoordsOffset] & str)]` is not assignable to any element of the union `Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals] | Sequence[CoordsOffset]`
+info: ├── element `Sequence[CoordsOffset] & str` of union `Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals] | (Sequence[CoordsOffset] & str)` is not assignable to `Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals]`
+info: │   └── type `Sequence[CoordsOffset] & str` is not assignable to any element of the union `Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals]`
+info: │       ├── no element of intersection `Sequence[CoordsOffset] & str` is assignable to `Literal["alpha_offset"]`
+info: │       │   └── element `Sequence[CoordsOffset] & str` of union `Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals] | (Sequence[CoordsOffset] & str)` is not assignable to `Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals]`
+info: │       └── ... omitted 9 union elements without additional context
+info: └── ... omitted 10 union elements without additional context
+
+error[invalid-argument-type]: Argument to bound method `list.append` is incorrect
+   --> src/arpes/correction/coords.py:225:43
+    |
+225 |         provenance_corrected_cords.append(correction_type)
+    |                                           ^^^^^^^^^^^^^^^ Expected `CoordsOffset`, found `CoordsOffset | Literal["a", "l", "p", "h", "_", ... omitted 11 literals]`
+info: element `Literal["a"]` of union `CoordsOffset | Literal["a", "l", "p", "h", "_", ... omitted 11 literals]` is not assignable to `Literal["alpha_offset", "beta_offset", "chi_offset", "phi_offset", "psi_offset", ... omitted 5 literals]`
+info: Method defined here
+    --> stdlib/builtins.pyi:3020:9
+     |
+3020 |     def append(self, object: _T, /) -> None:
+     |         ^^^^^^       ---------- Parameter declared here
+
+error[no-matching-overload]: No overload of bound method `ndarray.sum` matches arguments
+   --> src/arpes/correction/fermi_edge.py:216:17
+    |
+216 |     not_nanny = (np.logical_not(np.isnan(arr)) * 1).sum("eV") > size_phi * 0.30
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+info: First overload defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/numpy/__init__.pyi:2644:5
+     |
+2644 | /     @override  # type: ignore[override]
+2645 | |     @overload  # ~inexact | timedelta64
+2646 | |     def sum[ScalarT: inexact | timedelta64](
+2647 | |         self: NDArray[ScalarT],
+2648 | |         axis: None = None,
+2649 | |         dtype: None = None,
+2650 | |         out: None = None,
+2651 | |         *,
+2652 | |         keepdims: L[False] | _NoValueType = ...,
+2653 | |         initial: _NumberLike_co | _NoValueType = ...,
+2654 | |         where: _ArrayLikeBool_co | _NoValueType = ...,
+2655 | |     ) -> ScalarT: ...
+     | |_____________________^ First overload defined here
+info: Possible overloads for bound method `sum`:
+info:   [ScalarT](self: NDArray[ScalarT], axis: None = None, dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ScalarT
+info:   [ScalarT](self: NDArray[ScalarT], axis: int | tuple[int, ...], dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> NDArray[ScalarT]
+info:   [ArrayT](self: ArrayT, axis: int | tuple[int, ...] | None = None, dtype: None = None, out: None = None, *, keepdims: Literal[True], initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ArrayT
+info:   (self: NDArray[integer[Any] | bool[bool]], axis: None = None, dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _IntLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> signedinteger[_NBitIntP]
+info:   (self: NDArray[integer[Any] | bool[bool]], axis: int | tuple[int, ...], dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _IntLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> NDArray[signedinteger[_NBitIntP]]
+info:   (self: NDArray[integer[Any] | bool[bool]], axis: int | tuple[int, ...] | None = None, dtype: None = None, out: None = None, *, keepdims: Literal[True], initial: _IntLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_ShapeT_co@ndarray, dtype[signedinteger[_NBitIntP]]]
+info:   (self: NDArray[object_], axis: None = None, dtype: None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> Any
+info:   [ScalarT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: None = None, *, dtype: _DTypeLike[ScalarT], out: None = None, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ScalarT
+info:   [ScalarT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None = None, *, dtype: _DTypeLike[ScalarT], out: None = None, keepdims: Literal[True], initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_ShapeT_co@ndarray, dtype[ScalarT]]
+info:   [ScalarT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None, dtype: _DTypeLike[ScalarT], out: None = None, *, keepdims: Literal[True], initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_ShapeT_co@ndarray, dtype[ScalarT]]
+info:   [ScalarT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...], dtype: _DTypeLike[ScalarT], out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> NDArray[ScalarT]
+info:   [ArrayT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None = None, dtype: DTypeLike | None = None, *, out: ArrayT, keepdims: bool | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ArrayT
+info:   [ArrayT](self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None, dtype: DTypeLike | None, out: ArrayT, *, keepdims: bool | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ArrayT
+info:   (self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: None = None, dtype: DTypeLike | None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> Any
+info:   (self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...], dtype: DTypeLike | None = None, out: None = None, *, keepdims: Literal[False] | _NoValueType = ..., initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_AnyShape, dtype[Any]]
+info:   (self: NDArray[number[Any, Any] | bool[bool] | timedelta64[Any] | object_], axis: int | tuple[int, ...] | None = None, dtype: DTypeLike | None = None, out: None = None, *, keepdims: Literal[True], initial: _NumberLike_co | _NoValueType = ..., where: _ArrayLikeBool_co | _NoValueType = ...) -> ndarray[_ShapeT_co@ndarray, dtype[Any]]
+
+error[abstract-class-instantiation]: Cannot instantiate abstract class `ConvertTrapezoidalCorrection`
+   --> src/arpes/correction/trapezoid.py:361:17
+    |
+361 |       converter = ConvertTrapezoidalCorrection(
+    |  _________________^
+362 | |         arr=data,
+363 | |         dim_order=converted_dims,
+364 | |         corners=trapezoid_corners,
+365 | |         rectangle_phis=rectangle_phis,
+366 | |     )
+    | |_____^ `prep` is unimplemented
+    |
+   ::: src/arpes/utilities/conversion/base.py:78:5
+    |
+ 78 | /     @staticmethod
+ 79 | |     @abstractmethod
+ 80 | |     def prep(arr: xr.DataArray) -> None:
+    | |_______________________________________- `prep` declared as abstract on superclass `CoordinateConverter`
+
+error[invalid-argument-type]: Argument to `ConvertTrapezoidalCorrection.__init__` is incorrect
+   --> src/arpes/correction/trapezoid.py:365:9
+    |
+365 |         rectangle_phis=rectangle_phis,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `list[float]`, found `list[float] | tuple[float, float]`
+info: element `tuple[float, float]` of union `list[int | float*] | tuple[int | float*, int | float*]` is not assignable to `list[float]`
+info: Method defined here
+   --> src/arpes/correction/trapezoid.py:149:9
+    |
+149 |     def __init__(
+    |         ^^^^^^^^
+150 |         self,
+151 |         *args: Incomplete,
+152 |         corners: list[dict[str, float]],
+153 |         rectangle_phis: list[float],
+    |         --------------------------- Parameter declared here
+
+error[import-not-found]: Cannot resolve imported module `pytorch_lightning`
+  --> src/arpes/deep_learning/interpret.py:20:12
+   |
+20 |     import pytorch_lightning as pl
+   |            ^^^^^^^^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /Users/arafune/src/holoviews (extra search path specified on the CLI or in your config file)
+info:   2. /Users/arafune/src/igorpy/src (extra search path specified on the CLI or in your config file)
+info:   3. /Users/arafune/src/erlabpy/src (extra search path specified on the CLI or in your config file)
+info:   4. /Users/arafune/src/ase (extra search path specified on the CLI or in your config file)
+info:   5. /Users/arafune/src/vaspy/src (extra search path specified on the CLI or in your config file)
+info:   ... and 14 more paths. Run with `-v` to see all paths.
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `torch`
+  --> src/arpes/deep_learning/interpret.py:21:12
+   |
+21 |     import torch
+   |            ^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /Users/arafune/src/holoviews (extra search path specified on the CLI or in your config file)
+info:   2. /Users/arafune/src/igorpy/src (extra search path specified on the CLI or in your config file)
+info:   3. /Users/arafune/src/erlabpy/src (extra search path specified on the CLI or in your config file)
+info:   4. /Users/arafune/src/ase (extra search path specified on the CLI or in your config file)
+info:   5. /Users/arafune/src/vaspy/src (extra search path specified on the CLI or in your config file)
+info:   ... and 14 more paths. Run with `-v` to see all paths.
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `torch.utils.data`
+  --> src/arpes/deep_learning/interpret.py:24:10
+   |
+24 |     from torch.utils.data import DataLoader
+   |          ^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /Users/arafune/src/holoviews (extra search path specified on the CLI or in your config file)
+info:   2. /Users/arafune/src/igorpy/src (extra search path specified on the CLI or in your config file)
+info:   3. /Users/arafune/src/erlabpy/src (extra search path specified on the CLI or in your config file)
+info:   4. /Users/arafune/src/ase (extra search path specified on the CLI or in your config file)
+info:   5. /Users/arafune/src/vaspy/src (extra search path specified on the CLI or in your config file)
+info:   ... and 14 more paths. Run with `-v` to see all paths.
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `torch.utils.data.dataset`
+  --> src/arpes/deep_learning/interpret.py:25:10
+   |
+25 |     from torch.utils.data.dataset import Dataset, Subset
+   |          ^^^^^^^^^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /Users/arafune/src/holoviews (extra search path specified on the CLI or in your config file)
+info:   2. /Users/arafune/src/igorpy/src (extra search path specified on the CLI or in your config file)
+info:   3. /Users/arafune/src/erlabpy/src (extra search path specified on the CLI or in your config file)
+info:   4. /Users/arafune/src/ase (extra search path specified on the CLI or in your config file)
+info:   5. /Users/arafune/src/vaspy/src (extra search path specified on the CLI or in your config file)
+info:   ... and 14 more paths. Run with `-v` to see all paths.
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[invalid-argument-type]: Method `__getitem__` of type `Overload[(i: SupportsIndex, /) -> InterpretationItem, (s: slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> list[InterpretationItem]]` cannot be called with key of type `slice[None, int | tuple[int, int], None]` on object of type `list[InterpretationItem]`
+   --> src/arpes/deep_learning/interpret.py:182:21
+    |
+182 |             items = self.top_losses()[:n_items]
+    |                     ^^^^^^^^^^^^^^^^^
+
+error[invalid-explicit-return]: Return type does not match returned value
+  --> src/arpes/deep_learning/io.py:45:12
+   |
+45 |     return arr.reshape(shape)
+   |            ^^^^^^^^^^^^^^^^^^ expected `NDArray[floating[Any]]`, found `ndarray[Unknown, dtype[float64 | floating[_32Bit] | signedinteger[_64Bit] | signedinteger[_32Bit]]]`
+   |
+  ::: src/arpes/deep_learning/io.py:27:38
+   |
+27 | def from_portable_bin(path: Path) -> NDArray[np.floating]:
+   |                                      -------------------- Expected `NDArray[floating[Any]]` because of return type
+info: element `signedinteger[_64Bit]` of union `float64 | floating[_32Bit] | signedinteger[_64Bit] | signedinteger[_32Bit]` is not assignable to `floating[Any]`
+
+error[import-not-found]: Cannot resolve imported module `pytorch_lightning`
+ --> src/arpes/deep_learning/models/regression.py:8:12
+  |
+8 |     import pytorch_lightning as pl
+  |            ^^^^^^^^^^^^^^^^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /Users/arafune/src/holoviews (extra search path specified on the CLI or in your config file)
+info:   2. /Users/arafune/src/igorpy/src (extra search path specified on the CLI or in your config file)
+info:   3. /Users/arafune/src/erlabpy/src (extra search path specified on the CLI or in your config file)
+info:   4. /Users/arafune/src/ase (extra search path specified on the CLI or in your config file)
+info:   5. /Users/arafune/src/vaspy/src (extra search path specified on the CLI or in your config file)
+info:   ... and 14 more paths. Run with `-v` to see all paths.
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `torch`
+ --> src/arpes/deep_learning/models/regression.py:9:12
+  |
+9 |     import torch
+  |            ^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /Users/arafune/src/holoviews (extra search path specified on the CLI or in your config file)
+info:   2. /Users/arafune/src/igorpy/src (extra search path specified on the CLI or in your config file)
+info:   3. /Users/arafune/src/erlabpy/src (extra search path specified on the CLI or in your config file)
+info:   4. /Users/arafune/src/ase (extra search path specified on the CLI or in your config file)
+info:   5. /Users/arafune/src/vaspy/src (extra search path specified on the CLI or in your config file)
+info:   ... and 14 more paths. Run with `-v` to see all paths.
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `torch`
+  --> src/arpes/deep_learning/models/regression.py:11:10
+   |
+11 |     from torch import Tensor, nn, optim
+   |          ^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /Users/arafune/src/holoviews (extra search path specified on the CLI or in your config file)
+info:   2. /Users/arafune/src/igorpy/src (extra search path specified on the CLI or in your config file)
+info:   3. /Users/arafune/src/erlabpy/src (extra search path specified on the CLI or in your config file)
+info:   4. /Users/arafune/src/ase (extra search path specified on the CLI or in your config file)
+info:   5. /Users/arafune/src/vaspy/src (extra search path specified on the CLI or in your config file)
+info:   ... and 14 more paths. Run with `-v` to see all paths.
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[import-not-found]: Cannot resolve imported module `torch.nn`
+  --> src/arpes/deep_learning/models/regression.py:12:10
+   |
+12 |     from torch.nn import Linear, functional
+   |          ^^^^^^^^
+info: Searched in the following paths during module resolution:
+info:   1. /Users/arafune/src/holoviews (extra search path specified on the CLI or in your config file)
+info:   2. /Users/arafune/src/igorpy/src (extra search path specified on the CLI or in your config file)
+info:   3. /Users/arafune/src/erlabpy/src (extra search path specified on the CLI or in your config file)
+info:   4. /Users/arafune/src/ase (extra search path specified on the CLI or in your config file)
+info:   5. /Users/arafune/src/vaspy/src (extra search path specified on the CLI or in your config file)
+info:   ... and 14 more paths. Run with `-v` to see all paths.
+info: make sure your Python environment is properly configured: https://docs.astral.sh/ty/modules/#python-environment
+
+error[invalid-assignment]: Object of type `dataclasses.Field[(x) -> Unknown]` is not assignable to `Field[Unknown]`
+  --> src/arpes/deep_learning/transforms.py:67:22
+   |
+67 |     decodes: Field = field(default=lambda x: x, repr=False)  # type: ignore[assignment]
+   |              -----   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Incompatible value of type `dataclasses.Field[(x) -> Unknown]`
+   |              |
+   |              Declared type
+
+error[not-callable]: Object of type `Field[Unknown]` is not callable
+  --> src/arpes/deep_learning/transforms.py:71:16
+   |
+71 |         return self.encodes(value)
+   |                ^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to constructor `int.__new__` is incorrect
+   --> src/arpes/endstations/base.py:155:41
+    |
+155 |             _ = cls.find_first_file(int(file))  # type: ignore[arg-type]
+    |                                         ^^^^ Expected `str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc`, found `str | Path`
+info: element `Path` of union `str | Path` is not assignable to `str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc`
+info: └── type `Path` is not assignable to any element of the union `str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc`
+info:     ├── type `Path` is not assignable to protocol `Buffer`
+info:     │   └── protocol member `__buffer__` is not defined on type `Path`
+info:     ├── type `Path` is not assignable to protocol `SupportsInt`
+info:     │   └── protocol member `__int__` is not defined on type `Path`
+info:     ├── type `Path` is not assignable to protocol `SupportsIndex`
+info:     │   └── protocol member `__index__` is not defined on type `Path`
+info:     ├── type `Path` is not assignable to protocol `SupportsTrunc`
+info:     │   └── protocol member `__trunc__` is not defined on type `Path`
+info:     └── ... omitted 1 union element without additional context
+info: Matching overload defined here
+   --> stdlib/builtins.pyi:397:9
+    |
+397 |     def __new__(cls, x: ConvertibleToInt = 0, /) -> Self: ...
+    |         ^^^^^^^      ----------------------- Parameter declared here
+info: Non-matching overloads for function `__new__`:
+info:   [Self](cls, x: str | bytes | bytearray, /, base: SupportsIndex) -> Self
+
+error[invalid-argument-type]: Argument to bound method `EndstationBase._modify_a_data` is incorrect
+   --> src/arpes/endstations/base.py:339:33
+    |
+339 |             self._modify_a_data(a_data, spectrum_type)
+    |                                 ^^^^^^ Expected `DataType@_modify_a_data`, found `Dataset | DataArray`
+info: Inferred lower bound `Dataset | DataArray` does not satisfy constraints (`DataArray`, `Dataset`) of type variable `DataType`
+info: Parameter declared here
+   --> src/arpes/endstations/base.py:415:30
+    |
+415 |     def _modify_a_data(self, a_data: DataType, spectrum_type: str | None) -> DataType:
+    |                              ^^^^^^^^^^^^^^^^
+info: Type variable defined here
+  --> src/arpes/_typing/base.py:21:1
+   |
+21 | DataType = TypeVar("DataType", xr.DataArray, xr.Dataset)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[unsupported-operator]: Unsupported `in` operation
+   --> src/arpes/endstations/fits_endstation.py:233:16
+    |
+233 |             if coord_name in scan_desc:
+    |                ----------^^^^---------
+    |                |             |
+    |                |             Has type `ScanDesc | None`
+    |                Has type `str`
+info: Operation fails because operator `in` is not supported between objects of type `str` and `None`
+
+error[invalid-argument-type]: Argument expression after ** must be a mapping type
+   --> src/arpes/endstations/fits_endstation.py:367:22
+    |
+367 |             attrs={**scan_desc, "dataset_name": primary_dataset_name},
+    |                      ^^^^^^^^^ Found `ScanDesc | None`
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:154:26
+    |
+154 |         scan_desc.update(dict(hdu.header))
+    |                          ^^^^^^^^^^^^^^^^ Expected `<TypedDict with items 'file', 'id', 'location', 'note', 'path'>`, found `dict[Unknown, Unknown]`
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:155:26
+    |
+155 |         scan_desc.update(dict(header_hdu.header))
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^ Expected `<TypedDict with items 'file', 'id', 'location', 'note', 'path'>`, found `dict[Unknown, Unknown]`
+
+error[invalid-argument-type]: Method `__delitem__` of type `Overload[(key: Literal["file"], /) -> None, (key: Literal["location"], /) -> None, (key: Literal["path"], /) -> None, (key: Literal["note"], /) -> None, (key: Literal["id"], /) -> None]` cannot be called with key of type `str` on object of type `ScanDesc`
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:160:21
+    |
+160 |                 del scan_desc[dropped_attr]
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `find_clean_coords` is incorrect
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:162:69
+    |
+162 |         coords, dimensions, spectrum_shape = find_clean_coords(hdu, scan_desc)
+    |                                                                     ^^^^^^^^^ Expected `dict[str, Any]`, found `ScanDesc`
+info: TypedDict `ScanDesc` is not assignable to `dict`
+help: A TypedDict is not usually assignable to any `dict[..]` type; `dict` types allow destructive operations like `clear()`
+help: Consider using `Mapping[..]` instead of `dict[..]`
+info: Function defined here
+   --> src/arpes/endstations/fits_utils.py:180:5
+    |
+180 | def find_clean_coords(
+    |     ^^^^^^^^^^^^^^^^^
+181 |     hdu: BinTableHDU,
+182 |     attrs: dict[str, Any],
+    |     --------------------- Parameter declared here
+
+error[invalid-assignment]: Object of type `dict[str, object]` is not assignable to `ScanDesc`
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:194:21
+    |
+194 |           scan_desc = {
+    |  _____________________^
+195 | |             k: v for k, v in scan_desc.items() if not any(pred(k) for pred in skip_predicates)
+196 | |         }  # type: ignore[assignment]
+    | |_________^ Incompatible value of type `dict[str, object]`
+    |
+   ::: src/arpes/endstations/plugin/ALG_spin_ToF.py:133:41
+    |
+133 |       def load_SToF_fits(self, scan_desc: ScanDesc) -> xr.Dataset:
+    |                                           -------- Declared type
+
+error[invalid-assignment]: Object of type `dict[str, Unknown]` is not assignable to `ScanDesc`
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:197:21
+    |
+197 |         scan_desc = rename_keys(scan_desc, SpinToFEndstation.RENAME_KEYS)  # type: ignore[assignment]
+    |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Incompatible value of type `dict[str, Unknown]`
+    |
+   ::: src/arpes/endstations/plugin/ALG_spin_ToF.py:133:41
+    |
+133 |     def load_SToF_fits(self, scan_desc: ScanDesc) -> xr.Dataset:
+    |                                         -------- Declared type
+
+error[invalid-argument-type]: Argument to function `rename_keys` is incorrect
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:197:33
+    |
+197 |         scan_desc = rename_keys(scan_desc, SpinToFEndstation.RENAME_KEYS)  # type: ignore[assignment]
+    |                                 ^^^^^^^^^ Expected `dict[str, Unknown]`, found `ScanDesc`
+info: TypedDict `ScanDesc` is not assignable to `dict`
+help: A TypedDict is not usually assignable to any `dict[..]` type; `dict` types allow destructive operations like `clear()`
+help: Consider using `Mapping[..]` instead of `dict[..]`
+info: Function defined here
+  --> src/arpes/helper/dict.py:27:5
+   |
+27 | def rename_keys[T](
+   |     ^^^^^^^^^^^
+28 |     d: dict[str, T],
+   |     --------------- Parameter declared here
+
+error[incompatible-method-override]: Invalid override of method `load`
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:288:9
+    |
+288 |     def load(self, scan_desc: ScanDesc) -> xr.Dataset:
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Definition is incompatible with `EndstationBase.load`
+    |
+   ::: src/arpes/endstations/base.py:369:9
+    |
+369 |     def load(self, scan_desc: ScanDesc | None = None, **kwargs: Incomplete) -> xr.Dataset:
+    |         --------------------------------------------------------------------------------- `EndstationBase.load` defined here
+info: parameter `scan_desc` must have a default value
+info: This violates the Liskov Substitution Principle
+
+error[invalid-assignment]: Object of type `dict[str, object]` is not assignable to `ScanDesc`
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:305:21
+    |
+305 |           scan_desc = {
+    |  _____________________^
+306 | |             k: v for k, v in scan_desc.items() if not isinstance(v, float) or not np.isnan(v)
+307 | |         }  # type: ignore[assignment]
+    | |_________^ Incompatible value of type `dict[str, object]`
+    |
+   ::: src/arpes/endstations/plugin/ALG_spin_ToF.py:288:31
+    |
+288 |       def load(self, scan_desc: ScanDesc) -> xr.Dataset:
+    |                                 -------- Declared type
+
+error[invalid-argument-type]: Argument to constructor `Path.__new__` is incorrect
+   --> src/arpes/endstations/plugin/ALG_spin_ToF.py:309:17
+    |
+309 |         if Path(data_loc).suffix == ".fits":
+    |                 ^^^^^^^^ Expected `str | PathLike[str]`, found `str | Path | None`
+info: element `None` of union `str | Path | None` is not assignable to `str | PathLike[str]`
+info: └── type `None` is not assignable to any element of the union `str | PathLike[str]`
+info:     ├── type `None` is not assignable to protocol `PathLike[str]`
+info:     │   └── protocol member `__fspath__` is not defined on type `None`
+info:     └── ... omitted 1 union element without additional context
+info: Function defined here
+   --> stdlib/pathlib/__init__.pyi:322:13
+    |
+322 |         def __new__(cls, *args: StrPath, **kwargs: Unused) -> Self: ...  # pyright: ignore[reportInconsistentConstructor]
+    |             ^^^^^^^      -------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `find_clean_coords` is incorrect
+  --> src/arpes/endstations/plugin/HERS.py:74:69
+   |
+74 |         coords, dimensions, spectrum_shape = find_clean_coords(hdu, scan_desc)
+   |                                                                     ^^^^^^^^^ Expected `dict[str, Any]`, found `ScanDesc`
+info: TypedDict `ScanDesc` is not assignable to `dict`
+help: A TypedDict is not usually assignable to any `dict[..]` type; `dict` types allow destructive operations like `clear()`
+help: Consider using `Mapping[..]` instead of `dict[..]`
+info: Function defined here
+   --> src/arpes/endstations/fits_utils.py:180:5
+    |
+180 | def find_clean_coords(
+    |     ^^^^^^^^^^^^^^^^^
+181 |     hdu: BinTableHDU,
+182 |     attrs: dict[str, Any],
+    |     --------------------- Parameter declared here
+
+error[invalid-assignment]: Object of type `dict[str, object]` is not assignable to `ScanDesc | None`
+  --> src/arpes/endstations/plugin/HERS.py:84:21
+   |
+84 |           scan_desc = {
+   |  _____________________^
+85 | |             k: v for k, v in scan_desc.items() if not any(pred(k) for pred in skip_predicates)
+86 | |         }
+   | |_________^ Incompatible value of type `dict[str, object]`
+   |
+  ::: src/arpes/endstations/plugin/HERS.py:41:20
+   |
+41 |           scan_desc: ScanDesc | None = None,
+   |                      --------------- Declared type
+
+error[incompatible-method-override]: Invalid override of method `resolve_frame_locations`
+   --> src/arpes/endstations/plugin/MBS.py:49:9
+    |
+ 49 |       def resolve_frame_locations(
+    |  _________^
+ 50 | |         self,
+ 51 | |         scan_desc: ScanDesc | None = None,
+ 52 | |     ) -> list[Path | str]:
+    | |_________________________^ Definition is incompatible with `EndstationBase.resolve_frame_locations`
+    |
+   ::: src/arpes/endstations/base.py:261:9
+    |
+261 |       def resolve_frame_locations(self, scan_desc: ScanDesc | None = None) -> list[Path]:
+    |           ------------------------------------------------------------------------------ `EndstationBase.resolve_frame_locations` defined here
+info: incompatible return types: `list[Path | str]` is not assignable to `list[Path]`
+info: └── element `str` of union `Path | str` is not assignable to `Path`
+info: This violates the Liskov Substitution Principle
+
+error[invalid-explicit-return]: Return type does not match returned value
+  --> src/arpes/endstations/plugin/MBS.py:56:16
+   |
+52 |     ) -> list[Path | str]:
+   |          ---------------- Expected `list[Path | str]` because of return type
+53 |         """There is only a single file for the MBS loader, so this is simple."""
+54 |         if scan_desc is None:
+55 |             scan_desc = {}
+56 |         return [scan_desc.get("path", scan_desc.get("file"))]
+   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `list[Path | str]`, found `list[str | Path | None]`
+info: element `None` of union `str | Path | None` is not assignable to `Path | str`
+
+warning[deprecated]: The function `shape` is deprecated
+   --> src/arpes/endstations/plugin/Uranos.py:201:17
+    |
+201 |     loaded_data.shape = (psi_num, phi_num, eV_num)
+    |                 ^^^^^ In-place shape modification has been deprecated in NumPy 2.5.
+
+error[invalid-assignment]: Invalid assignment to data descriptor attribute `shape` on type `_Array1D[Any]`
+   --> src/arpes/endstations/plugin/Uranos.py:201:25
+    |
+201 |     loaded_data.shape = (psi_num, phi_num, eV_num)
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `_ShapeLike`, found `tuple[int | ndarray[_AnyShape, dtype[float64]], int | ndarray[_AnyShape, dtype[float64]], int | ndarray[_AnyShape, dtype[float64]]]`
+info: Argument to function `ndarray.shape` is incorrect
+info: This assignment implicitly calls `__set__` on a descriptor of type `property`
+info: type `tuple[int | ndarray[_AnyShape, dtype[float64]], int | ndarray[_AnyShape, dtype[float64]], int | ndarray[_AnyShape, dtype[float64]]]` is not assignable to any element of the union `SupportsIndex | Sequence[SupportsIndex]`
+info: ├── type `tuple[int | ndarray[_AnyShape, dtype[float64]], int | ndarray[_AnyShape, dtype[float64]], int | ndarray[_AnyShape, dtype[float64]]]` is not assignable to protocol `SupportsIndex`
+info: │   └── protocol member `__index__` is not defined on type `tuple[int | ndarray[_AnyShape, dtype[float64]], int | ndarray[_AnyShape, dtype[float64]], int | ndarray[_AnyShape, dtype[float64]]]`
+info: └── element `ndarray[_AnyShape, dtype[float64]]` of union `int | ndarray[_AnyShape, dtype[float64]]` is not assignable to `SupportsIndex`
+info:     └── type `ndarray[_AnyShape, dtype[float64]]` is not assignable to protocol `SupportsIndex`
+info:         └── protocol member `__index__` is incompatible
+info:             └── element `ndarray[_AnyShape, dtype[float64]]` of union `int | ndarray[_AnyShape, dtype[float64]]` is not assignable to `SupportsIndex`
+info:                 └── type `ndarray[_AnyShape, dtype[float64]]` is not assignable to protocol `SupportsIndex`
+info:                     └── protocol member `__index__` is incompatible
+info: Function defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/numpy/__init__.pyi:2219:9
+     |
+2219 |     def shape(self, value: _ShapeLike) -> None: ...
+     |         ^^^^^       ----------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to constructor `int.__new__` is incorrect
+  --> src/arpes/endstations/plugin/fallback.py:97:31
+   |
+97 |             file_number = int(file)
+   |                               ^^^^ Expected `str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc`, found `str | Path`
+info: element `Path` of union `str | Path` is not assignable to `str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc`
+info: └── type `Path` is not assignable to any element of the union `str | Buffer | SupportsInt | SupportsIndex | SupportsTrunc`
+info:     ├── type `Path` is not assignable to protocol `Buffer`
+info:     │   └── protocol member `__buffer__` is not defined on type `Path`
+info:     ├── type `Path` is not assignable to protocol `SupportsInt`
+info:     │   └── protocol member `__int__` is not defined on type `Path`
+info:     ├── type `Path` is not assignable to protocol `SupportsIndex`
+info:     │   └── protocol member `__index__` is not defined on type `Path`
+info:     ├── type `Path` is not assignable to protocol `SupportsTrunc`
+info:     │   └── protocol member `__trunc__` is not defined on type `Path`
+info:     └── ... omitted 1 union element without additional context
+info: Matching overload defined here
+   --> stdlib/builtins.pyi:397:9
+    |
+397 |     def __new__(cls, x: ConvertibleToInt = 0, /) -> Self: ...
+    |         ^^^^^^^      ----------------------- Parameter declared here
+info: Non-matching overloads for function `__new__`:
+info:   [Self](cls, x: str | bytes | bytearray, /, base: SupportsIndex) -> Self
+
+error[invalid-assignment]: Object of type `ndarray[_AnyShape, dtype[Any]] | (bound method Dataset.values() -> ValuesView[DataArray])` is not assignable to `NDArray[floating[Any]] | DataArray | Dataset`
+  --> src/arpes/fits/fit_models/dirac.py:81:20
+   |
+81 |             data = data.values
+   |                    ^^^^^^^^^^^ Incompatible value of type `ndarray[_AnyShape, dtype[Any]] | (bound method Dataset.values() -> ValuesView[DataArray])`
+   |
+  ::: src/arpes/fits/fit_models/dirac.py:75:15
+   |
+75 |         data: NDArray[np.floating] | xr.DataArray | xr.Dataset,
+   |               ------------------------------------------------ Declared type
+info: element `bound method Dataset.values() -> ValuesView[DataArray]` of union `ndarray[_AnyShape, dtype[Any]] | (bound method Dataset.values() -> ValuesView[DataArray])` is not assignable to `ndarray[_AnyShape, dtype[floating[Any]]] | DataArray | Dataset`
+
+error[invalid-argument-type]: Argument to function `min` is incorrect
+  --> src/arpes/fits/fit_models/fermi_edge.py:83:26
+   |
+83 |         ymin, ymax = min(data), max(data)
+   |                          ^^^^ Argument type `Any | Hashable` does not satisfy upper bound `SupportsDunderLT[Any] | SupportsDunderGT[Any]` of type variable `SupportsRichComparisonT`
+info: Type variable defined here
+   --> stdlib/_typeshed/__init__.pyi:114:1
+    |
+114 | SupportsRichComparisonT = TypeVar("SupportsRichComparisonT", bound=SupportsRichComparison)  # noqa: Y001
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `max` is incorrect
+  --> src/arpes/fits/fit_models/fermi_edge.py:83:37
+   |
+83 |         ymin, ymax = min(data), max(data)
+   |                                     ^^^^ Argument type `Any | Hashable` does not satisfy upper bound `SupportsDunderLT[Any] | SupportsDunderGT[Any]` of type variable `SupportsRichComparisonT`
+info: Type variable defined here
+   --> stdlib/_typeshed/__init__.pyi:114:1
+    |
+114 | SupportsRichComparisonT = TypeVar("SupportsRichComparisonT", bound=SupportsRichComparison)  # noqa: Y001
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `band_edge_bkg` is incorrect
+   --> src/arpes/fits/fit_models/fermi_edge.py:310:21
+    |
+310 |                     x=x,
+    |                     ^^^ Expected `NDArray[float64]`, found `NDArray[floating[Any]]`
+info: Function defined here
+   --> src/arpes/fits/fit_models/functional_forms.py:128:5
+    |
+128 | def band_edge_bkg(  # noqa: PLR0913
+    |     ^^^^^^^^^^^^^
+129 |     x: NDArray[np.float64],
+    |     ---------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `gstepb` is incorrect
+   --> src/arpes/fits/fit_models/fermi_edge.py:391:23
+    |
+391 |         return gstepb(x, center, width=sigma, erf_amp=amplitude, **kwargs)
+    |                       ^ Expected `NDArray[float64]`, found `NDArray[floating[Any]]`
+info: Function defined here
+  --> src/arpes/fits/fit_models/functional_forms.py:78:5
+   |
+78 | def gstepb(  # noqa: PLR0913
+   |     ^^^^^^
+79 |     x: NDArray[np.float64],
+   |     ---------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `isinstance` is incorrect
+  --> src/arpes/fits/fit_models/misc.py:67:29
+   |
+67 |         if isinstance(data, XrTypes):
+   |                             ^^^^^^^ Expected `_ClassInfo`, found `TypeAliasType`
+info: Function defined here
+    --> stdlib/builtins.pyi:4232:5
+     |
+4232 | def isinstance(obj: object, class_or_tuple: _ClassInfo, /) -> bool:
+     |     ^^^^^^^^^^              -------------------------- Parameter declared here
+
+error[missing-union-attribute]: Attribute `values` is not defined on `NDArray[floating[Any]]` in union `XrTypes | NDArray[floating[Any]]`
+  --> src/arpes/fits/fit_models/misc.py:68:31
+   |
+68 |             data = np.asarray(data.values)
+   |                               ^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `isinstance` is incorrect
+   --> src/arpes/fits/fit_models/misc.py:128:29
+    |
+128 |         if isinstance(data, XrTypes):
+    |                             ^^^^^^^ Expected `_ClassInfo`, found `TypeAliasType`
+info: Function defined here
+    --> stdlib/builtins.pyi:4232:5
+     |
+4232 | def isinstance(obj: object, class_or_tuple: _ClassInfo, /) -> bool:
+     |     ^^^^^^^^^^              -------------------------- Parameter declared here
+
+error[missing-union-attribute]: Attribute `values` is not defined on `NDArray[floating[Any]]` in union `XrTypes | NDArray[floating[Any]]`
+   --> src/arpes/fits/fit_models/misc.py:129:31
+    |
+129 |             data = np.asarray(data.values)
+    |                               ^^^^^^^^^^^
+
+error[incompatible-method-override]: Invalid override of method `guess`
+   --> src/arpes/fits/fit_models/two_dimensional.py:136:9
+    |
+136 |       def guess(
+    |  _________^
+137 | |         self,
+138 | |         data: xr.DataArray,
+139 | |         eV: xr.DataArray,  # noqa: N803
+140 | |         kp: xr.DataArray,
+141 | |         **kwargs: Incomplete,
+142 | |     ) -> lf.Parameters:
+    | |______________________^ Definition is incompatible with `Model.guess`
+    |
+   ::: /Users/arafune/env/py314/lib/python3.14/site-packages/lmfit/model.py:818:9
+    |
+818 |       def guess(self, data, x, **kws):
+    |           --------------------------- `Model.guess` defined here
+info: the parameter named `eV` does not match `x` (and can be used as a keyword parameter)
+info: This violates the Liskov Substitution Principle
+
+error[missing-union-attribute]: Attribute `get_tail` is not defined on `None` in union `Any | None`
+   --> src/arpes/helper/jupyter.py:144:17
+    |
+144 |                 ipython.history_manager.get_tail(  # type: ignore [union-attr]
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-union-attribute]: Attribute `get_tail` is not defined on `None` in union `Any | None`
+   --> src/arpes/helper/jupyter.py:174:26
+    |
+174 |             final_cell = ipython.history_manager.get_tail(  # type: ignore [union-attr]
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Invalid argument to key "file" with declared type `str | Path` on TypedDict `ScanDesc`
+  --> src/arpes/io.py:86:17
+   |
+85 |       desc: ScanDesc = {
+   |  ______________________-
+86 | |         "file": file_path,  # type:ignore[typeddict-item]
+   | |         ------  ^^^^^^^^^ value of type `int | str`
+   | |         |
+   | |         key has declared type `str | Path`
+87 | |         "location": location,  # type:ignore[typeddict-item]
+88 | |     }
+   | |_____- TypedDict `ScanDesc`
+info: Item declaration
+   --> src/arpes/_typing/attrs_property.py:248:5
+    |
+248 |     file: str | Path
+    |     ---------------- Item declared here
+
+error[invalid-argument-type]: Invalid argument to key "location" with declared type `str` on TypedDict `ScanDesc`
+  --> src/arpes/io.py:87:21
+   |
+85 |       desc: ScanDesc = {
+   |  ______________________-
+86 | |         "file": file_path,  # type:ignore[typeddict-item]
+87 | |         "location": location,  # type:ignore[typeddict-item]
+   | |         ----------  ^^^^^^^^ value of type `str | None`
+   | |         |
+   | |         key has declared type `str`
+88 | |     }
+   | |_____- TypedDict `ScanDesc`
+info: Item declaration
+   --> src/arpes/_typing/attrs_property.py:249:5
+    |
+249 |     location: str
+    |     ------------- Item declared here
+
+error[not-iterable]: Object of type `int | Any` may not be iterable
+   --> src/arpes/load_pxt.py:119:29
+    |
+119 |     dim_sizes = [d for d in dim_sizes if d]
+    |                             ^^^^^^^^^
+info: It may not have an `__iter__` method or a `__getitem__` method
+info: `int` does not implement `__iter__`
+
+error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+   --> src/arpes/load_pxt.py:126:29
+    |
+126 |                 safe_decode(dim_units[i], prefer="ascii"),
+    |                             ^^^^^^^^^^^^
+
+error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+   --> src/arpes/load_pxt.py:127:29
+    |
+127 |                 safe_decode(dim_units[i], prefer="ascii"),
+    |                             ^^^^^^^^^^^^
+
+error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+   --> src/arpes/load_pxt.py:130:17
+    |
+130 |                 dim_offsets[i],
+    |                 ^^^^^^^^^^^^^^
+
+error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+   --> src/arpes/load_pxt.py:131:17
+    |
+131 |                 dim_offsets[i] + (dim_sizes[i] - 1) * dim_scales[i],
+    |                 ^^^^^^^^^^^^^^
+
+error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+   --> src/arpes/load_pxt.py:131:55
+    |
+131 |                 dim_offsets[i] + (dim_sizes[i] - 1) * dim_scales[i],
+    |                                                       ^^^^^^^^^^^^^
+
+error[missing-attribute]: Module `igor.igorpy` has no member `load`
+   --> src/arpes/load_pxt.py:233:12
+    |
+233 |     return igor.load(reference_path, **kwargs)  # type: ignore[attr-defined]
+    |            ^^^^^^^^^
+
+error[missing-attribute]: Module `igor.igorpy` has no member `load`
+   --> src/arpes/load_pxt.py:240:12
+    |
+240 |     return igor.load(reference_path)  # type: ignore[attr-defined]
+    |            ^^^^^^^^^
+
+error[missing-attribute]: Module `igor.igorpy` has no member `load`
+   --> src/arpes/load_pxt.py:257:26
+    |
+257 |                 loaded = igor.load(reference_path, initial_byte_order=try_byte_order)  # type: ignore[attr-defined]
+    |                          ^^^^^^^^^
+
+error[missing-attribute]: Module `igor.igorpy` has no member `load`
+   --> src/arpes/load_pxt.py:262:18
+    |
+262 |         loaded = igor.load(reference_path, initial_byte_order=byte_order)  # type: ignore[attr-defined]
+    |                  ^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `read_single_pxt` is incorrect
+   --> src/arpes/load_pxt.py:337:34
+    |
+337 |     frames = [read_single_pxt(f, byte_order=byte_order) for f in components]
+    |                                  ^^^^^^^^^^^^^^^^^^^^^ Expected `Literal[">", "=", "<", ""]`, found `str | None`
+info: element `str` of union `str | None` is not assignable to `Literal[">", "=", "<", ""]`
+info: Function defined here
+   --> src/arpes/load_pxt.py:243:5
+    |
+243 | def read_single_pxt(
+    |     ^^^^^^^^^^^^^^^
+244 |     reference_path: Path | str,
+245 |     byte_order: Literal[">", "=", "<", ""] = "",
+    |     ------------------------------------------- Parameter declared here
+
+error[no-matching-overload]: No overload of function `concat` matches arguments
+   --> src/arpes/load_pxt.py:358:12
+    |
+358 |     return xr.concat(frames, scan_coord)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+info: First overload defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/xarray/structure/concat.py:44:1
+   |
+44 | / @overload
+45 | | def concat(
+46 | |     objs: Iterable[DataTree],
+47 | |     dim: Hashable | T_Variable | T_DataArray | pd.Index | Any,
+48 | |     data_vars: T_DataVars | CombineKwargDefault = _DATA_VARS_DEFAULT,
+49 | |     coords: ConcatOptions | Iterable[Hashable] | CombineKwargDefault = _COORDS_DEFAULT,
+50 | |     compat: CompatOptions | CombineKwargDefault = _COMPAT_CONCAT_DEFAULT,
+51 | |     positions: Iterable[Iterable[int]] | None = None,
+52 | |     fill_value: object = dtypes.NA,
+53 | |     join: JoinOptions | CombineKwargDefault = _JOIN_DEFAULT,
+54 | |     combine_attrs: CombineAttrsOptions = "override",
+55 | |     create_index_for_new_dim: bool = True,
+56 | | ) -> DataTree: ...
+   | |__________________^ First overload defined here
+info: Possible overloads for function `concat`:
+info:   [T_Variable, T_DataArray](objs: Iterable[DataTree], dim: Hashable | T_Variable | T_DataArray | Index | Any, data_vars: Iterable[Hashable] | None | CombineKwargDefault = ..., coords: Iterable[Hashable] | CombineKwargDefault = ..., compat: Literal["identical", "equals", "broadcast_equals", "no_conflicts", "override", "minimal"] | CombineKwargDefault = ..., positions: Iterable[Iterable[int]] | None = None, fill_value: object = ..., join: Literal["outer", "inner", "left", "right", "exact", "override"] | CombineKwargDefault = ..., combine_attrs: Literal["drop", "identical", "no_conflicts", "drop_conflicts", "override"] | ((...) -> Any) = "override", create_index_for_new_dim: bool = True) -> DataTree
+info:   [T_Dataset, T_Variable, T_DataArray](objs: Iterable[T_Dataset], dim: Hashable | T_Variable | T_DataArray | Index | Any, data_vars: Iterable[Hashable] | None | CombineKwargDefault = ..., coords: Iterable[Hashable] | CombineKwargDefault = ..., compat: Literal["identical", "equals", "broadcast_equals", "no_conflicts", "override", "minimal"] | CombineKwargDefault = ..., positions: Iterable[Iterable[int]] | None = None, fill_value: object = ..., join: Literal["outer", "inner", "left", "right", "exact", "override"] | CombineKwargDefault = ..., combine_attrs: Literal["drop", "identical", "no_conflicts", "drop_conflicts", "override"] | ((...) -> Any) = "override", create_index_for_new_dim: bool = True) -> T_Dataset
+info:   [T_DataArray, T_Variable](objs: Iterable[T_DataArray], dim: Hashable | T_Variable | T_DataArray | Index | Any, data_vars: Iterable[Hashable] | None | CombineKwargDefault = ..., coords: Iterable[Hashable] | CombineKwargDefault = ..., compat: Literal["identical", "equals", "broadcast_equals", "no_conflicts", "override", "minimal"] | CombineKwargDefault = ..., positions: Iterable[Iterable[int]] | None = None, fill_value: object = ..., join: Literal["outer", "inner", "left", "right", "exact", "override"] | CombineKwargDefault = ..., combine_attrs: Literal["drop", "identical", "no_conflicts", "drop_conflicts", "override"] | ((...) -> Any) = "override", create_index_for_new_dim: bool = True) -> T_DataArray
+info: Overload implementation defined here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/xarray/structure/concat.py:90:5
+    |
+ 90 |   def concat(
+    |  _____^
+ 91 | |     objs,
+ 92 | |     dim,
+ 93 | |     data_vars: T_DataVars | CombineKwargDefault = _DATA_VARS_DEFAULT,
+ 94 | |     coords: ConcatOptions | Iterable[Hashable] | CombineKwargDefault = _COORDS_DEFAULT,
+ 95 | |     compat: CompatOptions | CombineKwargDefault = _COMPAT_CONCAT_DEFAULT,
+ 96 | |     positions=None,
+ 97 | |     fill_value=dtypes.NA,
+ 98 | |     join: JoinOptions | CombineKwargDefault = _JOIN_DEFAULT,
+ 99 | |     combine_attrs: CombineAttrsOptions = "override",
+100 | |     create_index_for_new_dim: bool = True,
+101 | | ):
+    | |_^
+
+error[missing-union-attribute]: Attribute `replace` is not defined on `int` in union `str | int`
+   --> src/arpes/plotting/annotations.py:125:25
+    |
+125 |         item_replaced = item.replace("_", " ").lower()
+    |                         ^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/plotting/annotations.py:127:54
+    |
+127 |         ax.text(0, current, renderers[item_replaced](conditions), **kwargs)
+    |                                                      ^^^^^^^^^^ Expected `dict[str, float]`, found `ExperimentInfo`
+info: TypedDict `ExperimentInfo` is not assignable to `dict`
+help: A TypedDict is not usually assignable to any `dict[..]` type; `dict` types allow destructive operations like `clear()`
+help: Consider using `Mapping[..]` instead of `dict[..]`
+info: Union variant `(c: dict[str, float]) -> str` is incompatible with this call site
+info: Attempted to call union type `Divergent | ((c) -> Unknown) | ((c: dict[str, float]) -> str) | ((c) -> str) | ((conditions: dict[str, str]) -> str)`
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/plotting/annotations.py:127:54
+    |
+127 |         ax.text(0, current, renderers[item_replaced](conditions), **kwargs)
+    |                                                      ^^^^^^^^^^ Expected `dict[str, str]`, found `ExperimentInfo`
+info: TypedDict `ExperimentInfo` is not assignable to `dict`
+help: A TypedDict is not usually assignable to any `dict[..]` type; `dict` types allow destructive operations like `clear()`
+help: Consider using `Mapping[..]` instead of `dict[..]`
+info: Union variant `(conditions: dict[str, str]) -> str` is incompatible with this call site
+info: Attempted to call union type `Divergent | ((c) -> Unknown) | ((c: dict[str, float]) -> str) | ((c) -> str) | ((conditions: dict[str, str]) -> str)`
+
+error[invalid-argument-type]: Argument to function `load_data` is incorrect
+  --> src/arpes/plotting/basic.py:80:30
+   |
+80 |             scan = load_data(index)
+   |                              ^^^^^ Expected `str | Path`, found `Hashable | Unknown`
+info: element `Hashable` of union `Hashable | Unknown` is not assignable to `str | Path`
+info: Function defined here
+  --> src/arpes/io.py:50:5
+   |
+50 | def load_data(
+   |     ^^^^^^^^^
+51 |     file: str | Path,
+   |     ---------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `apply_mask_to_coords` is incorrect
+   --> src/arpes/plotting/bz.py:264:52
+    |
+264 |         built_mask = apply_mask_to_coords(raveled, build_2dbz_poly(cell=cell), dims)
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `dict[str, NDArray[float64] | Iterable[Iterable[float]]]`, found `dict[str, list[float]]`
+info: element `NDArray[float64]` of union `NDArray[float64] | Iterable[Iterable[int | float*]]` is not assignable to `list[float]`
+info: Function defined here
+   --> src/arpes/analysis/mask.py:106:5
+    |
+106 | def apply_mask_to_coords(
+    |     ^^^^^^^^^^^^^^^^^^^^
+107 |     data: xr.Dataset,  # data.data_vars is used
+108 |     mask: dict[str, NDArray[np.float64] | Iterable[Iterable[float]]],  # (N, 2) array
+    |     ---------------------------------------------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `apply_mask_to_coords` is incorrect
+   --> src/arpes/plotting/bz.py:264:80
+    |
+264 |         built_mask = apply_mask_to_coords(raveled, build_2dbz_poly(cell=cell), dims)
+    |                                                                                ^^^^ Expected `list[str]`, found `tuple[Hashable, ...]`
+info: Function defined here
+   --> src/arpes/analysis/mask.py:106:5
+    |
+106 | def apply_mask_to_coords(
+    |     ^^^^^^^^^^^^^^^^^^^^
+107 |     data: xr.Dataset,  # data.data_vars is used
+108 |     mask: dict[str, NDArray[np.float64] | Iterable[Iterable[float]]],  # (N, 2) array
+109 |     dims: list[str],
+    |     --------------- Parameter declared here
+
+warning[deprecated]: The overload of `contextmanager` is deprecated
+   --> src/arpes/plotting/dark_bg.py:147:2
+    |
+147 | @contextmanager
+    |  ^^^^^^^^^^^^^^ Annotating the return type as `-> Iterator[Foo]` with `@contextmanager` is deprecated. Use `-> Generator[Foo]` instead.
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/plotting/dark_bg.py:164:25
+    |
+164 |     with plt.rc_context(cast("dict[str, object]", params)):
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `dict[Literal["agg.path.chunksize", "animation.bitrate", "animation.codec", "animation.convert_args", "animation.convert_path", ... omitted 333 literals], Any] | None`, found `dict[str, object]`
+
+error[invalid-assignment]: Invalid subscript assignment with key of type `NDArray[floating[Any]]` and value of type `float` on object of type `NDArray[floating[Any]]`
+   --> src/arpes/plotting/dispersion.py:160:5
+    |
+160 |     Zs[bz_mask] = np.nan
+    |     ^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument expression after ** must be a mapping with `str` key type
+   --> src/arpes/plotting/dispersion.py:179:39
+    |
+179 |     right_edge = lower_part.S.fat_sel(**right_sel)
+    |                                       ^^^^^^^^^^^ Found `Hashable | str`
+
+error[invalid-argument-type]: Argument expression after ** must be a mapping with `str` key type
+   --> src/arpes/plotting/dispersion.py:201:38
+    |
+201 |     left_edge = lower_part.S.fat_sel(**left_sel)
+    |                                      ^^^^^^^^^^ Found `Hashable | str`
+
+error[invalid-argument-type]: Argument to function `slice_along_path` is incorrect
+   --> src/arpes/plotting/dispersion.py:245:9
+    |
+245 |         axis_name=axis_X,
+    |         ^^^^^^^^^^^^^^^^ Expected `str`, found `float`
+info: element `int` of union `int | float*` is not assignable to `str`
+info: Function defined here
+   --> src/arpes/analysis/path.py:158:5
+    |
+158 | def slice_along_path(  # noqa: PLR0913
+    |     ^^^^^^^^^^^^^^^^
+159 |     arr: xr.DataArray,
+160 |     interpolation_points: list[Hashable | dict[Hashable, float]],
+161 |     axis_name: str = "",
+    |     ------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `slice_along_path` is incorrect
+   --> src/arpes/plotting/dispersion.py:273:9
+    |
+273 |         axis_name=axis_Y,
+    |         ^^^^^^^^^^^^^^^^ Expected `str`, found `float`
+info: element `int` of union `int | float*` is not assignable to `str`
+info: Function defined here
+   --> src/arpes/analysis/path.py:158:5
+    |
+158 | def slice_along_path(  # noqa: PLR0913
+    |     ^^^^^^^^^^^^^^^^
+159 |     arr: xr.DataArray,
+160 |     interpolation_points: list[Hashable | dict[Hashable, float]],
+161 |     axis_name: str = "",
+    |     ------------------- Parameter declared here
+
+error[missing-attribute]: Object of type `Axes3D` has no attribute `get_zlim3d`
+   --> src/arpes/plotting/dispersion.py:304:12
+    |
+304 |     zlim = ax.get_zlim3d()
+    |            ^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/plotting/dispersion.py:342:33
+    |
+342 |     lfs = labeled_fermi_surface(fs, **kwargs)
+    |                                 ^^ Expected `DataArray`, found `DataType@lift_dataarray_to_generic`
+
+error[invalid-argument-type]: Argument to function `remap_coords_to` is incorrect
+   --> src/arpes/plotting/dispersion.py:409:27
+    |
+409 |         remapped_coords = remap_coords_to(scan, data)
+    |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ Inferred lower bound `Dataset | DataArray` does not satisfy constraints (`DataArray`, `Dataset`) of type variable `DataType`
+info: Type variable defined here
+  --> src/arpes/_typing/base.py:21:1
+   |
+21 | DataType = TypeVar("DataType", xr.DataArray, xr.Dataset)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to bound method `Axes.annotate` is incorrect
+   --> src/arpes/plotting/dispersion.py:477:17
+    |
+477 |                 coords,
+    |                 ^^^^^^ Expected `tuple[Any, Any]`, found `list[Any]`
+info: Method defined here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/matplotlib/axes/_axes.pyi:134:9
+    |
+134 |     def annotate(
+    |         ^^^^^^^^
+135 |         self,
+136 |         text: str,
+137 |         xy: tuple[Any, Any],
+    |         ------------------- Parameter declared here
+
+warning[redundant-condition]: A 2-element tuple is always truthy
+  --> src/arpes/plotting/dos.py:60:46
+   |
+60 |         fig = plt.figure(figsize=figsize) if figsize else plt.figure(figsize=(8, 6))
+   |                                              ^^^^^^^ Inferred type `tuple[float, float]` is always truthy
+
+warning[redundant-condition]: A 2-element tuple is always truthy
+  --> src/arpes/plotting/dos.py:63:46
+   |
+63 |         fig = plt.figure(figsize=figsize) if figsize else plt.figure(figsize=(6, 8))
+   |                                              ^^^^^^^ Inferred type `tuple[float, float]` is always truthy
+
+error[invalid-argument-type]: Argument to `Ellipse.__init__` is incorrect
+   --> src/arpes/plotting/fermi_surface.py:156:13
+    |
+156 |             point,
+    |             ^^^^^ Expected `tuple[float, float]`, found `float`
+info: element `int` of union `int | float*` is not assignable to `tuple[float, float]`
+info: Method defined here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/matplotlib/patches.pyi:240:9
+    |
+240 |     def __init__(
+    |         ^^^^^^^^
+241 |         self,
+242 |         xy: tuple[float, float],
+    |         ----------------------- Parameter declared here
+
+error[not-subscriptable]: Cannot subscript object of type `float*` with no `__getitem__` method
+   --> src/arpes/plotting/fermi_surface.py:165:49
+    |
+165 |         patchfake = matplotlib.patches.Ellipse((point[1], point[0]), radius, radius)  # type: ignore[index,arg-type]
+    |                                                 ^^^^^^^^
+
+error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+   --> src/arpes/plotting/fermi_surface.py:165:49
+    |
+165 |         patchfake = matplotlib.patches.Ellipse((point[1], point[0]), radius, radius)  # type: ignore[index,arg-type]
+    |                                                 ^^^^^^^^
+
+error[not-subscriptable]: Cannot subscript object of type `float*` with no `__getitem__` method
+   --> src/arpes/plotting/fermi_surface.py:165:59
+    |
+165 |         patchfake = matplotlib.patches.Ellipse((point[1], point[0]), radius, radius)  # type: ignore[index,arg-type]
+    |                                                           ^^^^^^^^
+
+error[not-subscriptable]: Cannot subscript object of type `int` with no `__getitem__` method
+   --> src/arpes/plotting/fermi_surface.py:165:59
+    |
+165 |         patchfake = matplotlib.patches.Ellipse((point[1], point[0]), radius, radius)  # type: ignore[index,arg-type]
+    |                                                           ^^^^^^^^
+
+error[not-subscriptable]: Cannot subscript object of type `None` with no `__getitem__` method
+  --> src/arpes/plotting/fits.py:42:9
+   |
+42 |     x = model_result.userkws[model_result.model.independent_vars[0]]  # type: ignore[index]
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to bound method `Axes.scatter` is incorrect
+  --> src/arpes/plotting/fits.py:50:9
+   |
+50 |         model_result.data,
+   |         ^^^^^^^^^^^^^^^^^ Expected `float | ArrayLike`, found `Unknown | None`
+info: element `None` of union `Unknown | None` is not assignable to `complex | Buffer | _SupportsArray[dtype[Any]] | ... omitted 3 union elements`
+info: └── type `None` is not assignable to any element of the union `int | float* | Buffer | ... omitted 5 union elements`
+info:     ├── type `None` is not assignable to protocol `Buffer`
+info:     │   └── protocol member `__buffer__` is not defined on type `None`
+info:     ├── type `None` is not assignable to protocol `_SupportsArray[dtype[Any]]`
+info:     │   └── protocol member `__array__` is not defined on type `None`
+info:     ├── type `None` is not assignable to protocol `_NestedSequence[_SupportsArray[dtype[Any]]]`
+info:     │   └── protocol member `__contains__` is not defined on type `None`
+info:     ├── type `None` is not assignable to protocol `_NestedSequence[complex | bytes | str]`
+info:     │   └── protocol member `__contains__` is not defined on type `None`
+info:     └── ... omitted 4 union elements without additional context
+info: Method defined here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/matplotlib/axes/_axes.pyi:423:9
+    |
+423 |     def scatter(
+    |         ^^^^^^^
+424 |         self,
+425 |         x: float | ArrayLike,
+426 |         y: float | ArrayLike,
+    |         -------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to bound method `Axes.scatter` is incorrect
+  --> src/arpes/plotting/fits.py:61:9
+   |
+61 |         model_result.residual,
+   |         ^^^^^^^^^^^^^^^^^^^^^ Expected `float | ArrayLike`, found `None | Unknown`
+info: element `None` of union `None | Unknown` is not assignable to `complex | Buffer | _SupportsArray[dtype[Any]] | ... omitted 3 union elements`
+info: └── type `None` is not assignable to any element of the union `int | float* | Buffer | ... omitted 5 union elements`
+info:     ├── type `None` is not assignable to protocol `Buffer`
+info:     │   └── protocol member `__buffer__` is not defined on type `None`
+info:     ├── type `None` is not assignable to protocol `_SupportsArray[dtype[Any]]`
+info:     │   └── protocol member `__array__` is not defined on type `None`
+info:     ├── type `None` is not assignable to protocol `_NestedSequence[_SupportsArray[dtype[Any]]]`
+info:     │   └── protocol member `__contains__` is not defined on type `None`
+info:     ├── type `None` is not assignable to protocol `_NestedSequence[complex | bytes | str]`
+info:     │   └── protocol member `__contains__` is not defined on type `None`
+info:     └── ... omitted 4 union elements without additional context
+info: Method defined here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/matplotlib/axes/_axes.pyi:423:9
+    |
+423 |     def scatter(
+    |         ^^^^^^^
+424 |         self,
+425 |         x: float | ArrayLike,
+426 |         y: float | ArrayLike,
+    |         -------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `plot_fit` is incorrect
+  --> src/arpes/plotting/fits.py:89:18
+   |
+89 |         plot_fit(model_result, ax=axi)
+   |                  ^^^^^^^^^^^^ Expected `ModelResult`, found `ModelResult | Any | ndarray[_AnyShape, dtype[object_]]`
+info: element `ndarray[_AnyShape, dtype[object_]]` of union `ModelResult | Any | ndarray[_AnyShape, dtype[object_]]` is not assignable to `ModelResult`
+info: Function defined here
+  --> src/arpes/plotting/fits.py:23:5
+   |
+23 | def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes:
+   |     ^^^^^^^^ ---------------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `plot_fit` is incorrect
+  --> src/arpes/plotting/fits.py:89:32
+   |
+89 |         plot_fit(model_result, ax=axi)
+   |                                ^^^^^^ Expected `Axes | None`, found `Any | ndarray[_AnyShape, dtype[object_]]`
+info: element `ndarray[_AnyShape, dtype[object_]]` of union `Any | ndarray[_AnyShape, dtype[object_]]` is not assignable to `Axes | None`
+info: Function defined here
+  --> src/arpes/plotting/fits.py:23:5
+   |
+23 | def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes:
+   |     ^^^^^^^^                                     ---------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `annotate_point` is incorrect
+   --> src/arpes/plotting/spatial.py:293:17
+    |
+293 |                 ",".join([str(_) for _ in cl]),
+    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `tuple[float, float] | tuple[float, float, float]`, found `str`
+info: Function defined here
+   --> src/arpes/plotting/annotations.py:209:5
+    |
+209 | def annotate_point(
+    |     ^^^^^^^^^^^^^^
+210 |     ax: Axes | Axes3D,
+211 |     location: Sequence[float],
+212 |     delta: tuple[float, float] | tuple[float, float, float] = (-0.05, 0.05),
+    |     ----------------------------------------------------------------------- Parameter declared here
+
+error[parameter-already-assigned]: Multiple values provided for parameter `delta` of function `annotate_point`
+   --> src/arpes/plotting/spatial.py:294:17
+    |
+294 |                 delta=smart_delta,
+    |                 ^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to `LineCollection.__init__` is incorrect
+  --> src/arpes/plotting/spin.py:74:33
+   |
+74 |             lc = LineCollection(segments, colors=pol_colors)
+   |                                 ^^^^^^^^ Expected `Sequence[ArrayLike]`, found `NDArray`
+info: Method defined here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/matplotlib/collections.pyi:151:9
+    |
+151 |     def __init__(
+    |         ^^^^^^^^
+152 |         self, segments: Sequence[ArrayLike], *, zorder: float = ..., **kwargs
+    |               ----------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to `LineCollection.__init__` is incorrect
+   --> src/arpes/plotting/spin.py:140:33
+    |
+140 |             lc = LineCollection(segments, colors=pol_colors)
+    |                                 ^^^^^^^^ Expected `Sequence[ArrayLike]`, found `NDArray`
+info: Method defined here
+   --> /Users/arafune/env/py314/lib/python3.14/site-packages/matplotlib/collections.pyi:151:9
+    |
+151 |     def __init__(
+    |         ^^^^^^^^
+152 |         self, segments: Sequence[ArrayLike], *, zorder: float = ..., **kwargs
+    |               ----------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/plotting/spin.py:177:34
+    |
+177 |         pol = mean_and_deviation(to_intensity_polarization(spin_dr))
+    |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `DataType@lift_dataarray_to_generic`, found `Dataset`
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/plotting/spin.py:192:30
+    |
+192 |             scatter_with_std(counts, "up", color="red", ax=ax_left)
+    |                              ^^^^^^ Expected `Dataset`, found `DataType@lift_dataarray_to_generic | Dataset`
+info: element `DataType@lift_dataarray_to_generic` of union `DataType@lift_dataarray_to_generic | Dataset` is not assignable to `Dataset`
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/plotting/spin.py:193:30
+    |
+193 |             scatter_with_std(counts, "down", color="blue", ax=ax_left)
+    |                              ^^^^^^ Expected `Dataset`, found `DataType@lift_dataarray_to_generic | Dataset`
+info: element `DataType@lift_dataarray_to_generic` of union `DataType@lift_dataarray_to_generic | Dataset` is not assignable to `Dataset`
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/plotting/spin.py:194:30
+    |
+194 |             scatter_with_std(pol, "polarization", ax=ax_right, color="black")
+    |                              ^^^ Expected `Dataset`, found `DataType@lift_dataarray_to_generic | Dataset`
+info: element `DataType@lift_dataarray_to_generic` of union `DataType@lift_dataarray_to_generic | Dataset` is not assignable to `Dataset`
+
+error[too-many-positional-arguments]: Too many positional arguments to `Parameterized.__init__`: expected 1, got 2
+  --> src/arpes/plotting/ui/combine.py:45:14
+   |
+45 | hv.extension("bokeh", logo=False)
+   |              ^^^^^^^
+info: Method signature here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/param/parameterized.py:6546:9
+     |
+6546 |     def __init__(self, **params):
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[too-many-positional-arguments]: Too many positional arguments to `Parameterized.__init__`: expected 1, got 2
+  --> src/arpes/plotting/ui/profile.py:41:14
+   |
+41 | hv.extension("bokeh", logo=False)
+   |              ^^^^^^^
+info: Method signature here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/param/parameterized.py:6546:9
+     |
+6546 |     def __init__(self, **params):
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[too-many-positional-arguments]: Too many positional arguments to `Parameterized.__init__`: expected 1, got 2
+  --> src/arpes/plotting/ui/smoothing.py:56:14
+   |
+56 | hv.extension("bokeh", logo=False)
+   |              ^^^^^^^
+info: Method signature here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/param/parameterized.py:6546:9
+     |
+6546 |     def __init__(self, **params):
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning[deprecated]: The overload of `contextmanager` is deprecated
+   --> src/arpes/plotting/utils.py:107:2
+    |
+107 | @contextlib.contextmanager
+    |  ^^^^^^^^^^^^^^^^^^^^^^^^^ Annotating the return type as `-> Iterator[Foo]` with `@contextmanager` is deprecated. Use `-> Generator[Foo]` instead.
+
+error[no-matching-overload]: No overload matches arguments
+   --> src/arpes/plotting/utils.py:481:9
+    |
+481 |         kwargs.setdefault(k, v)  # type: ignore[misc]
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[no-matching-overload]: No overload matches arguments
+   --> src/arpes/plotting/utils.py:525:9
+    |
+525 |         kwargs.setdefault(k, v)  # type: ignore[misc]
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[no-matching-overload]: No overload matches arguments
+   --> src/arpes/plotting/utils.py:576:9
+    |
+576 |         kwargs.setdefault(k, v)  # type: ignore[misc]
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `lift_dataarray_to_generic` is incorrect
+   --> src/arpes/preparation/axis.py:121:1
+    |
+121 | @lift_dataarray_to_generic
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `(DataArray, /, *args: Unknown, **kwargs: Unknown) -> DataType@lift_dataarray_to_generic`, found `def normalize_dim(arr: DataArray, dim_or_dims: str | list[str], *, keep_id: bool = False) -> DataArray`
+info: incompatible return types: `DataArray` is not assignable to `DataType@lift_dataarray_to_generic`
+info: Function defined here
+  --> src/arpes/utilities/funcutils.py:86:5
+   |
+86 | def lift_dataarray_to_generic[**P](
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+87 |     func: Callable[Concatenate[xr.DataArray, P], DataType],
+   |     ------------------------------------------------------ Parameter declared here
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/preparation/axis.py:235:16
+    |
+232 |     def normalize(arr: xr.DataArray) -> xr.DataArray:
+    |                                         ------------ Expected `DataArray` because of return type
+233 |         if dim_name not in arr.dims:
+234 |             return arr
+235 |         return normalize_dim(arr, dim_name)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `DataArray`, found `DataType@lift_dataarray_to_generic`
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/preparation/axis.py:235:30
+    |
+235 |         return normalize_dim(arr, dim_name)
+    |                              ^^^ Expected `DataType@lift_dataarray_to_generic`, found `DataArray`
+
+error[invalid-argument-type]: Argument to bound method `AxisCallable.__call__` is incorrect
+   --> src/arpes/preparation/axis.py:298:24
+    |
+298 |             arr = func(coords, axis=old_axis)
+    |                        ^^^^^^ Expected `DataArray | Dataset`, found `tuple[float, ...]`
+info: Method defined here
+   --> src/arpes/preparation/axis.py:241:9
+    |
+241 |     def __call__(
+    |         ^^^^^^^^
+242 |         self,
+243 |         array: xr.DataArray | xr.Dataset,
+    |         -------------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/preparation/axis.py:326:30
+    |
+326 |             assert prep_name(name) != name, "You must make sure names don't collide"
+    |                              ^^^^ Expected `str`, found `Hashable`
+
+error[unsupported-operator]: Unsupported `+=` operation
+  --> src/arpes/preparation/hemisphere.py:50:9
+   |
+50 |         i += 1
+   |         -^^^^-
+   |         |    |
+   |         |    Has type `Literal[1]`
+   |         Has type `None`
+
+error[invalid-assignment]: Invalid subscript assignment with key of type `str` and value of type `Unknown` on object of type `list[Any]`
+   --> src/arpes/preparation/tof.py:137:9
+    |
+137 |         coords_list[axis] = pixel_timing
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/preparation/tof.py:141:12
+    |
+141 |     return KE_coords_to_time_pixel_coords
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `(...) -> tuple[DataArray]`, found `def KE_coords_to_time_pixel_coords(coords: DataArray, axis: str = "") -> tuple[DataArray, ...]`
+    |
+   ::: src/arpes/preparation/tof.py:105:6
+    |
+105 | ) -> Callable[..., tuple[xr.DataArray]]:
+    |      ---------------------------------- Expected `(...) -> tuple[DataArray]` because of return type
+info: incompatible return types: `tuple[DataArray, ...]` is not assignable to `tuple[DataArray]`
+
+error[invalid-assignment]: Invalid subscript assignment with key of type `str` and value of type `Unknown` on object of type `list[Any]`
+   --> src/arpes/preparation/tof.py:186:9
+    |
+186 |         coords_list[axis] = len(timing) - (real_timing - low_offset) / d_timing
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/preparation/tof.py:210:49
+    |
+210 |     new_dataarrays = [convert_to_kinetic_energy(dr, ke_axis) for dr in drs]
+    |                                                 ^^ Expected `DataArray`, found `Hashable`
+
+error[invalid-argument-type]: Argument to function `transform_dataarray_axis` is incorrect
+   --> src/arpes/preparation/tof.py:233:9
+    |
+233 |         func=build_KE_coords_to_time_coords(dataset, ke_axis),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `AxisCallable`, found `(...) -> tuple[DataArray]`
+info: type `(...) -> tuple[DataArray]` is not assignable to protocol `AxisCallable`
+info: └── protocol member `__call__` is incompatible
+info:     └── incompatible return types: `tuple[DataArray]` is not assignable to `NDArray[floating[Any]]`
+info: Function defined here
+   --> src/arpes/preparation/axis.py:251:5
+    |
+251 | def transform_dataarray_axis(  # noqa: PLR0913
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+252 |     func: AxisCallable,
+    |     ------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument to function `transform_dataarray_axis` is incorrect
+   --> src/arpes/preparation/tof.py:263:9
+    |
+263 |         func=build_KE_coords_to_time_pixel_coords(dataset, ke_axis),
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `AxisCallable`, found `(...) -> tuple[DataArray]`
+info: type `(...) -> tuple[DataArray]` is not assignable to protocol `AxisCallable`
+info: └── protocol member `__call__` is incompatible
+info:     └── incompatible return types: `tuple[DataArray]` is not assignable to `NDArray[floating[Any]]`
+info: Function defined here
+   --> src/arpes/preparation/axis.py:251:5
+    |
+251 | def transform_dataarray_axis(  # noqa: PLR0913
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+252 |     func: AxisCallable,
+    |     ------------------ Parameter declared here
+
+error[invalid-argument-type]: Argument to function `transform_dataarray_axis` is incorrect
+   --> src/arpes/preparation/tof.py:267:9
+    |
+267 |         prep_name=lambda: "kinetic_spectrum",
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Expected `(str, /) -> str`, found `() -> Literal["kinetic_spectrum"]`
+info: the first parameter is missing
+info: Function defined here
+   --> src/arpes/preparation/axis.py:251:5
+    |
+251 | def transform_dataarray_axis(  # noqa: PLR0913
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^
+252 |     func: AxisCallable,
+253 |     old_and_new_axis_names: tuple[str, str],
+254 |     new_axis: NDArray[np.floating] | xr.DataArray,
+255 |     dataset: xr.Dataset,
+256 |     prep_name: Callable[[str], str],
+    |     ------------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `fermi_dirac` is incorrect
+   --> src/arpes/simulation.py:368:25
+    |
+368 |             fermi_dirac(x=self.omega, width=K_BOLTZMANN_MEV_KELVIN * self.temperature),
+    |                         ^^^^^^^^^^^^ Expected `NDArray[float64]`, found `ndarray[_AnyShape, dtype[floating[Any]]] | ndarray[tuple[int], dtype[float64]]`
+info: element `ndarray[_AnyShape, dtype[floating[Any]]]` of union `ndarray[_AnyShape, dtype[floating[Any]]] | ndarray[tuple[int], dtype[float64]]` is not assignable to `ndarray[_AnyShape, dtype[float64]]`
+info: Function defined here
+  --> src/arpes/fits/fit_models/functional_forms.py:28:5
+   |
+28 | def fermi_dirac(
+   |     ^^^^^^^^^^^
+29 |     x: NDArray[np.float64],
+   |     ---------------------- Parameter declared here
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/utilities/combine.py:100:16
+    |
+ 98 | ) -> tuple[int | str, ...]:
+    |      --------------------- Expected `tuple[int | str, ...]` because of return type
+ 99 |     if isinstance(id_a, str) or isinstance(id_b, str):
+100 |         return (id_a, id_b)
+    |                ^^^^^^^^^^^^ expected `tuple[int | str, ...]`, found `tuple[int | str | tuple[int, ...] | tuple[str, ...], int | str | tuple[int, ...] | tuple[str, ...]]`
+info: element `tuple[int, ...]` of union `int | str | tuple[int, ...] | tuple[str, ...]` is not assignable to `int | str`
+
+error[invalid-argument-type]: Argument to bound method `ConvertKp.get_coordinates` is incorrect
+   --> src/arpes/utilities/conversion/api.py:208:9
+    |
+208 |         resolution=resolution,
+    |         ^^^^^^^^^^^^^^^^^^^^^ Expected `dict[str, float] | None`, found `dict[Literal["kp", "kx", "ky", "kz"], float] | None`
+info: element `dict[Literal["kp", "kx", "ky", "kz"], float]` of union `dict[Literal["kp", "kx", "ky", "kz"], int | float*] | None` is not assignable to `dict[str, float] | None`
+info: Method defined here
+   --> src/arpes/utilities/conversion/kx_ky_conversion.py:160:9
+    |
+160 |     def get_coordinates(
+    |         ^^^^^^^^^^^^^^^
+161 |         self,
+162 |         resolution: dict[str, float] | None = None,
+    |         ------------------------------------------ Parameter declared here
+info: Union variant `bound method ConvertKp.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]` is incompatible with this call site
+info: Attempted to call union type `(bound method ConvertKp.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKxKy.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKpKz.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]])`
+
+error[invalid-argument-type]: Argument to bound method `ConvertKpKz.get_coordinates` is incorrect
+   --> src/arpes/utilities/conversion/api.py:208:9
+    |
+208 |         resolution=resolution,
+    |         ^^^^^^^^^^^^^^^^^^^^^ Expected `dict[str, float] | None`, found `dict[Literal["kp", "kx", "ky", "kz"], float] | None`
+info: element `dict[Literal["kp", "kx", "ky", "kz"], float]` of union `dict[Literal["kp", "kx", "ky", "kz"], int | float*] | None` is not assignable to `dict[str, float] | None`
+info: Method defined here
+  --> src/arpes/utilities/conversion/kz_conversion.py:81:9
+   |
+81 |     def get_coordinates(
+   |         ^^^^^^^^^^^^^^^
+82 |         self,
+83 |         resolution: dict[str, float] | None = None,
+   |         ------------------------------------------ Parameter declared here
+info: Union variant `bound method ConvertKpKz.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]` is incompatible with this call site
+info: Attempted to call union type `(bound method ConvertKp.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKxKy.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKpKz.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]])`
+
+error[invalid-argument-type]: Argument to bound method `ConvertKxKy.get_coordinates` is incorrect
+   --> src/arpes/utilities/conversion/api.py:208:9
+    |
+208 |         resolution=resolution,
+    |         ^^^^^^^^^^^^^^^^^^^^^ Expected `dict[str, float] | None`, found `dict[Literal["kp", "kx", "ky", "kz"], float] | None`
+info: element `dict[Literal["kp", "kx", "ky", "kz"], float]` of union `dict[Literal["kp", "kx", "ky", "kz"], int | float*] | None` is not assignable to `dict[str, float] | None`
+info: Method defined here
+   --> src/arpes/utilities/conversion/kx_ky_conversion.py:312:9
+    |
+312 |     def get_coordinates(
+    |         ^^^^^^^^^^^^^^^
+313 |         self,
+314 |         resolution: dict[str, float] | None = None,
+    |         ------------------------------------------ Parameter declared here
+info: Union variant `bound method ConvertKxKy.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]` is incompatible with this call site
+info: Attempted to call union type `(bound method ConvertKp.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKxKy.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKpKz.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]])`
+
+error[invalid-argument-type]: Argument to bound method `ConvertKp.get_coordinates` is incorrect
+   --> src/arpes/utilities/conversion/api.py:209:9
+    |
+209 |         bounds=bounds,
+    |         ^^^^^^^^^^^^^ Expected `dict[str, tuple[float, float]] | None`, found `dict[Literal["kp", "kx", "ky", "kz"], tuple[float, float]]`
+info: Method defined here
+   --> src/arpes/utilities/conversion/kx_ky_conversion.py:160:9
+    |
+160 |     def get_coordinates(
+    |         ^^^^^^^^^^^^^^^
+161 |         self,
+162 |         resolution: dict[str, float] | None = None,
+163 |         bounds: dict[str, tuple[float, float]] | None = None,
+    |         ---------------------------------------------------- Parameter declared here
+info: Union variant `bound method ConvertKp.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]` is incompatible with this call site
+info: Attempted to call union type `(bound method ConvertKp.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKxKy.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKpKz.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]])`
+
+error[invalid-argument-type]: Argument to bound method `ConvertKpKz.get_coordinates` is incorrect
+   --> src/arpes/utilities/conversion/api.py:209:9
+    |
+209 |         bounds=bounds,
+    |         ^^^^^^^^^^^^^ Expected `dict[str, tuple[float, float]] | None`, found `dict[Literal["kp", "kx", "ky", "kz"], tuple[float, float]]`
+info: Method defined here
+  --> src/arpes/utilities/conversion/kz_conversion.py:81:9
+   |
+81 |     def get_coordinates(
+   |         ^^^^^^^^^^^^^^^
+82 |         self,
+83 |         resolution: dict[str, float] | None = None,
+84 |         bounds: dict[str, tuple[float, float]] | None = None,
+   |         ---------------------------------------------------- Parameter declared here
+info: Union variant `bound method ConvertKpKz.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]` is incompatible with this call site
+info: Attempted to call union type `(bound method ConvertKp.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKxKy.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKpKz.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]])`
+
+error[invalid-argument-type]: Argument to bound method `ConvertKxKy.get_coordinates` is incorrect
+   --> src/arpes/utilities/conversion/api.py:209:9
+    |
+209 |         bounds=bounds,
+    |         ^^^^^^^^^^^^^ Expected `dict[str, tuple[float, float]] | None`, found `dict[Literal["kp", "kx", "ky", "kz"], tuple[float, float]]`
+info: Method defined here
+   --> src/arpes/utilities/conversion/kx_ky_conversion.py:312:9
+    |
+312 |     def get_coordinates(
+    |         ^^^^^^^^^^^^^^^
+313 |         self,
+314 |         resolution: dict[str, float] | None = None,
+315 |         bounds: dict[str, tuple[float, float]] | None = None,
+    |         ---------------------------------------------------- Parameter declared here
+info: Union variant `bound method ConvertKxKy.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]` is incompatible with this call site
+info: Attempted to call union type `(bound method ConvertKp.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKxKy.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]]) | (bound method ConvertKpKz.get_coordinates(resolution: dict[str, float] | None = None, bounds: dict[str, tuple[float, float]] | None = None) -> dict[Hashable, NDArray[floating[Any]]])`
+
+error[invalid-argument-type]: Argument to bound method `MutableMapping.update` is incorrect
+   --> src/arpes/utilities/conversion/api.py:215:34
+    |
+215 |     converted_coordinates.update(**coords)  # type: ignore[misc]
+    |                                  ^^^^^^^^ Possible extra items in unpacked open `TypedDict` have type `object`, expected `NDArray[floating[Any]]`
+info: Matching overload defined here
+    --> stdlib/typing.pyi:2004:9
+     |
+2004 |     def update(self: SupportsGetItem[str, _VT], /, **kwargs: _VT) -> None: ...
+     |         ^^^^^^                                     ------------- Parameter declared here
+info: Non-matching overloads for bound method `update`:
+info:   (self, m: SupportsKeysAndGetItem[_KT@MutableMapping, _VT@MutableMapping], /) -> None
+info:   (self: SupportsGetItem[str, _VT@MutableMapping], m: SupportsKeysAndGetItem[str, _VT@MutableMapping], /, **kwargs: _VT@MutableMapping) -> None
+info:   (self, m: Iterable[tuple[_KT@MutableMapping, _VT@MutableMapping]], /) -> None
+info:   (self: SupportsGetItem[str, _VT@MutableMapping], m: Iterable[tuple[str, _VT@MutableMapping]], /, **kwargs: _VT@MutableMapping) -> None
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `NDArray[floating[Any]]`, found `float`
+info: element `int` of union `int | float*` is not assignable to `ndarray[_AnyShape, dtype[floating[Any]]]`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `NDArray[floating[Any]]`, found `float`
+info: element `int` of union `int | float*` is not assignable to `ndarray[_AnyShape, dtype[floating[Any]]]`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `NDArray[floating[Any]]`, found `float`
+info: element `int` of union `int | float*` is not assignable to `ndarray[_AnyShape, dtype[floating[Any]]]`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `NDArray[floating[Any]]`, found `float`
+info: element `int` of union `int | float*` is not assignable to `ndarray[_AnyShape, dtype[floating[Any]]]`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `NDArray[floating[Any]]`, found `float`
+info: element `int` of union `int | float*` is not assignable to `ndarray[_AnyShape, dtype[floating[Any]]]`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `int`, found `float`
+info: element `float*` of union `int | float*` is not assignable to `int`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `int`, found `float`
+info: element `float*` of union `int | float*` is not assignable to `int`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `int`, found `float`
+info: element `float*` of union `int | float*` is not assignable to `int`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `int`, found `float`
+info: element `float*` of union `int | float*` is not assignable to `int`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-argument-type]: Argument to bound method `Dispatcher.__call__` is incorrect
+   --> src/arpes/utilities/conversion/fast_interp.py:300:13
+    |
+300 |             *self.lower_corner,  # type: ignore[invalid-argument-type]
+    |             ^^^^^^^^^^^^^^^^^^ Expected `int`, found `float`
+info: element `float*` of union `int | float*` is not assignable to `int`
+info: Method defined here
+  --> /Users/arafune/env/py314/lib/python3.14/site-packages/numba/_dispatcher.pyi:66:9
+   |
+66 |       def __call__(
+   |  _________^^^^^^^^-
+67 | |         self: Dispatcher[Callable[_ParamsT, _ReturnT]],
+68 | |         /,
+69 | |         *args: _ParamsT.args,
+70 | |         **kwargs: _ParamsT.kwargs,
+71 | |     ) -> _ReturnT: ...
+   | |_____- Parameter declared here
+info: Union variant `Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]` is incompatible with this call site
+info: Attempted to call union type `Dispatcher[def interpolate_3d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, lower_corner_z: float, delta_x: float, delta_y: float, delta_z: float, shape_x: int, shape_y: int, shape_z: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], z: NDArray[floating[Any]], fill_value: float = ...) -> None] | Dispatcher[def interpolate_2d(data: NDArray[floating[Any]], output: NDArray[floating[Any]], lower_corner_x: float, lower_corner_y: float, delta_x: float, delta_y: float, shape_x: int, shape_y: int, x: NDArray[floating[Any]], y: NDArray[floating[Any]], fill_value: float = ...) -> None]`
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/utilities/conversion/kx_ky_conversion.py:262:16
+    |
+262 |           return {  # type: ignore[return-value]
+    |  ________________^
+263 | |             "eV": self.kspace_to_BE,
+264 | |             "phi": self.kspace_to_phi,
+265 | |         }.get(
+266 | |             str(dim),
+267 | |             _with_identity,
+268 | |         )
+    | |_________^ expected `(NDArray[floating[Any]], /) -> NDArray[floating[Any]]`, found `((binding_energy: NDArray[floating[Any]], *args: NDArray[floating[Any]]) -> NDArray[floating[Any]]) | ((binding_energy: NDArray[floating[Any]], kp: NDArray[floating[Any]], *args: Any) -> NDArray[floating[Any]]) | (def _with_identity(*args: NDArray[floating[Any]]) -> NDArray[floating[Any]])`
+    |
+   ::: src/arpes/utilities/conversion/kx_ky_conversion.py:256:10
+    |
+256 |       ) -> Callable[[NDArray[np.floating]], NDArray[np.floating]]:
+    |            ------------------------------------------------------ Expected `(NDArray[floating[Any]], /) -> NDArray[floating[Any]]` because of return type
+info: element `(binding_energy: NDArray[floating[Any]], kp: NDArray[floating[Any]], *args: Any) -> NDArray[floating[Any]]` of union `((binding_energy: NDArray[floating[Any]], *args: NDArray[floating[Any]]) -> NDArray[floating[Any]]) | ((binding_energy: NDArray[floating[Any]], kp: NDArray[floating[Any]], *args: Any) -> NDArray[floating[Any]]) | (def _with_identity(*args: NDArray[floating[Any]]) -> NDArray[floating[Any]])` is not assignable to `(NDArray[floating[Any]], /) -> NDArray[floating[Any]]`
+info: └── unexpected extra parameter `kp`
+help: Parameter `kp` must have a default value
+
+error[unbound-type-variable]: Legacy type variable `DataType` cannot be used in a function with PEP 695 type parameters
+  --> src/arpes/utilities/funcutils.py:87:11
+   |
+87 |     func: Callable[Concatenate[xr.DataArray, P], DataType],
+   |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-explicit-return]: Return type does not match returned value
+  --> src/arpes/utilities/funcutils.py:97:20
+   |
+95 |     def func_wrapper(data: DataType, *args: P.args, **kwargs: P.kwargs) -> DataType:
+   |                                                                            -------- Expected `DataType@func_wrapper` because of return type
+96 |         if isinstance(data, xr.DataArray):
+97 |             return func(data, *args, **kwargs)
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `DataType@func_wrapper`, found `DataType@lift_dataarray_to_generic`
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/utilities/funcutils.py:106:16
+    |
+106 |         return merged.assign_attrs(data.attrs)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `DataType@func_wrapper`, found `Dataset`
+    |
+   ::: src/arpes/utilities/funcutils.py:95:76
+    |
+ 95 |     def func_wrapper(data: DataType, *args: P.args, **kwargs: P.kwargs) -> DataType:
+    |                                                                            -------- Expected `DataType@func_wrapper` because of return type
+
+error[invalid-argument-type]: Argument to function `point_plane_intersection` is incorrect
+   --> src/arpes/utilities/geometry.py:122:17
+    |
+122 |                 a,
+    |                 ^ Expected `NDArray[float64]`, found `Any | float64 | ndarray[_AnyShape, dtype[float64]]`
+info: element `float64` of union `Any | float64 | ndarray[_AnyShape, dtype[float64]]` is not assignable to `ndarray[_AnyShape, dtype[float64]]`
+info: Function defined here
+  --> src/arpes/utilities/geometry.py:20:5
+   |
+20 | def point_plane_intersection(
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^
+21 |     plane_normal: NDArray[np.float64],
+22 |     plane_point: NDArray[np.float64],
+23 |     line_a: NDArray[np.float64],
+   |     --------------------------- Parameter declared here
+
+error[invalid-argument-type]: Argument to function `segment_contains_point` is incorrect
+   --> src/arpes/utilities/geometry.py:127:40
+    |
+127 |                 segment_contains_point(a, b, intersection, epsilon=epsilon)
+    |                                        ^ Expected `NDArray[float64]`, found `Any | float64 | ndarray[_AnyShape, dtype[float64]]`
+info: element `float64` of union `Any | float64 | ndarray[_AnyShape, dtype[float64]]` is not assignable to `ndarray[_AnyShape, dtype[float64]]`
+info: Function defined here
+  --> src/arpes/utilities/geometry.py:52:5
+   |
+52 | def segment_contains_point(
+   |     ^^^^^^^^^^^^^^^^^^^^^^
+53 |     line_a: NDArray[np.float64],
+   |     --------------------------- Parameter declared here
+
+error[invalid-assignment]: Object of type `dict[str, float | None]` is not assignable to `dict[str, float]`
+   --> src/arpes/utilities/selections.py:102:38
+    |
+102 |       slice_widths: dict[str, float] = {
+    |  ___________________----------------___^
+    | |                   |
+    | |                   Declared type
+103 | |         k: widths.get(k, extra_kwargs.get(k + "_width", default_widths.get(k)))
+104 | |         for k in slice_center
+105 | |     }
+    | |_____^ Incompatible value of type `dict[str, float | None]`
+info: element `None` of union `int | float* | None` is not assignable to `float`
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/utilities/selections.py:354:16
+    |
+354 |         return mask
+    |                ^^^^ expected `NDArray[floating[Any]]`, found `ndarray[_AnyShape, dtype[numpy.bool[builtins.bool]]] | ndarray[_AnyShape, dtype[Any]]`
+    |
+   ::: src/arpes/utilities/selections.py:318:6
+    |
+318 | ) -> NDArray[np.floating]:
+    |      -------------------- Expected `NDArray[floating[Any]]` because of return type
+info: element `ndarray[_AnyShape, dtype[numpy.bool[builtins.bool]]]` of union `ndarray[_AnyShape, dtype[numpy.bool[builtins.bool]]] | ndarray[_AnyShape, dtype[Any]]` is not assignable to `ndarray[_AnyShape, dtype[floating[Any]]]`
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/utilities/selections.py:356:12
+    |
+356 |     return mask.reshape(data_array.shape[::-1])
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `NDArray[floating[Any]]`, found `ndarray[_AnyShape, dtype[numpy.bool[builtins.bool]]] | ndarray[_AnyShape, dtype[Any]]`
+    |
+   ::: src/arpes/utilities/selections.py:318:6
+    |
+318 | ) -> NDArray[np.floating]:
+    |      -------------------- Expected `NDArray[floating[Any]]` because of return type
+info: element `ndarray[_AnyShape, dtype[numpy.bool[builtins.bool]]]` of union `ndarray[_AnyShape, dtype[numpy.bool[builtins.bool]]] | ndarray[_AnyShape, dtype[Any]]` is not assignable to `ndarray[_AnyShape, dtype[floating[Any]]]`
+
+error[invalid-argument-type]: Method `__getitem__` of type `Overload[(key: _ArrayInt_co | tuple[_ArrayInt_co, ...], /) -> ndarray[_AnyShape, dtype[Any]], (key: SupportsIndex | tuple[SupportsIndex, ...], /) -> Any, (key: _ToIndices, /) -> ndarray[_AnyShape, dtype[Any]], (key: str, /) -> ndarray[_AnyShape, dtype[Any]], (key: list[str], /) -> ndarray[_AnyShape, dtype[void]]]` cannot be called with key of type `ndarray[_AnyShape, dtype[floating[Any]]]` on object of type `ndarray[_AnyShape, dtype[Any]]`
+   --> src/arpes/utilities/selections.py:402:50
+    |
+402 |     return masked_coords, masked_coords["data"], dist[mask]
+    |                                                  ^^^^
+
+error[missing-attribute]: Object of type `(**P@with_workspace) -> R@with_workspace` has no attribute `__name__`
+  --> src/arpes/workflow.py:92:27
+   |
+92 |         msg = f"Function {f.__name__} must have a 'workspace' parameter."
+   |                           ^^^^^^^^^^
+help: Function objects have a `__name__` attribute, but not all callable objects are functions
+help: See this FAQ for more information: <https://docs.astral.sh/ty/reference/typing-faq/#why-does-ty-say-callable-has-no-attribute-__name__>
+
+error[invalid-explicit-return]: Return type does not match returned value
+  --> src/arpes/xarray_extensions/_helper/general.py:45:12
+   |
+45 |     return rounded
+   |            ^^^^^^^ expected `dict[str, float]`, found `dict[Hashable, Unknown] | dict[Hashable, Unknown | int | slice[Any, Any, Any] | ndarray[_AnyShape, dtype[numpy.bool[builtins.bool]]]]`
+   |
+  ::: src/arpes/xarray_extensions/_helper/general.py:30:6
+   |
+30 | ) -> dict[str, float | int]:
+   |      ---------------------- Expected `dict[str, float]` because of return type
+info: element `dict[Hashable, Unknown]` of union `dict[Hashable, Unknown] | dict[Hashable, Unknown | int | slice[Any, Any, Any] | ndarray[_AnyShape, dtype[numpy.bool[builtins.bool]]]]` is not assignable to `dict[str, float]`
+
+error[invalid-argument-type]: Argument to bound method `DataArray.sel` is incorrect
+   --> src/arpes/xarray_extensions/_helper/general.py:126:52
+    |
+126 |     selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[arg-type]
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^ Expected `Mapping[Any, Any] | None`, found `float | str | slice[Any, Any, Any] | ... omitted 3 union elements`
+info: element `int` of union `int | float* | str | ... omitted 4 union elements` is not assignable to `Mapping[Any, Any] | None`
+info: Method defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/xarray/core/dataarray.py:1733:9
+     |
+1733 |     def sel(
+     |         ^^^
+1734 |         self,
+1735 |         indexers: Mapping[Any, Any] | None = None,
+     |         ----------------------------------------- Parameter declared here
+info: Union variant `bound method DataArray.sel(indexers: Mapping[Any, Any] | None = None, method: Unknown | None = None, tolerance=None, drop: bool = False, **indexers_kwargs: Any) -> DataArray` is incompatible with this call site
+info: Attempted to call union type `(bound method DataArray.sel(indexers: Mapping[Any, Any] | None = None, method: Unknown | None = None, tolerance=None, drop: bool = False, **indexers_kwargs: Any) -> DataArray) | (bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset)`
+
+error[invalid-argument-type]: Argument to bound method `DataArray.sel` is incorrect
+   --> src/arpes/xarray_extensions/_helper/general.py:126:52
+    |
+126 |     selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[arg-type]
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^ Expected `bool`, found `float | str | slice[Any, Any, Any] | ... omitted 3 union elements`
+info: element `int` of union `int | float* | str | ... omitted 4 union elements` is not assignable to `bool`
+info: Method defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/xarray/core/dataarray.py:1733:9
+     |
+1733 |     def sel(
+     |         ^^^
+1734 |         self,
+1735 |         indexers: Mapping[Any, Any] | None = None,
+1736 |         method: str | None = None,
+1737 |         tolerance=None,
+1738 |         drop: bool = False,
+     |         ------------------ Parameter declared here
+info: Union variant `bound method DataArray.sel(indexers: Mapping[Any, Any] | None = None, method: Unknown | None = None, tolerance=None, drop: bool = False, **indexers_kwargs: Any) -> DataArray` is incompatible with this call site
+info: Attempted to call union type `(bound method DataArray.sel(indexers: Mapping[Any, Any] | None = None, method: Unknown | None = None, tolerance=None, drop: bool = False, **indexers_kwargs: Any) -> DataArray) | (bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset)`
+
+error[invalid-argument-type]: Argument to bound method `Dataset.sel` is incorrect
+   --> src/arpes/xarray_extensions/_helper/general.py:126:52
+    |
+126 |     selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[arg-type]
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^ Expected `Mapping[Any, Any] | None`, found `float | str | slice[Any, Any, Any] | ... omitted 3 union elements`
+info: element `int` of union `int | float* | str | ... omitted 4 union elements` is not assignable to `Mapping[Any, Any] | None`
+info: Method defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/xarray/core/dataset.py:3000:9
+     |
+3000 |     def sel(
+     |         ^^^
+3001 |         self,
+3002 |         indexers: Mapping[Any, Any] | None = None,
+     |         ----------------------------------------- Parameter declared here
+info: Union variant `bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset` is incompatible with this call site
+info: Attempted to call union type `(bound method DataArray.sel(indexers: Mapping[Any, Any] | None = None, method: Unknown | None = None, tolerance=None, drop: bool = False, **indexers_kwargs: Any) -> DataArray) | (bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset)`
+
+error[invalid-argument-type]: Argument to bound method `Dataset.sel` is incorrect
+   --> src/arpes/xarray_extensions/_helper/general.py:126:52
+    |
+126 |     selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[arg-type]
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^ Expected `bool`, found `float | str | slice[Any, Any, Any] | ... omitted 3 union elements`
+info: element `int` of union `int | float* | str | ... omitted 4 union elements` is not assignable to `bool`
+info: Method defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/xarray/core/dataset.py:3000:9
+     |
+3000 |     def sel(
+     |         ^^^
+3001 |         self,
+3002 |         indexers: Mapping[Any, Any] | None = None,
+3003 |         method: str | None = None,
+3004 |         tolerance: int | float | Iterable[int | float] | None = None,
+3005 |         drop: bool = False,
+     |         ------------------ Parameter declared here
+info: Union variant `bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset` is incompatible with this call site
+info: Attempted to call union type `(bound method DataArray.sel(indexers: Mapping[Any, Any] | None = None, method: Unknown | None = None, tolerance=None, drop: bool = False, **indexers_kwargs: Any) -> DataArray) | (bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset)`
+
+error[invalid-argument-type]: Argument to bound method `Dataset.sel` is incorrect
+   --> src/arpes/xarray_extensions/_helper/general.py:126:52
+    |
+126 |     selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[arg-type]
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^ Expected `float | Iterable[float] | None`, found `float | str | slice[Any, Any, Any] | ... omitted 3 union elements`
+info: element `str` of union `int | float* | str | ... omitted 4 union elements` is not assignable to `float | Iterable[float] | None`
+info: └── type `str` is not assignable to any element of the union `int | float* | Iterable[int | float*] | None`
+info:     ├── type `str` is not assignable to protocol `Iterable[float]`
+info:     │   └── protocol member `__iter__` is incompatible
+info:     │       └── incompatible return types: `Iterator[str]` is not assignable to `Iterator[float]`
+info:     │           └── protocol `Iterator[str]` is not assignable to protocol `Iterator[float]`
+info:     │               └── protocol member `__next__` is incompatible
+info:     │                   └── incompatible return types: `str` is not assignable to `float`
+info:     └── ... omitted 3 union elements without additional context
+info: Method defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/xarray/core/dataset.py:3000:9
+     |
+3000 |     def sel(
+     |         ^^^
+3001 |         self,
+3002 |         indexers: Mapping[Any, Any] | None = None,
+3003 |         method: str | None = None,
+3004 |         tolerance: int | float | Iterable[int | float] | None = None,
+     |         ------------------------------------------------------------ Parameter declared here
+info: Union variant `bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset` is incompatible with this call site
+info: Attempted to call union type `(bound method DataArray.sel(indexers: Mapping[Any, Any] | None = None, method: Unknown | None = None, tolerance=None, drop: bool = False, **indexers_kwargs: Any) -> DataArray) | (bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset)`
+
+error[invalid-argument-type]: Argument to bound method `Dataset.sel` is incorrect
+   --> src/arpes/xarray_extensions/_helper/general.py:126:52
+    |
+126 |     selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[arg-type]
+    |                                                    ^^^^^^^^^^^^^^^^^^^^^^^ Expected `str | None`, found `float | str | slice[Any, Any, Any] | ... omitted 3 union elements`
+info: element `int` of union `int | float* | str | ... omitted 4 union elements` is not assignable to `str | None`
+info: Method defined here
+    --> /Users/arafune/env/py314/lib/python3.14/site-packages/xarray/core/dataset.py:3000:9
+     |
+3000 |     def sel(
+     |         ^^^
+3001 |         self,
+3002 |         indexers: Mapping[Any, Any] | None = None,
+3003 |         method: str | None = None,
+     |         ------------------------- Parameter declared here
+info: Union variant `bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset` is incompatible with this call site
+info: Attempted to call union type `(bound method DataArray.sel(indexers: Mapping[Any, Any] | None = None, method: Unknown | None = None, tolerance=None, drop: bool = False, **indexers_kwargs: Any) -> DataArray) | (bound method Dataset.sel(indexers: Mapping[Any, Any] | None = None, method: str | None = None, tolerance: float | Iterable[float] | None = None, drop: bool = False, **indexers_kwargs: Any) -> Dataset)`
+
+warning[unused-type-ignore-comment]: Unused blanket `type: ignore` directive
+   --> src/arpes/xarray_extensions/accessor/base.py:255:42
+    |
+255 |         assert len(self._obj.dims) == 1  # type: ignore
+    |                                          ^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+    |
+254 |         assert isinstance(self._obj, xr.DataArray | xr.Dataset)
+    -         assert len(self._obj.dims) == 1  # type: ignore
+255 +         assert len(self._obj.dims) == 1
+256 |
+    |
+
+warning[unused-type-ignore-comment]: Unused blanket `type: ignore` directive
+   --> src/arpes/xarray_extensions/accessor/base.py:257:34
+    |
+257 |         dim = self._obj.dims[0]  # type: ignore
+    |                                  ^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+    |
+256 |
+    -         dim = self._obj.dims[0]  # type: ignore
+257 +         dim = self._obj.dims[0]
+258 |         if as_coordinate_name is None:
+    |
+
+warning[unused-type-ignore-comment]: Unused blanket `type: ignore` directive
+   --> src/arpes/xarray_extensions/accessor/base.py:281:57
+    |
+281 |         dim_names = dim_names or tuple(self._obj.dims)  # type: ignore
+    |                                                         ^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+    |
+280 |         assert isinstance(self._obj, xr.DataArray | xr.Dataset)
+    -         dim_names = dim_names or tuple(self._obj.dims)  # type: ignore
+281 +         dim_names = dim_names or tuple(self._obj.dims)
+282 |         dim_names = [dim_names] if isinstance(dim_names, str) else dim_names
+    |
+
+warning[unused-type-ignore-comment]: Unused blanket `type: ignore` directive
+   --> src/arpes/xarray_extensions/accessor/base.py:283:72
+    |
+283 |         coords_list = [self._obj.coords[d].values for d in dim_names]  # type: ignore
+    |                                                                        ^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+    |
+282 |         dim_names = [dim_names] if isinstance(dim_names, str) else dim_names
+    -         coords_list = [self._obj.coords[d].values for d in dim_names]  # type: ignore
+283 +         coords_list = [self._obj.coords[d].values for d in dim_names]
+284 |         for indices in itertools.product(*[range(len(c)) for c in coords_list]):
+    |
+
+warning[unused-type-ignore-comment]: Unused blanket `type: ignore` directive
+   --> src/arpes/xarray_extensions/accessor/base.py:286:80
+    |
+286 |             yield indices, dict(zip(self._obj.dims, cut_coords, strict=True))  # type: ignore
+    |                                                                                ^^^^^^^^^^^^^^
+help: Remove the unused suppression comment
+    |
+285 |             cut_coords = [cs[index] for cs, index in zip(coords_list, indices, strict=True)]
+    -             yield indices, dict(zip(self._obj.dims, cut_coords, strict=True))  # type: ignore
+286 +             yield indices, dict(zip(self._obj.dims, cut_coords, strict=True))
+287 |
+    |
+
+error[invalid-argument-type]: Argument to `Band.__init__` is incorrect
+   --> src/arpes/xarray_extensions/accessor/fit.py:287:50
+    |
+287 |         return {label: MultifitBand(label=label, data=self._obj) for label in band_names}
+    |                                                  ^^^^^^^^^^^^^^ Expected `Dataset | None`, found `DataArray`
+info: Method defined here
+  --> src/arpes/models/band.py:43:9
+   |
+43 |     def __init__(
+   |         ^^^^^^^^
+44 |         self,
+45 |         label: str,
+46 |         data: xr.Dataset | None = None,
+   |         ------------------------------ Parameter declared here
+
+error[invalid-parameter-default]: Default value of type `None` is not assignable to annotated parameter type `DTypeLike`
+   --> src/arpes/xarray_extensions/accessor/general.py:622:9
+    |
+622 |         dtype: DTypeLike = None,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument is incorrect
+   --> src/arpes/xarray_extensions/accessor/general.py:675:28
+    |
+675 |             new_value = fn(value, coord)
+    |                            ^^^^^ Expected `DataType@map_axes`, found `DataArray`
+
+error[invalid-parameter-default]: Default value of type `None` is not assignable to annotated parameter type `DTypeLike`
+   --> src/arpes/xarray_extensions/accessor/general.py:692:9
+    |
+692 |         dtype: DTypeLike = None,
+    |         ^^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `DataType@ARPESAngleProperty` has no attribute `attrs`
+  --> src/arpes/xarray_extensions/accessor/property.py:75:25
+   |
+75 |         unit_str: str = self._obj.attrs.get("angle_unit", AngleUnit.RAD.value)
+   |                         ^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `DataType@ARPESAngleProperty` has no attribute `attrs`
+  --> src/arpes/xarray_extensions/accessor/property.py:92:9
+   |
+92 |         self._obj.attrs["angle_unit"] = angle_unit.value
+   |         ^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `switched_angle_unit` is incorrect
+   --> src/arpes/xarray_extensions/accessor/property.py:107:47
+    |
+107 |         return angle_unit.switched_angle_unit(self._obj)
+    |                                               ^^^^^^^^^ Expected `DataType@switched_angle_unit`, found `DataType@ARPESAngleProperty`
+info: Inferred lower bound `DataType@ARPESAngleProperty` does not satisfy constraints (`DataArray`, `Dataset`) of type variable `DataType`
+info: Parameter declared here
+   --> src/arpes/correction/angle_unit.py:109:25
+    |
+109 | def switched_angle_unit(data: DataType) -> DataType:
+    |                         ^^^^^^^^^^^^^^
+info: Type variable defined here
+  --> src/arpes/_typing/base.py:21:1
+   |
+21 | DataType = TypeVar("DataType", xr.DataArray, xr.Dataset)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[invalid-argument-type]: Argument to function `switch_angle_unit` is incorrect
+   --> src/arpes/xarray_extensions/accessor/property.py:114:45
+    |
+114 |         return angle_unit.switch_angle_unit(self._obj)
+    |                                             ^^^^^^^^^ Expected `DataType@switch_angle_unit`, found `DataType@ARPESAngleProperty`
+info: Inferred lower bound `DataType@ARPESAngleProperty` does not satisfy constraints (`DataArray`, `Dataset`) of type variable `DataType`
+info: Parameter declared here
+   --> src/arpes/correction/angle_unit.py:147:23
+    |
+147 | def switch_angle_unit(data: DataType) -> None:
+    |                       ^^^^^^^^^^^^^^
+info: Type variable defined here
+  --> src/arpes/_typing/base.py:21:1
+   |
+21 | DataType = TypeVar("DataType", xr.DataArray, xr.Dataset)
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `DataType@ARPESPhysicalProperty` has no attribute `attrs`
+   --> src/arpes/xarray_extensions/accessor/property.py:325:13
+    |
+325 |             self._obj.attrs["energy_notation"] = "Final"
+    |             ^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `DataType@ARPESPhysicalProperty` has no attribute `attrs`
+   --> src/arpes/xarray_extensions/accessor/property.py:328:13
+    |
+328 |             self._obj.attrs["energy_notation"] = "Binding"
+    |             ^^^^^^^^^^^^^^^
+
+error[missing-attribute]: Object of type `DataType@ARPESPhysicalProperty` has no attribute `attrs`
+   --> src/arpes/xarray_extensions/accessor/property.py:340:9
+    |
+340 |         self._obj.attrs["energy_notation"] = notation.value
+    |         ^^^^^^^^^^^^^^^
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/xarray_extensions/accessor/property.py:572:16
+    |
+572 |         return prebinning  # type: ignore [return-value]  # because I (RA) don't know the format of FITS.
+    |                ^^^^^^^^^^ expected `dict[str, Any]`, found `dict[Unknown | Index | str, Any]`
+    |
+   ::: src/arpes/xarray_extensions/accessor/property.py:565:29
+    |
+565 |     def prebinning(self) -> dict[str, Any]:
+    |                             -------------- Expected `dict[str, Any]` because of return type
+info: element `Index` of union `Unknown | Index | str` is not assignable to `str`
+
+error[invalid-argument-type]: Method `__getitem__` of type `bound method str.__getitem__(key: SupportsIndex | slice[SupportsIndex | None, SupportsIndex | None, SupportsIndex | None], /) -> str` cannot be called with key of type `Literal["parent_id"]` on object of type `str`
+   --> src/arpes/xarray_extensions/accessor/property.py:989:24
+    |
+989 |                 return a_history["parent_id"]
+    |                        ^^^^^^^^^
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/xarray_extensions/accessor/spectroscopy.py:289:16
+    |
+289 |         return self.spectrum_type.reference_plot(self, **kwargs)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Axes | Path | tuple[Figure, NDArray[object_]]`, found `Figure`
+    |
+   ::: src/arpes/xarray_extensions/accessor/spectroscopy.py:277:10
+    |
+277 |     ) -> Axes | Path | tuple[Figure, NDArray[np.object_]]:
+    |          ------------------------------------------------ Expected `Axes | Path | tuple[Figure, NDArray[object_]]` because of return type
+
+error[invalid-argument-type]: Argument to bound method `SpectrumType.reference_plot` is incorrect
+   --> src/arpes/xarray_extensions/accessor/spectroscopy.py:289:50
+    |
+289 |         return self.spectrum_type.reference_plot(self, **kwargs)
+    |                                                  ^^^^ Expected `SpectrumOwner`, found `Self@reference_plot`
+info: type `ARPESDataArrayAccessor` is not assignable to protocol `SpectrumOwner`
+info: └── protocol member `_referenced_scans_for_hv_map_plot` is incompatible
+info:     └── unexpected extra parameter `bkg_subtraction`
+help: Parameter `bkg_subtraction` must have a default value
+info: Method defined here
+   --> src/arpes/xarray_extensions/accessor/spectrum_type.py:107:9
+    |
+107 |     def reference_plot(self, owner: SpectrumOwner, **kwargs: Incomplete) -> Figure:
+    |         ^^^^^^^^^^^^^^       -------------------- Parameter declared here
+
+error[invalid-explicit-return]: Return type does not match returned value
+   --> src/arpes/xarray_extensions/accessor/spectrum_type.py:134:16
+    |
+134 |         return func(**kwargs)
+    |                ^^^^^^^^^^^^^^ expected `Figure`, found `Axes | Path | tuple[Figure, NDArray[object_]]`
+    |
+   ::: src/arpes/xarray_extensions/accessor/spectrum_type.py:107:77
+    |
+107 |     def reference_plot(self, owner: SpectrumOwner, **kwargs: Incomplete) -> Figure:
+    |                                                                             ------ Expected `Figure` because of return type
+info: element `Axes` of union `Axes | Path | tuple[Figure, NDArray[object_]]` is not assignable to `Figure`
+
+Found 211 diagnostics

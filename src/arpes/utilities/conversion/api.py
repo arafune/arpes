@@ -82,8 +82,8 @@ logger = setup_logger(__name__, LOGLEVEL)
 def convert_to_kspace(  # noqa: PLR0913
     arr: xr.DataArray,
     *,
-    bounds: dict[MOMENTUM, tuple[float, float]] | None = None,
-    resolution: dict[MOMENTUM, float] | None = None,
+    bounds: dict[str, tuple[float, float]] | None = None,
+    resolution: dict[str, float] | None = None,
     calibration: DetectorCalibration | None = None,
     coords: KspaceCoords | None = None,
     allow_chunks: bool = False,
@@ -127,10 +127,10 @@ def convert_to_kspace(  # noqa: PLR0913
 
     Args:
         arr (xr.DataArray): ARPES data
-        bounds (dict[MOMENTUM, tuple[float, float]], optional):
+        bounds (dict[str, tuple[float, float]], optional):
             The key is the axis name. The value is the bounds. Defaults to {}.
             If not set this arg, set coords.
-        resolution (dict[Momentum, float], optional): dict for the energy/angular resolution.
+        resolution (dict[str, float], optional): dict for the energy/angular resolution.
         calibration (DetectorCalibration, optional): DetectorCalibration object. Defaults to None.
         coords (KspaceCoords, optional): Coordinate of k-space. Defaults to {}.
         allow_chunks (bool): [description]. Defaults to False.
@@ -227,8 +227,8 @@ def convert_to_kspace(  # noqa: PLR0913
 
 def _chunk_convert(
     arr: xr.DataArray,
-    bounds: dict[MOMENTUM, tuple[float, float]] | None = None,
-    resolution: dict[MOMENTUM, float] | None = None,
+    bounds: dict[str, tuple[float, float]] | None = None,
+    resolution: dict[str, float] | None = None,
     calibration: DetectorCalibration | None = None,
     coords: KspaceCoords | None = None,
     **kwargs: Unpack[KspaceCoords],
