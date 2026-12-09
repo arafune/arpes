@@ -63,8 +63,8 @@ _identity = Identity()
 class ReversibleLambda:
     """A reversible anonymous function, so long as the caller supplies an inverse."""
 
-    encodes: Field = field(repr=False)
-    decodes: Field = field(default=lambda x: x, repr=False)
+    encodes: Field = field(repr=False)  # type: ignore[assignment]
+    decodes: Field = field(default=lambda x: x, repr=False)  # type: ignore[assignment]
 
     def __call__(self, value: Incomplete) -> Field[Incomplete]:
         """Apply the inner lambda to the data in forward pass."""

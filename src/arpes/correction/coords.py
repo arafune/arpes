@@ -187,7 +187,7 @@ def corrected_coords(
         xr.DataArray: The data array with corrected coordinates.
     """
     if isinstance(correction_types, str):
-        correction_types = (correction_types,)
+        correction_types = (correction_types,)  # type: ignore[assignment]
 
     corrected_data = data.copy(deep=True)
 

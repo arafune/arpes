@@ -426,7 +426,7 @@ def find_clean_coords(
         if mode == "ToF":
             extra_coords.update(coords_for_spectrum)
         else:
-            extra_coords[spectrum_name] = coords_for_spectrum
+            extra_coords[spectrum_name] = coords_for_spectrum  # type: ignore[assignment]
         dimensions_for_spectra[spectrum_name] = tuple(scan_dimension) + tuple(coord_names)
         spectrum_shapes[spectrum_name] = tuple(scan_shape) + tuple(rest_shape)
         coords_for_spectrum.update(scan_coords)

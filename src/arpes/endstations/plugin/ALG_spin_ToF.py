@@ -193,8 +193,8 @@ class SpinToFEndstation(EndstationBase):
 
         scan_desc = {
             k: v for k, v in scan_desc.items() if not any(pred(k) for pred in skip_predicates)
-        }
-        scan_desc = rename_keys(scan_desc, SpinToFEndstation.RENAME_KEYS)
+        }  # type: ignore[assignment]
+        scan_desc = rename_keys(scan_desc, SpinToFEndstation.RENAME_KEYS)  # type: ignore[assignment]
 
         # TODO: we should try to unify this with the FITS file loader,
         # but there are a few current inconsistencies
@@ -304,7 +304,7 @@ class SpinToFEndstation(EndstationBase):
         data_loc = scan_desc.get("path", scan_desc.get("file"))
         scan_desc = {
             k: v for k, v in scan_desc.items() if not isinstance(v, float) or not np.isnan(v)
-        }
+        }  # type: ignore[assignment]
 
         if Path(data_loc).suffix == ".fits":
             return self.load_SToF_fits(scan_desc)

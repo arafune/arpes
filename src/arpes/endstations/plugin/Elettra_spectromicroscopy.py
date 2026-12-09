@@ -78,7 +78,7 @@ def h5_dataset_to_dataarray(dset: h5py.Dataset) -> xr.DataArray:
     attrs["T"] = round(attrs["Angular Coord"][0], 1)
     attrs["P"] = attrs["Angular Coord"][1]
 
-    coords["P"] = attrs["P"]
+    coords["P"] = attrs["P"]  # type: ignore[assignment]
 
     del attrs["Angular Coord"]  # temp
     del attrs["Date Time Start Stop"]  # temp

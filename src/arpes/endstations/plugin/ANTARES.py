@@ -319,16 +319,16 @@ class ANTARESEndstation(
         f = h5py.File(frame_path)
         top_level = list(f.keys())
 
-        loaded: list[xr.Dataset] = [
+        loaded_list: list[xr.Dataset] = [
             self.load_top_level_scan(f[key], scan_desc, spectrum_index=i)
             for i, key in enumerate(top_level)
         ]
 
-        if isinstance(loaded, list) and loaded:
-            loaded = disambiguate_coordinates(loaded, ["phi", "eV"])
-            loaded = xr.merge(loaded)
+        if isinstance(loaded_list, list) and loaded_list:
+            loaded_list = disambiguate_coordinates(loaded_list, ["phi", "eV"])  # type: ignore[assignment]
+            loaded = xr.merge(loaded_list)  # type: ignore[assignment]
         else:
-            loaded = loaded[0]
+            loaded = loaded_list[0]
 
         loaded = loaded.rename({"spectrum-1": "spectrum"})
 
