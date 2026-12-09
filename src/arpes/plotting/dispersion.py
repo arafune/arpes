@@ -26,9 +26,9 @@ if TYPE_CHECKING:
     from collections.abc import Sequence
     from pathlib import Path
 
-    from numpy.typing import NDArray
     from matplotlib.colors import Colormap, Normalize
     from matplotlib.figure import Figure, FigureBase
+    from numpy.typing import NDArray
 
     from arpes._typing.base import XrTypes
     from arpes._typing.plotting import LabeledFermiSurfaceParam, PColorMeshKwargs
@@ -134,7 +134,6 @@ def cut_dispersion_plot(  # noqa: PLR0913, PLR0915  # type: ignore[arg-type]
     # Cast dimensions to str for use in dict unpacking
     x_dim_str: str = str(x_dim)
     y_dim_str: str = str(y_dim)
-    z_dim_str: str = str(z_dim)
     x_coords, y_coords, _ = (
         data.coords[x_dim],
         data.coords[y_dim],
@@ -344,7 +343,7 @@ def hv_reference_scan(
 
     out = kwargs.pop("out", None)
 
-    lfs = labeled_fermi_surface(cast(xr.DataArray, fs), **kwargs)
+    lfs = labeled_fermi_surface(cast("xr.DataArray", fs), **kwargs)
     assert isinstance(lfs, tuple)
     _, ax = lfs
 
@@ -412,7 +411,7 @@ def reference_scan_fermi_surface(
         scan = load_data(row.id)
         assert isinstance(scan, xr.Dataset)
 
-        remapped_coords = remap_coords_to(cast(xr.Dataset, scan), cast(xr.DataArray, data))
+        remapped_coords = remap_coords_to(cast("xr.Dataset", scan), cast("xr.DataArray", data))
         dim_order = [ax.get_xlabel(), ax.get_ylabel()]
         ls = ax.plot(
             remapped_coords[dim_order[0]],
@@ -480,7 +479,7 @@ def labeled_fermi_surface(  # noqa: PLR0913
             ax.plot(*coords, marker=".", color=marker_color)
             ax.annotate(
                 label_for_symmetry_point(point_name),
-                cast(tuple[Any, Any], coords),
+                cast("tuple[Any, Any]", coords),
                 color=marker_color,
                 xycoords="data",
                 textcoords="offset points",

@@ -142,13 +142,13 @@ def _gradient_modulus(
     gradient_vector = np.zeros(shape=(8, *values.shape))
 
     # Cast delta to DELTA type for type checker
-    d = cast(DELTA, delta)
-    neg_d = cast(DELTA, -delta)  # type: ignore[arg-type]
-    gradient_vector[0, :-d, :] = _vector_diff(values, (d, cast(DELTA, 0)))
-    gradient_vector[1, :, :-d] = _vector_diff(values, (cast(DELTA, 0), d))
-    gradient_vector[2, d:, :] = _vector_diff(values, (neg_d, cast(DELTA, 0)))
+    d = cast("DELTA", delta)
+    neg_d = cast("DELTA", -delta)  # type: ignore[arg-type]
+    gradient_vector[0, :-d, :] = _vector_diff(values, (d, cast("DELTA", 0)))
+    gradient_vector[1, :, :-d] = _vector_diff(values, (cast("DELTA", 0), d))
+    gradient_vector[2, d:, :] = _vector_diff(values, (neg_d, cast("DELTA", 0)))
     gradient_vector[4, :-d, :-d] = _vector_diff(values, (d, d))
-    gradient_vector[3, :, d:] = _vector_diff(values, (cast(DELTA, 0), neg_d))
+    gradient_vector[3, :, d:] = _vector_diff(values, (cast("DELTA", 0), neg_d))
     gradient_vector[5, :-d, d:] = _vector_diff(values, (d, neg_d))
     gradient_vector[6, d:, :-d] = _vector_diff(values, (neg_d, d))
     gradient_vector[7, d:, d:] = _vector_diff(values, (neg_d, neg_d))

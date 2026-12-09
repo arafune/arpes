@@ -260,10 +260,11 @@ def read_single_pxt(
                 logger.exception("Exception occurs")
     else:
         loaded = igor.load(reference_path, initial_byte_order=byte_order)  # type: ignore[attr-defined]
-    
+
     if loaded is None:
-        raise RuntimeError(f"Failed to load Igor file: {reference_path}")
-    
+        msg = f"Failed to load Igor file: {reference_path}"
+        raise RuntimeError(msg)
+
     if raw:
         return loaded  # type: ignore[return-value]
     children = [c for c in loaded.children if isinstance(c, igor.Wave)]

@@ -17,7 +17,6 @@ if TYPE_CHECKING:
     from numpy import ndarray
     from numpy._typing import NDArray
 
-    from arpes._typing.base import DataType
 
 __all__ = [
     "Debounce",
@@ -92,7 +91,11 @@ def lift_dataarray_to_generic[**P](
     """
 
     @functools.wraps(func)
-    def func_wrapper(data: xr.DataArray | xr.Dataset, *args: P.args, **kwargs: P.kwargs) -> xr.DataArray | xr.Dataset:
+    def func_wrapper(
+        data: xr.DataArray | xr.Dataset,
+        *args: P.args,
+        **kwargs: P.kwargs,
+    ) -> xr.DataArray | xr.Dataset:
         if isinstance(data, xr.DataArray):
             return func(data, *args, **kwargs)
         assert isinstance(data, xr.Dataset)

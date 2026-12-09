@@ -7,7 +7,7 @@ import functools
 import operator
 from itertools import pairwise, permutations, product
 from logging import DEBUG, INFO
-from typing import TYPE_CHECKING, Any, Literal, Required, TypedDict
+from typing import TYPE_CHECKING, Literal, Required, TypedDict
 
 import lmfit as lf
 import numpy as np

@@ -23,12 +23,11 @@ from .tof import scatter_with_std
 from .utils import label_for_dim, path_for_plot, savefig
 
 if TYPE_CHECKING:
-    from collections.abc import Sequence
     from pathlib import Path
 
     import xarray as xr
     from _typeshed import Incomplete
-    from numpy.typing import ArrayLike, NDArray
+    from numpy.typing import NDArray
 
 __all__ = (
     "spin_colored_spectrum",

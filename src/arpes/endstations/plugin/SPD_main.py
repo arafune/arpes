@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from logging import DEBUG, INFO
 from pathlib import Path
-from typing import TYPE_CHECKING, ClassVar, cast
+from typing import TYPE_CHECKING, ClassVar
 
 import numpy as np
 import xarray as xr

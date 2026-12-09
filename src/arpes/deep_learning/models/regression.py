@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     import pytorch_lightning as pl
-    import torch
     from _typeshed import Incomplete
     from torch import Tensor, nn, optim
     from torch.nn import Linear, functional

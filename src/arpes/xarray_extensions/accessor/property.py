@@ -72,7 +72,7 @@ class ARPESAngleProperty[DataType]:
     @property
     def angle_unit(self) -> AngleUnit:
         """Return Angle unit Enum ("Degrees" or "Radians")."""
-        if not hasattr(self._obj, 'attrs'):
+        if not hasattr(self._obj, "attrs"):
             return AngleUnit.RAD
         unit_str: str = self._obj.attrs.get("angle_unit", AngleUnit.RAD.value)
         if unit_str.lower().startswith("deg"):
@@ -91,7 +91,7 @@ class ARPESAngleProperty[DataType]:
         Args:
             angle_unit: AngleUnit.DEG or AngleUnit.RAD
         """
-        if not hasattr(self._obj, 'attrs'):
+        if not hasattr(self._obj, "attrs"):
             return
         self._obj.attrs["angle_unit"] = angle_unit.value
 
@@ -870,13 +870,14 @@ class ARPESProvenanceProperty[DataType]:
     @property
     def _attrs(self) -> dict[str, Any]:
         """Get attrs from the underlying xarray object.
-        
+
         This helper property handles the type annotation issue by ensuring
         the _obj has an attrs attribute.
         """
         if isinstance(self._obj, (xr.Dataset, xr.DataArray)):
             return self._obj.attrs
-        raise AttributeError("Object does not have attrs attribute")
+        msg = "Object does not have attrs attribute"
+        raise AttributeError(msg)
 
     def short_history(self, key: str = "by") -> list[Any]:
         """Return the short version of history.
@@ -884,7 +885,6 @@ class ARPESProvenanceProperty[DataType]:
         Args:
             key (str): key str in recorded dict of self.history.  (default: "by")
         """
-        from typing import Any
         result: list[Any] = []
         for h in self.history:
             if isinstance(h, dict) and "record" in h:

@@ -10,7 +10,6 @@ from typing import TYPE_CHECKING, LiteralString
 import numpy as np
 import xarray as xr
 
-from arpes._typing.attrs_property import CoordsOffset
 from arpes.debug import setup_logger
 
 if TYPE_CHECKING:
@@ -19,6 +18,7 @@ if TYPE_CHECKING:
     from _typeshed import Incomplete
     from numpy.typing import NDArray
 
+    from arpes._typing.attrs_property import CoordsOffset
     from arpes.provenance import Provenance
 
 LOGLEVELS = (DEBUG, INFO)

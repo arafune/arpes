@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import collections
 from itertools import pairwise
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 import numpy as np
 import xarray as xr
@@ -65,7 +65,10 @@ def discretize_path(
 
     order = list(path.data_vars)
     if isinstance(scaling, dict):
-        scaling_array: NDArray[np.float64] = np.array([float(scaling.get(d, 1.0)) for d in order], dtype=np.float64)
+        scaling_array: NDArray[np.float64] = np.array(
+            [float(scaling.get(d, 1.0)) for d in order],
+            dtype=np.float64,
+        )
         scaling = scaling_array  # type: ignore[assignment]
 
     assert isinstance(scaling, (np.ndarray, float, int))

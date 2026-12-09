@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 from functools import wraps
-from typing import TYPE_CHECKING, Any, Literal, TypedDict, Unpack, cast
+from typing import TYPE_CHECKING, Any, Literal, TypedDict, Unpack
 
-import sklearn
 import xarray as xr
 from sklearn.decomposition import NMF, PCA, FactorAnalysis, FastICA
 from sklearn.pipeline import make_pipeline
@@ -31,7 +30,7 @@ __all__ = (
 class PCAParam(TypedDict, total=False):
     n_composition: float | Literal["mle", "auto"] | None
     copy: bool
-    whiten: str | bool | Literal["unit-variance", "arbitrary-variance"]
+    whiten: str | bool
     svd_solver: Literal["auto", "full", "arpack", "randomiozed"]
     tol: float
     iterated_power: int | Literal["auto"]
@@ -43,7 +42,7 @@ class PCAParam(TypedDict, total=False):
 class FastICAParam(TypedDict, total=False):
     n_composition: float | int | Literal["mle", "auto"] | None
     algorithm: Literal["Parallel", "deflation"]
-    whiten: bool | Literal["unit-variance", "arbitrary-variance"]
+    whiten: bool | str
     fun: Literal["logosh", "exp", "cube"]
     fun_args: dict[str, float] | None
     max_iter: int
@@ -87,22 +86,22 @@ class DecompositionParam(TypedDict, total=False):
     tol: float
     random_state: int | None
     max_iter: int
-    
+
     # PCA specific
     copy: bool
-    whiten: str | bool | Literal["unit-variance", "arbitrary-variance"]
+    whiten: str | bool
     svd_solver: Literal["auto", "full", "arpack", "randomiozed"]
     iterated_power: int | Literal["auto"]
     n_oversamples: int
     power_interation_normalizer: Literal["auto", "QR", "LU", "none"]
-    
-    # FastICA specific  
+
+    # FastICA specific
     algorithm: Literal["Parallel", "deflation"]
     fun: Literal["logosh", "exp", "cube"]
     fun_args: dict[str, float] | None
     w_int: NDArray[np.float64]
     whiten_solver: Literal["eigh", "svd"]
-    
+
     # NMF specific
     init: Literal["random", "nndsvd", "nndsvda", "nndsvdar", "custom"] | None
     solver: Literal["cd", "mu"]
@@ -112,7 +111,7 @@ class DecompositionParam(TypedDict, total=False):
     l1_ratio: float
     verbose: int
     shuffle: bool
-    
+
     # FactorAnalysis specific
     noise_variance_init: NDArray[np.float64] | None
     svd_method: Literal["lapack", "randomized"]

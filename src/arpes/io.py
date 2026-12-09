@@ -87,7 +87,7 @@ def load_data(
         file_path_str = str(file_path)
     else:
         file_path_str = file_path
-    
+
     location_str = location if location is not None else ""
 
     desc: ScanDesc = {

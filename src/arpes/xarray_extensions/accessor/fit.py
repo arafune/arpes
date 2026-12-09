@@ -283,7 +283,7 @@ class ARPESFitToolsAccessor:
             stacklevel=2,
         )
         band_names = self.band_names
-        
+
         # Pass the data array itself, which will be used by MultifitBand
         return {label: MultifitBand(label=label, data=self._obj) for label in band_names}  # type: ignore[arg-type]
 

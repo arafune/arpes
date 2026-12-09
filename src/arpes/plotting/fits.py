@@ -2,20 +2,24 @@
 
 from __future__ import annotations
 
-import lmfit as lf
+from typing import TYPE_CHECKING
+
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.axes import Axes
-from numpy.typing import NDArray
 
 from .utils import simple_ax_grid
+
+if TYPE_CHECKING:
+    from numpy.typing import NDArray
+
+    import lmfit as lf
 
 __all__ = (
     "plot_fit",
     "plot_fits",
 )
 
-from typing import TYPE_CHECKING
 
 
 def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes:
@@ -59,7 +63,12 @@ def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes
         c="white",
         linewidth=1.5,
     )
-    ax.plot(x, model_result.best_fit if model_result.best_fit is not None else [], color="red", linewidth=1.5)
+    ax.plot(
+        x,
+        model_result.best_fit if model_result.best_fit is not None else [],
+        color="red",
+        linewidth=1.5,
+    )
 
     ax2.scatter(
         x,

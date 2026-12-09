@@ -1,7 +1,7 @@
 """Provides coordinate aware filters and smoothing."""
 
 from collections.abc import Hashable
-from typing import TYPE_CHECKING, Literal, cast
+from typing import TYPE_CHECKING, Literal
 
 import numpy as np
 import xarray as xr
