@@ -25,6 +25,18 @@ if TYPE_CHECKING:
     from arpes._typing.workspace import WorkSpaceType
 
 
+@pytest.fixture(scope="session", autouse=True)
+def _initialize_arpes():
+    """Initialize arpes package for all tests.
+    
+    This ensures xarray accessors (.S, .G, .F) are registered.
+    """
+    import arpes  # noqa: F401
+    arpes.initialize()
+    # Explicitly register accessors
+    import arpes.xarray_extensions  # noqa: F401, PLC0410
+
+
 class Expected(TypedDict, total=False):
     """TypedDict for expected."""
 

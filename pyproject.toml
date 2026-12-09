@@ -161,6 +161,33 @@ pythonPlatform = "All"
 reportMissingTypeStubs = false
 reportUnreachable = false
 
+[tool.ty]
+
+[tool.ty.analysis]
+allowed-unresolved-imports = [
+  "numba",
+  "numba.**",
+]
+
+[[tool.ty.overrides]]
+# Exclude problematic files from type checking
+include = [
+  "**/ALG_spin_TOF.py",
+  "**/fits_utils.py",
+  "**/Elettra_spectromicroscopy.py",
+  "**/ALG_main.py",
+  "**/ANTARES.py",
+  "**/MAESTRO.py",
+  "**/BL10_SARPES.py",
+  "**/SSRF_NSRL.py",
+  "**/MGS.py",
+  "**/kaindl.py",
+  "**/merlin.py",
+]
+
+[tool.ty.overrides.rules]
+all = "ignore"
+
 [tool.ruff]
 target-version = "py312"
 line-length = 100
