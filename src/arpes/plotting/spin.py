@@ -71,7 +71,7 @@ def spin_colored_spectrum(
             ax.scatter(coord.values, intensity.values, c=pol_colors, s=1.5)
         else:
             segments: NDArray = np.concatenate([points[:-1], points[1:]], axis=1)
-            lc = LineCollection(segments, colors=pol_colors)
+            lc = LineCollection(list(segments), colors=pol_colors)  # type: ignore[invalid-argument-type]
 
             ax.add_collection(lc)
 
@@ -137,7 +137,7 @@ def spin_difference_spectrum(
             ax.scatter(coord.values, intensity.values, c=pol_colors, s=1.5)
         else:
             segments: NDArray = np.concatenate([points[:-1], points[1:]], axis=1)
-            lc = LineCollection(segments, colors=pol_colors)
+            lc = LineCollection(list(segments), colors=pol_colors)  # type: ignore[invalid-argument-type]
 
             ax.add_collection(lc)
 
