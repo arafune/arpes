@@ -230,14 +230,14 @@ def read_experiment(reference_path: Path | str, **kwargs: Incomplete) -> xr.Data
     """
     if isinstance(reference_path, Path):
         reference_path = str(reference_path.absolute())
-    return igor.load(reference_path, **kwargs)
+    return igor.load(reference_path, **kwargs)  # type: ignore[attr-defined]
 
 
 def read_single_ibw(reference_path: Path | str) -> Wave:
     """Uses igor.igorpy to load an .ibw file."""
     if isinstance(reference_path, Path):
         reference_path = str(reference_path.absolute())
-    return igor.load(reference_path)
+    return igor.load(reference_path)  # type: ignore[attr-defined]
 
 
 def read_single_pxt(
@@ -254,12 +254,12 @@ def read_single_pxt(
     if not byte_order:
         for try_byte_order in [">", "=", "<"]:
             try:
-                loaded = igor.load(reference_path, initial_byte_order=try_byte_order)
+                loaded = igor.load(reference_path, initial_byte_order=try_byte_order)  # type: ignore[attr-defined]
                 break
             except Exception:
                 logger.exception("Exception occurs")
     else:
-        loaded = igor.load(reference_path, initial_byte_order=byte_order)
+        loaded = igor.load(reference_path, initial_byte_order=byte_order)  # type: ignore[attr-defined]
     if raw:
         return loaded
     children = [c for c in loaded.children if isinstance(c, igor.Wave)]

@@ -191,6 +191,13 @@ class Spectrometer(AnalyzerInfo, Coordinates, DAQInfo, total=False):
     dof_type: dict[str, list[str]]
     length: float
     detect_radius: float | str
+    probe_linewidth: float
+    repetition_rate: float
+    undulator_type: str
+    undulator_gap: float
+    undulator_z: float
+    undulator_polarization: str
+    undulator_harmonic: int
 
 
 class ExperimentInfo(

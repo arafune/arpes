@@ -904,15 +904,12 @@ def savefig(
 
     full_path = path_for_plot(desired_path)
     provenance_path = str(full_path) + ".provenance.json"
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "VERSION": VERSION,
             "time": dt.datetime.now(UTC).isoformat(),
             "jupyter_notebook_name": get_notebook_name(),
             "name": "savefig",
-        },
-    )
+        }
 
     def extract_provenance(for_data: XrTypes) -> Provenance:
         return for_data.attrs.get("provenance", {})

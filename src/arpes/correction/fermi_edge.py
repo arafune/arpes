@@ -130,14 +130,11 @@ def apply_direct_fermi_edge_correction(
 
     if "id" in corrected_arr.attrs:
         del corrected_arr.attrs["id"]
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "Shifted Fermi edge to align at 0 along hv axis",
             "by": "apply_photon_energy_fermi_edge_correction",
             "correction": correction,  # TODO: NEED check
-        },
-    )
+        }
 
     provenance(corrected_arr, arr, provenance_context)
 
@@ -283,14 +280,11 @@ def apply_photon_energy_fermi_edge_correction(
 
     if "id" in corrected_arr.attrs:
         del corrected_arr.attrs["id"]
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "Shifted Fermi edge to align at 0 along hv axis",
             "by": "apply_photon_energy_fermi_edge_correction",
             "correction": list(correction_values.values),
-        },
-    )
+        }
 
     provenance(corrected_arr, arr, provenance_context)
 
@@ -339,14 +333,11 @@ def apply_quadratic_fermi_edge_correction(
 
     if "id" in corrected_arr.attrs:
         del corrected_arr.attrs["id"]
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "Shifted Fermi edge to align at 0",
             "by": "apply_quadratic_fermi_edge_correction",
             "correction": correction.best_values,
-        },
-    )
+        }
 
     provenance(corrected_arr, arr, provenance_context)
 

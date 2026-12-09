@@ -108,10 +108,7 @@ class HERSEndstation(
         }
 
         dataset = xr.Dataset(data_vars, relevant_coords, scan_desc)
-        provenance_context: Provenance = cast(
-            "Provenance",
-            {"what": "Loaded BL10 dataset", "by": "load_DLD"},
-        )
+        provenance_context: Provenance = {"what": "Loaded BL10 dataset", "by": "load_DLD"}
         provenance_from_file(dataset, str(data_loc), provenance_context)
 
         return dataset

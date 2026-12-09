@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from functools import wraps
-from typing import TYPE_CHECKING, Literal, TypedDict, Unpack, cast
+from typing import TYPE_CHECKING, Any, Literal, TypedDict, Unpack, cast
 
 import sklearn
 import xarray as xr
@@ -31,7 +31,7 @@ __all__ = (
 class PCAParam(TypedDict, total=False):
     n_composition: float | Literal["mle", "auto"] | None
     copy: bool
-    whiten: str | bool
+    whiten: str | bool | Literal["unit-variance", "arbitrary-variance"]
     svd_solver: Literal["auto", "full", "arpack", "randomiozed"]
     tol: float
     iterated_power: int | Literal["auto"]
@@ -41,7 +41,7 @@ class PCAParam(TypedDict, total=False):
 
 
 class FastICAParam(TypedDict, total=False):
-    n_composition: float | None
+    n_composition: float | int | Literal["mle", "auto"] | None
     algorithm: Literal["Parallel", "deflation"]
     whiten: bool | Literal["unit-variance", "arbitrary-variance"]
     fun: Literal["logosh", "exp", "cube"]
@@ -75,12 +75,12 @@ class FactorAnalysisParam(TypedDict, total=False):
     max_iter: int
     noise_variance_init: NDArray[np.float64] | None
     svd_method: Literal["lapack", "randomized"]
-    iterated_power: int
+    iterated_power: int | Literal["auto"]
     rotation: Literal["varimax", "quartimax"] | None
     random_state: int | None
 
 
-class DecompositionParam(PCAParam, FastICAParam, NMFParam, FactorAnalysisParam):  # type: ignore[misc]
+class DecompositionParam(PCAParam, FastICAParam, NMFParam, FactorAnalysisParam):  # type: ignore[misc,invalid-typed-dict-field]
     pass
 
 
@@ -90,7 +90,7 @@ def decomposition_along(
     *,
     decomposition_cls: type[BaseEstimator],
     correlation: bool = False,
-    **kwargs: Unpack[DecompositionParam],
+    **kwargs: Any,
 ) -> tuple[xr.DataArray, sklearn.base.BaseEstimator]:
     """Change the basis of multidimensional data according to `sklearn` decomposition classes.
 
@@ -141,10 +141,10 @@ def decomposition_along(
             msg,
         )
 
-    pipeline = sklearn.Pipeline = (
-        make_pipeline(StandardScaler(), decomposition_cls(**kwargs))
+    pipeline: sklearn.Pipeline = (
+        make_pipeline(StandardScaler(), decomposition_cls(**kwargs))  # type: ignore[unknown-argument,misc]
         if correlation
-        else make_pipeline(decomposition_cls(**kwargs))
+        else make_pipeline(decomposition_cls(**kwargs))  # type: ignore[unknown-argument,misc]
     )
     pipeline.fit(flattened_data.values.T)
     decomp = pipeline.steps[-1][1]
@@ -161,16 +161,13 @@ def decomposition_along(
     if stacked:
         into = into.unstack("fit_axis")
 
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "sklearn decomposition",
             "by": "decomposition_along",
             "axes": axes,
             "correlation": False,
             "decomposition_cls": decomposition_cls.__name__,
-        },
-    )
+        }
 
     provenance(into, data, provenance_context)
 

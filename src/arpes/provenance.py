@@ -134,16 +134,13 @@ def provenance_from_file(
     logger.debug("provenance from file")
     if "id" not in child_arr.attrs:
         attach_id(child_arr)
-    child_provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    child_provenance_context: Provenance = {
             "record": record,
             "file": file,
             "jupyter_context": get_recent_history(5),
             "time": dt.datetime.now(UTC).isoformat(),
             "version": VERSION,
-        },
-    )
+        }
     logger.debug(f"child_provenance_context: {child_provenance_context}")
     child_arr.attrs["provenance"] = child_provenance_context
 
@@ -197,15 +194,12 @@ def update_provenance(
                     del result.attrs["id"]
                 provenance_fn = provenance_multiple_parents if len(all_parents) > 1 else provenance
                 if all_parents:
-                    provenance_context: Provenance = cast(
-                        "Provenance",
-                        {
+                    provenance_context: Provenance = {
                             "what": what,
                             "by": getattr(fn, "__name__", type(fn).__name__),
                             "time": dt.datetime.now(UTC).isoformat(),
                             "version": VERSION,
-                        },
-                    )
+                        }
                     provenance_fn(
                         child_arr=result,
                         parents=all_parents,

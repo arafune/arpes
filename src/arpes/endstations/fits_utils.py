@@ -415,9 +415,9 @@ def find_clean_coords(
             if len(coord_names) > 1 and mode == "MC":
                 # for whatever reason, the main chamber records data
                 # in nonstandard byte order
-                coord_names = coord_names[::-1]
+                coord_names = coord_names[::-1]  # type: ignore[index]
                 rest_shape = list(rest_shape)[::-1]
-                coords = coords[::-1]
+                coords = coords[::-1]  # type: ignore[index]
 
         coords_for_spectrum = dict(zip(coord_names, coords, strict=True))
         # we need to store the coordinates that were kept in a table separately,

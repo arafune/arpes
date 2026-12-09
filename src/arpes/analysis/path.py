@@ -65,7 +65,7 @@ def discretize_path(
 
     order = list(path.data_vars)
     if isinstance(scaling, dict):
-        scaling = np.array(float(scaling[d]) for d in order)
+        scaling = np.array([float(scaling[d]) for d in order], dtype=np.float64)
 
     assert isinstance(scaling, np.ndarray | float)
 
@@ -300,15 +300,12 @@ def slice_along_path(  # noqa: PLR0913
 
     if "id" in converted_ds.attrs:
         del converted_ds.attrs["id"]
-        provenance_context: Provenance = cast(
-            "Provenance",
-            {
+        provenance_context: Provenance = {
                 "what": "Slice along path",
                 "by": "slice_along_path",
                 "parsed_interpolation_points": parsed_interpolation_points,
                 "interpolation_points": interpolation_points,
-            },
-        )
+            }
 
         provenance(converted_ds, arr, provenance_context)
 

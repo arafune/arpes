@@ -50,7 +50,7 @@ def default_plot_kwargs(**kwargs: Unpack[ProfileViewParam]) -> ProfileViewParam:
     kwargs.setdefault("height", 300)
     kwargs.setdefault("cmap", "viridis")
     kwargs.setdefault("log", False)
-    return cast("ProfileViewParam", kwargs)
+    return kwargs
 
 
 def get_image_options(

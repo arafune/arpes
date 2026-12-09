@@ -153,14 +153,11 @@ def normalize_dim(
 
     if not keep_id and "id" in to_return.attrs:
         del to_return.attrs["id"]
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "Normalize axis or axes",
             "by": "normalize_dim",
             "dims": dims,
-        },
-    )
+        }
 
     provenance(to_return, arr, provenance_context)
 

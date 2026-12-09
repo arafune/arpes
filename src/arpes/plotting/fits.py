@@ -39,7 +39,7 @@ def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes
     if ax is None:
         _, ax = plt.subplots()
     assert isinstance(ax, Axes)
-    x = model_result.userkws[model_result.model.independent_vars[0]]
+    x = model_result.userkws[model_result.model.independent_vars[0]]  # type: ignore[index]
     ax2 = ax.twinx()
     assert isinstance(ax2, Axes)
     ax2.grid(visible=False)

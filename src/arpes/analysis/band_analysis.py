@@ -563,7 +563,7 @@ def fit_bands(
         band_inst: Band = band_description.get("band")
         params = band_description.get("params", {})
         fit_model = band_inst.fit_cls(prefix=band_inst.label)
-        initial_fit = fit_model.guess_fit(residual, params=params)
+        initial_fit = fit_model.fit(residual, params=params)  # type: ignore[union-attr]
         if initial_fits is None:
             initial_fits = initial_fit.params
         else:

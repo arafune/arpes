@@ -137,13 +137,10 @@ class SPDEndstation(HemisphericalEndstation, SingleFileEndstation):
             xr.Datast: pyARPES is not compatible at this stage.  (postprocess_final is needed.)
         """
         scan_desc = {} if scan_desc is None else scan_desc
-        provenance_context: Provenance = cast(
-            "Provenance",
-            {
+        provenance_context: Provenance = {
                 "what": "Loaded itx dataset",
                 "by": "load_single_frame",
-            },
-        )
+            }
 
         logger.debug(f"provenance_context: {provenance_context}")
         file = Path(frame_path)

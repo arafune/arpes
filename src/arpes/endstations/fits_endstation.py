@@ -342,13 +342,10 @@ class FITSEndstation(EndstationBase):
                 data = data.assign_coords(phi=phi_axis)
 
             # Always attach provenance
-            provenance_context: Provenance = cast(
-                "Provenance",
-                {
+            provenance_context: Provenance = {
                     "what": "Loaded MC dataset from FITS.",
                     "by": "load_MC",
-                },
-            )
+                }
             provenance_from_file(data, str(frame_path), provenance_context)
 
             return data

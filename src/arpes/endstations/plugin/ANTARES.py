@@ -329,7 +329,8 @@ class ANTARESEndstation(
             loaded = xr.merge(loaded)
         else:
             loaded = loaded[0]
-            loaded.rename({"spectrum-1": "spectrum"})
+
+        loaded = loaded.rename({"spectrum-1": "spectrum"})
 
         return loaded.assign_attrs(
             **{self.RENAME_KEYS.get(k, k): v for k, v in loaded.attrs.items()},

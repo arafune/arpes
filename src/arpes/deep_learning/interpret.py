@@ -13,16 +13,25 @@ from typing import TYPE_CHECKING, Any
 
 import matplotlib.pyplot as plt
 import numpy as np
-import torch
-from torch.utils.data.dataset import Dataset, Subset
 
 from arpes.helper.jupyter import get_tqdm
 
 if TYPE_CHECKING:
     import pytorch_lightning as pl
+    import torch
     from _typeshed import Incomplete
     from matplotlib.axes import Axes
     from torch.utils.data import DataLoader
+    from torch.utils.data.dataset import Dataset, Subset
+else:
+    try:
+        import torch
+        from torch.utils.data.dataset import Dataset, Subset
+    except ImportError:
+        torch = None
+        Dataset = None  # type: ignore[assignment, misc]
+        Subset = None  # type: ignore[assignment, misc]
+
 __all__ = [
     "Interpretation",
     "InterpretationItem",
