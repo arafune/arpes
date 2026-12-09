@@ -863,13 +863,33 @@ class ARPESProvenanceProperty[DataType]:
 
     _obj: DataType
 
-    def short_history(self, key: str = "by") -> list:
+    @property
+    def _attrs(self) -> dict[str, Any]:
+        """Get attrs from the underlying xarray object.
+        
+        This helper property handles the type annotation issue by ensuring
+        the _obj has an attrs attribute.
+        """
+        if isinstance(self._obj, (xr.Dataset, xr.DataArray)):
+            return self._obj.attrs
+        raise AttributeError("Object does not have attrs attribute")
+
+    def short_history(self, key: str = "by") -> list[Any]:
         """Return the short version of history.
 
         Args:
             key (str): key str in recorded dict of self.history.  (default: "by")
         """
-        return [h["record"][key] if isinstance(h, dict) else h for h in self.history]  # type: ignore[literal-required]
+        from typing import Any
+        result: list[Any] = []
+        for h in self.history:
+            if isinstance(h, dict) and "record" in h:
+                record = h.get("record")
+                if isinstance(record, dict):
+                    result.append(record.get(key))
+            else:
+                result.append(h)
+        return result
 
     @property
     def is_differentiated(self) -> bool:
@@ -888,7 +908,7 @@ class ARPESProvenanceProperty[DataType]:
         return any(by_keyword.startswith("minimum_gradient") for by_keyword in short_history)
 
     @property
-    def history(self) -> list[Provenance]:
+    def history(self) -> list[Provenance | str]:
         """Retrieves the complete processing history (provenance) of the xarray object.
 
         This property extracts nested provenance records stored in the
@@ -902,7 +922,7 @@ class ARPESProvenanceProperty[DataType]:
         into a linear list.
 
         Returns:
-            list[Provenance]: A list of dictionaries, where each dictionary
+            list[Provenance | str]: A list of dictionaries or strings, where each
             represents a processing step (Provenance record) in the history of
             the dataset, ordered from the most recent to the oldest. An empty
             list is returned if no provenance is recorded or if it's invalid.
@@ -954,7 +974,7 @@ class ARPESProvenanceProperty[DataType]:
             >>> accessor_str_prov.history
             ['Old string provenance record.']
         """
-        provenance_recorded = self._obj.attrs.get("provenance", None)
+        provenance_recorded = self._attrs.get("provenance", None)
 
         return unwrap_provenance(provenance_recorded)
 

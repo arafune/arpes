@@ -72,7 +72,7 @@ def unlayer(
     return [first_layer], rest
 
 
-def unwrap_provenance(prov: Provenance | None) -> list[Provenance | str]:
+def unwrap_provenance(prov: Provenance | str | None) -> list[Provenance | str]:
     """Recursively unwraps nested provenance records into a flat list.
 
     This internal helper function uses `unlayer` to iteratively extract
@@ -80,14 +80,17 @@ def unwrap_provenance(prov: Provenance | None) -> list[Provenance | str]:
     recursive logic for flattening the provenance tree.
 
     Parameters:
-        prov (Provenance | None): The current provenance record to process.
+        prov (Provenance | str | None): The current provenance record to process.
 
     Returns:
-        list[Provenance]: A list of Provenance dictionaries representing
+        list[Provenance | str]: A list of Provenance dictionaries or strings representing
         the history from the current `prov` down to the oldest parent.
     """
     if prov is None:
         return []
+
+    if isinstance(prov, str):
+        return [prov]
 
     first, rest = unlayer(
         prov,
