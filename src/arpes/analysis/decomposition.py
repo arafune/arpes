@@ -80,8 +80,43 @@ class FactorAnalysisParam(TypedDict, total=False):
     random_state: int | None
 
 
-class DecompositionParam(PCAParam, FastICAParam, NMFParam, FactorAnalysisParam):  # type: ignore[misc,invalid-typed-dict-field]
-    pass
+class DecompositionParam(TypedDict, total=False):
+    """Union of decomposition parameters with compatible types for all methods."""
+    # Common across all
+    n_composition: int | float | Literal["auto", "mle"] | None
+    tol: float
+    random_state: int | None
+    max_iter: int
+    
+    # PCA specific
+    copy: bool
+    whiten: str | bool | Literal["unit-variance", "arbitrary-variance"]
+    svd_solver: Literal["auto", "full", "arpack", "randomiozed"]
+    iterated_power: int | Literal["auto"]
+    n_oversamples: int
+    power_interation_normalizer: Literal["auto", "QR", "LU", "none"]
+    
+    # FastICA specific  
+    algorithm: Literal["Parallel", "deflation"]
+    fun: Literal["logosh", "exp", "cube"]
+    fun_args: dict[str, float] | None
+    w_int: NDArray[np.float64]
+    whiten_solver: Literal["eigh", "svd"]
+    
+    # NMF specific
+    init: Literal["random", "nndsvd", "nndsvda", "nndsvdar", "custom"] | None
+    solver: Literal["cd", "mu"]
+    beta_loss: float | Literal["frobenius", "kullback-leibler", "itakura-saito"]
+    alpha_W: float
+    alpha_H: float
+    l1_ratio: float
+    verbose: int
+    shuffle: bool
+    
+    # FactorAnalysis specific
+    noise_variance_init: NDArray[np.float64] | None
+    svd_method: Literal["lapack", "randomized"]
+    rotation: Literal["varimax", "quartimax"] | None
 
 
 def decomposition_along(
