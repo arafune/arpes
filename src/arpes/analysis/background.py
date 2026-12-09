@@ -42,7 +42,7 @@ def calculate_background_hull(
     vertices = np.roll(vertices, -index_of_zero)
     xis = [*list(vertices[: np.argwhere(vertices == len(arr) - 1)[0][0]]), len(arr) - 1]
 
-    support = points[xis]
+    support = points[np.array(xis, dtype=np.intp)]
     interp1d(support[:, 0], support[:, 1], fill_value="extrapolate")(points[:, 0])
     return arr.G.with_values(interp1d(support[:, 0], support[:, 1])(points[:, 0]))
 

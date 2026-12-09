@@ -48,12 +48,12 @@ def flatten_literals(literal_type: Incomplete) -> set[str]:
 
 
 def is_dict_kspacecoords(
-    a_dict: dict[Hashable, NDArray[np.floating]] | dict[str, NDArray[np.floating]],
+    a_dict: dict[Hashable, NDArray[Any]] | dict[str, NDArray[Any]],
 ) -> TypeGuard[KspaceCoords]:
     """Checks if a dictionary contains k-space coordinates.
 
     Args:
-        a_dict (dict[Hashable, NDArray[np.floating]] | dict[str, NDArray[np.floating]]):
+        a_dict (dict[Hashable, NDArray[Any]] | dict[str, NDArray[Any]]):
            The dictionary to check.
 
     Returns:

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import warnings
 from collections import defaultdict
-from typing import TYPE_CHECKING, Any, Literal, TypedDict, Unpack
+from typing import TYPE_CHECKING, Any, Literal, TypedDict, Unpack, cast
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -132,9 +132,9 @@ def cut_dispersion_plot(  # noqa: PLR0913, PLR0915  # type: ignore[arg-type]
 
     x_dim, y_dim, z_dim = tuple(new_dim_order)
     # Cast dimensions to str for use in dict unpacking
-    x_dim_str = str(x_dim)
-    y_dim_str = str(y_dim)
-    z_dim_str = str(z_dim)
+    x_dim_str: str = str(x_dim)
+    y_dim_str: str = str(y_dim)
+    z_dim_str: str = str(z_dim)
     x_coords, y_coords, _ = (
         data.coords[x_dim],
         data.coords[y_dim],
@@ -239,8 +239,8 @@ def cut_dispersion_plot(  # noqa: PLR0913, PLR0915  # type: ignore[arg-type]
     )
 
     # determine the axis along X, Y
-    axis_X = str(bz.axis_along(data, "X"))
-    axis_Y = str(bz.axis_along(data, "Y"))
+    axis_X: str = str(bz.axis_along(data, "X"))
+    axis_Y: str = str(bz.axis_along(data, "Y"))
 
     # left and right inset faces
     inset_face = slice_along_path(
@@ -344,7 +344,7 @@ def hv_reference_scan(
 
     out = kwargs.pop("out", None)
 
-    lfs = labeled_fermi_surface(fs, **kwargs)
+    lfs = labeled_fermi_surface(cast(xr.DataArray, fs), **kwargs)
     assert isinstance(lfs, tuple)
     _, ax = lfs
 
@@ -410,9 +410,9 @@ def reference_scan_fermi_surface(
     handles = []
     for index, row in referenced_scans.iterrows():
         scan = load_data(row.id)
-        assert isinstance(scan, type(data))
+        assert isinstance(scan, xr.Dataset)
 
-        remapped_coords = remap_coords_to(scan, data)
+        remapped_coords = remap_coords_to(cast(xr.Dataset, scan), cast(xr.DataArray, data))
         dim_order = [ax.get_xlabel(), ax.get_ylabel()]
         ls = ax.plot(
             remapped_coords[dim_order[0]],
@@ -480,7 +480,7 @@ def labeled_fermi_surface(  # noqa: PLR0913
             ax.plot(*coords, marker=".", color=marker_color)
             ax.annotate(
                 label_for_symmetry_point(point_name),
-                coords,
+                cast(tuple[Any, Any], coords),
                 color=marker_color,
                 xycoords="data",
                 textcoords="offset points",

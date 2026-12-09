@@ -165,7 +165,7 @@ def curves_along_pocket(
     inner_radius: float = 0.0,
     outer_radius: float = 5.0,
     **kwargs: float,
-) -> tuple[list[xr.DataArray], list[float]]:
+) -> tuple[list[xr.Dataset], list[float]]:
     """Produces radial slices along a Fermi surface through a pocket.
 
     Evenly distributes perpendicular cuts along an
@@ -213,12 +213,10 @@ def curves_along_pocket(
 
         return slice_along_path(
             data,
-            np.array(
-                [
-                    dict(zip(fermi_surface_dims, point, strict=True))
-                    for point in [center_as_vector, far]
-                ],
-            ),
+            [
+                dict(zip(fermi_surface_dims, point, strict=True))
+                for point in [center_as_vector, far]
+            ],
             resolution=resolution,
         )
 

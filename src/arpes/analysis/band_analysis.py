@@ -428,7 +428,7 @@ def fit_patterned_bands(  # noqa: PLR0913
                 "band": band,
                 "name": f"{name}_{i}",
                 "params": _correct_params_with_stray_marginal(
-                    params=params,
+                    params={"base": params},
                     center=band_center,
                     center_stray=params.get("stray", stray),
                     marginal=marginal,
@@ -511,7 +511,7 @@ def _is_between(x: float, y0: float, y1: float) -> bool:
     return y0 <= x <= y1
 
 
-def _instantiate_band(partial_band: dict[str, Any]) -> lf.Model:
+def _instantiate_band(partial_band: BandDescription) -> lf.Model:
     phony_band = partial_band["band"](partial_band["name"])
     built = phony_band.fit_cls(prefix=partial_band["name"], missing="drop")
     for constraint_coord, params in partial_band["params"].items():
