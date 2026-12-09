@@ -39,7 +39,11 @@ def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes
     if ax is None:
         _, ax = plt.subplots()
     assert isinstance(ax, Axes)
-    x = model_result.userkws[model_result.model.independent_vars[0]]  # type: ignore[index]
+    x_val = model_result.userkws.get(model_result.model.independent_vars[0])
+    if x_val is None:
+        msg = "Could not find independent variable in userkws"
+        raise ValueError(msg)
+    x = np.asarray(x_val)
     ax2 = ax.twinx()
     assert isinstance(ax2, Axes)
     ax2.grid(visible=False)
@@ -47,18 +51,18 @@ def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes
 
     ax.scatter(
         x,
-        model_result.data,
+        model_result.data or [],
         s=10,
         edgecolors="blue",
         marker="s",
         c="white",
         linewidth=1.5,
     )
-    ax.plot(x, model_result.best_fit, color="red", linewidth=1.5)
+    ax.plot(x, model_result.best_fit or [], color="red", linewidth=1.5)
 
     ax2.scatter(
         x,
-        model_result.residual,
+        model_result.residual or [],
         edgecolors="green",
         alpha=0.5,
         s=12,
