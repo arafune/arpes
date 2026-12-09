@@ -213,7 +213,7 @@ def curves_along_pocket(
 
         return slice_along_path(
             data,
-            np.array(
+            np.array(  # type: ignore
                 [
                     dict(zip(fermi_surface_dims, point, strict=True))
                     for point in [center_as_vector, far]
@@ -299,7 +299,7 @@ def edcs_along_pocket(
     Returns:
         EDCs at the fermi momentum around a pocket.
     """
-    slices, angles = curves_along_pocket(data, **kwargs)
+    slices, angles = curves_along_pocket(data, **kwargs)  # type: ignore
 
     if kf_method is None:
         kf_method = find_kf_by_mdc

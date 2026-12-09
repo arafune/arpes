@@ -212,7 +212,7 @@ def convert_to_kspace(  # noqa: PLR0913
         extra = set(coords.keys()).difference(converted_coordinates.keys())
         msg = f"Unexpected passed coordinates: {extra}"
         raise ValueError(msg)
-    converted_coordinates.update(**coords)  # type: ignore[misc]
+    converted_coordinates.update(**coords)  # type: ignore
     result = convert_coordinates(
         arr,
         target_coordinates=converted_coordinates,

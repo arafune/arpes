@@ -119,12 +119,12 @@ def polyhedron_intersect_plane(
             intersection = point_plane_intersection(
                 plane_normal,
                 plane_point,
-                a,
+                a,  # type: ignore
                 b,
                 epsilon=epsilon,
             )
             if (
-                segment_contains_point(a, b, intersection, epsilon=epsilon)
+                segment_contains_point(a, b, intersection, epsilon=epsilon)  # type: ignore
                 and intersection is not None
             ):
                 add_point(intersection)

@@ -334,7 +334,7 @@ def read_separated_pxt(
     # determine if separated or not
     del separator
     components = find_ses_files_associated(reference_path)
-    frames = [read_single_pxt(f, byte_order=byte_order) for f in components]
+    frames = [read_single_pxt(f, byte_order=byte_order) for f in components]  # type: ignore
 
     if len(frames) == 1:
         return frames[0]

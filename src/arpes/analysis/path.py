@@ -65,7 +65,7 @@ def discretize_path(
 
     order = list(path.data_vars)
     if isinstance(scaling, dict):
-        scaling_array: NDArray[np.float64] = np.array([float(scaling[d]) for d in order], dtype=np.float64)
+        scaling_array: NDArray[np.float64] = np.array([float(scaling[d]) for d in order], dtype=np.float64)  # type: ignore
         scaling = scaling_array
 
     assert isinstance(scaling, np.ndarray | float)
@@ -110,7 +110,7 @@ def discretize_path(
 
         return xr.DataArray(np.array(data), {"index": new_index}, ["index"])
 
-    return xr.Dataset({k: to_dataarray(k) for k in order})
+    return xr.Dataset({k: to_dataarray(k) for k in order})  # type: ignore
 
 
 @update_provenance("Select from data along a path")

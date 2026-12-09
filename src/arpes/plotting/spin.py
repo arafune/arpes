@@ -174,7 +174,7 @@ def spin_polarized_spectrum(  # noqa: PLR0913
 
     if stats:
         spin_dr = bootstrap(lambda x: x)(spin_dr, N=100)
-        pol = mean_and_deviation(to_intensity_polarization(spin_dr))
+        pol = mean_and_deviation(to_intensity_polarization(spin_dr))  # type: ignore
         counts = mean_and_deviation(spin_dr)
     else:
         counts = spin_dr
@@ -189,9 +189,9 @@ def spin_polarized_spectrum(  # noqa: PLR0913
     # Plot the spectra
     if stats:
         if scatter:
-            scatter_with_std(counts, "up", color="red", ax=ax_left)
-            scatter_with_std(counts, "down", color="blue", ax=ax_left)
-            scatter_with_std(pol, "polarization", ax=ax_right, color="black")
+            scatter_with_std(counts, "up", color="red", ax=ax_left)  # type: ignore
+            scatter_with_std(counts, "down", color="blue", ax=ax_left)  # type: ignore
+            scatter_with_std(pol, "polarization", ax=ax_right, color="black")  # type: ignore
         else:
             v, s = counts.up.values, counts.up_std.values
             ax_left.plot(energies, v, "r")

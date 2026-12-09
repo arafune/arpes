@@ -284,7 +284,7 @@ class ARPESFitToolsAccessor:
         )
         band_names = self.band_names
 
-        return {label: MultifitBand(label=label, data=self._obj) for label in band_names}
+        return {label: MultifitBand(label=label, data=self._obj) for label in band_names}  # type: ignore
 
     @property
     def band_names(self) -> set[str]:

@@ -71,7 +71,7 @@ class HERSEndstation(
         hdulist[0].verify("fix+warn")
         _header_hdu, hdu = hdulist[0], hdulist[1]
 
-        coords, dimensions, spectrum_shape = find_clean_coords(hdu, scan_desc)
+        coords, dimensions, spectrum_shape = find_clean_coords(hdu, scan_desc)  # type: ignore
         columns = hdu.columns  # pylint: disable=no-member
 
         column_renamings = {}

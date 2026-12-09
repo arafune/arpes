@@ -83,8 +83,8 @@ def load_data(
         file_path = str(Path(file).absolute())
 
     desc: ScanDesc = {
-        "file": file_path,  # type:ignore[typeddict-item]
-        "location": location,  # type:ignore[typeddict-item]
+        "file": file_path,  # type:ignore[typeddict-item]  # type: ignore
+        "location": location,  # type:ignore[typeddict-item]  # type: ignore
     }
 
     if location is None:

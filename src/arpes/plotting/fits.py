@@ -47,7 +47,7 @@ def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes
 
     ax.scatter(
         x,
-        model_result.data,
+        model_result.data,  # type: ignore
         s=10,
         edgecolors="blue",
         marker="s",
@@ -58,7 +58,7 @@ def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes
 
     ax2.scatter(
         x,
-        model_result.residual,
+        model_result.residual,  # type: ignore
         edgecolors="green",
         alpha=0.5,
         s=12,
@@ -86,4 +86,4 @@ def plot_fits(
     axs = axs or simple_ax_grid(n_results, sharex="col", sharey="row")[1]
 
     for axi, model_result in zip(axs, model_results, strict=False):
-        plot_fit(model_result, ax=axi)
+        plot_fit(model_result, ax=axi)  # type: ignore

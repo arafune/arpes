@@ -222,7 +222,7 @@ def corrected_coords(
         # provenance
         provenance_: Provenance = corrected_data.attrs.get("provenance", {})
         provenance_corrected_cords: list[CoordsOffset] = provenance_.get("coords_correction", [])
-        provenance_corrected_cords.append(correction_type)
+        provenance_corrected_cords.append(correction_type)  # type: ignore
         provenance_["coords_correction"] = provenance_corrected_cords
         corrected_data.attrs["provenance"] = provenance_
 

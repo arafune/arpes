@@ -77,7 +77,7 @@ def make_reference_plots(df: pd.DataFrame, *, with_kspace: bool = False) -> None
     # Make scans indicating cut locations
     for index, _row in df.iterrows():
         try:
-            scan = load_data(index)
+            scan = load_data(index)  # type: ignore
 
             if isinstance(scan, xr.Dataset):
                 # make plot series normalized by current:

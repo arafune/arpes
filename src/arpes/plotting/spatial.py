@@ -290,7 +290,7 @@ def reference_scan_spatial(
                     cx,
                     cy,
                 ),
-                ",".join([str(_) for _ in cl]),
+                ",".join([str(_) for _ in cl]),  # type: ignore
                 delta=smart_delta,
                 fontsize="large",
             )

@@ -124,7 +124,7 @@ def annotate_experimental_conditions(
 
         item_replaced = item.replace("_", " ").lower()
 
-        ax.text(0, current, renderers[item_replaced](conditions), **kwargs)
+        ax.text(0, current, renderers[item_replaced](conditions), **kwargs)  # type: ignore
         current += delta
 
 

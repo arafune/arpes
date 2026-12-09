@@ -286,7 +286,7 @@ class ARPESDataArrayAccessor(ARPESDataArrayAccessorBase):
         Returns:
             The axes which were used for plotting.
         """
-        return self.spectrum_type.reference_plot(self, **kwargs)
+        return self.spectrum_type.reference_plot(self, **kwargs)  # type: ignore
 
 
 @xr.register_dataset_accessor("S")

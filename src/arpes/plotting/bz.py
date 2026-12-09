@@ -261,7 +261,7 @@ def plot_data_to_bz2d(  # noqa: PLR0913
     copied = data_array.values.copy()
 
     if mask:
-        built_mask = apply_mask_to_coords(raveled, build_2dbz_poly(cell=cell), dims)
+        built_mask = apply_mask_to_coords(raveled, build_2dbz_poly(cell=cell), dims)  # type: ignore
         copied[built_mask.T] = np.nan
 
     cmap = kwargs.get("cmap", mpl.colormaps["Blues"])

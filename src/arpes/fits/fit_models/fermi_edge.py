@@ -80,7 +80,7 @@ class AffineBroadenedFD(Model):
         """Estimate initial model parameter values from data."""
         if isinstance(data, xr.DataArray | xr.Dataset):
             ymin, ymax = data.min().item(), data.max().item()
-        ymin, ymax = min(data), max(data)
+        ymin, ymax = min(data), max(data)  # type: ignore
         if isinstance(x, xr.DataArray):
             x = x.values
         xmin, xmax = np.min(x), np.max(x)
@@ -307,7 +307,7 @@ class BandEdgeBGModel(Model):
         return np.convolve(
             np.asarray(
                 band_edge_bkg(
-                    x=x,
+                    x=x,  # type: ignore
                     center=0,
                     width=width,
                     amplitude=amplitude,
@@ -388,7 +388,7 @@ class GStepBStandardModel(Model):
         **kwargs: Incomplete,
     ) -> NDArray[np.floating]:
         """Specializes parameters in gstepb."""
-        return gstepb(x, center, width=sigma, erf_amp=amplitude, **kwargs)
+        return gstepb(x, center, width=sigma, erf_amp=amplitude, **kwargs)  # type: ignore
 
     def __init__(self, **kwargs: Unpack[ModelArgs]) -> None:
         """Defer to lmfit for initialization."""

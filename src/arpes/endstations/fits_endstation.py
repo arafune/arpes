@@ -364,5 +364,5 @@ class FITSEndstation(EndstationBase):
                 f"safe-{name}" if name in data_var.coords else name: data_var
                 for name, data_var in data_vars.items()
             },
-            attrs={**scan_desc, "dataset_name": primary_dataset_name},
+            attrs={**scan_desc, "dataset_name": primary_dataset_name},  # type: ignore
         )

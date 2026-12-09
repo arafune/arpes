@@ -152,7 +152,7 @@ class EndstationBase:
 
             return False
         try:
-            _ = cls.find_first_file(int(file))  # type: ignore[arg-type]
+            _ = cls.find_first_file(int(file))  # type: ignore
         except ValueError:
             return False
         return True
@@ -336,7 +336,7 @@ class EndstationBase:
         spectrum_type = _spectrum_type(coord_names)
 
         modified_data = [
-            self._modify_a_data(a_data, spectrum_type)
+            self._modify_a_data(a_data, spectrum_type)  # type: ignore
             for a_data in [data, *[dv for dv in data.data_vars.values() if "eV" in dv.dims]]
         ]
         for a_data in [

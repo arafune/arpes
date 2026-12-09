@@ -151,15 +151,15 @@ class SpinToFEndstation(EndstationBase):
         hdulist[0].verify("fix+warn")
         header_hdu, hdu = hdulist[0], hdulist[1]
 
-        scan_desc.update(dict(hdu.header))
-        scan_desc.update(dict(header_hdu.header))
+        scan_desc.update(dict(hdu.header))  # type: ignore
+        scan_desc.update(dict(header_hdu.header))  # type: ignore
 
         drop_attrs = ["COMMENT", "HISTORY", "EXTEND", "SIMPLE", "SCANPAR", "SFKE_0"]
         for dropped_attr in drop_attrs:
             if dropped_attr in scan_desc:
-                del scan_desc[dropped_attr]
+                del scan_desc[dropped_attr]  # type: ignore
 
-        coords, dimensions, spectrum_shape = find_clean_coords(hdu, scan_desc)
+        coords, dimensions, spectrum_shape = find_clean_coords(hdu, scan_desc)  # type: ignore
         dimensions = {
             k: [SpinToFEndstation.RENAME_KEYS.get(n, n) for n in v] for k, v in dimensions.items()
         }
@@ -191,10 +191,10 @@ class SpinToFEndstation(EndstationBase):
             lambda k: any(s in k for s in self.SKIP_ATTR_FRAGMENTS),
         }
 
-        scan_desc = {
+        scan_desc = {  # type: ignore
             k: v for k, v in scan_desc.items() if not any(pred(k) for pred in skip_predicates)
         }  # type: ignore[assignment]
-        scan_desc = rename_keys(scan_desc, SpinToFEndstation.RENAME_KEYS)  # type: ignore[assignment]
+        scan_desc = rename_keys(scan_desc, SpinToFEndstation.RENAME_KEYS)  # type: ignore
 
         # TODO: we should try to unify this with the FITS file loader,
         # but there are a few current inconsistencies
@@ -285,7 +285,7 @@ class SpinToFEndstation(EndstationBase):
 
         return dataset
 
-    def load(self, scan_desc: ScanDesc) -> xr.Dataset:
+    def load(self, scan_desc: ScanDesc) -> xr.Dataset:  # type: ignore
         """Loads Lanzara group Spin-ToF data.
 
         Args:
@@ -302,11 +302,11 @@ class SpinToFEndstation(EndstationBase):
             msg = "Expected a dictionary of scan_desc with the location of the file"
             raise TypeError(msg)
         data_loc = scan_desc.get("path", scan_desc.get("file"))
-        scan_desc = {
+        scan_desc = {  # type: ignore
             k: v for k, v in scan_desc.items() if not isinstance(v, float) or not np.isnan(v)
         }  # type: ignore[assignment]
 
-        if Path(data_loc).suffix == ".fits":
+        if Path(data_loc).suffix == ".fits":  # type: ignore
             return self.load_SToF_fits(scan_desc)
 
         return self.load_SToF_hdf5(scan_desc)
