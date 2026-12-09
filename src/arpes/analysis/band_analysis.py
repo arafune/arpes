@@ -428,7 +428,7 @@ def fit_patterned_bands(  # noqa: PLR0913
                 "band": band,
                 "name": f"{name}_{i}",
                 "params": _correct_params_with_stray_marginal(
-                    params=params,  # type: ignore
+                    params=params,
                     center=band_center,
                     center_stray=params.get("stray", stray),
                     marginal=marginal,
@@ -464,7 +464,7 @@ def fit_patterned_bands(  # noqa: PLR0913
         if background is not None and partial_bands:
             partial_bands = [*partial_bands, [{"band": background, "name": "", "params": {}}]]
 
-        internal_models = [_instantiate_band(b) for bs in partial_bands for b in bs]  # type: ignore
+        internal_models = [_instantiate_band(b) for bs in partial_bands for b in bs]
 
         if not internal_models:
             band_results.loc[coord_dict] = None

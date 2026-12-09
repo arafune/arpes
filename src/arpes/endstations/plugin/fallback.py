@@ -94,7 +94,7 @@ class FallbackEndstation(EndstationBase):
         assert isinstance(file, str | Path)
         associated_loader = FallbackEndstation.determine_associated_loader(file)
         try:
-            file_number = int(file)  # type: ignore
+            file_number = int(file)
             file = associated_loader.find_first_file(file_number)
             scan_desc["file"] = file
         except ValueError:

@@ -207,7 +207,7 @@ def convert_SToF_to_energy(dataset: xr.Dataset) -> xr.Dataset:
 
     drs = {k: spectrum for k, spectrum in dataset.data_vars.items() if "time" in spectrum.dims}
 
-    new_dataarrays = [convert_to_kinetic_energy(dr, ke_axis) for dr in drs]  # type: ignore
+    new_dataarrays = [convert_to_kinetic_energy(dr, ke_axis) for dr in drs]
 
     for v in new_dataarrays:
         dataset[str(v.name).replace("t_", "")] = v
@@ -230,7 +230,7 @@ def process_SToF(dataset: xr.Dataset) -> xr.Dataset:
     ke_axis = np.linspace(e_min, e_max, int((e_max - e_min) / de))
 
     dataset = transform_dataarray_axis(
-        func=build_KE_coords_to_time_coords(dataset, ke_axis),  # type: ignore
+        func=build_KE_coords_to_time_coords(dataset, ke_axis),
         old_and_new_axis_names=("time", "eV"),
         new_axis=ke_axis,
         dataset=dataset,
@@ -260,9 +260,9 @@ def process_DLD(dataset: xr.Dataset) -> xr.Dataset:
         int((dataset.attrs["E_max"] - e_min) / dataset.attrs["dE"]),
     )
     return transform_dataarray_axis(
-        func=build_KE_coords_to_time_pixel_coords(dataset, ke_axis),  # type: ignore
+        func=build_KE_coords_to_time_pixel_coords(dataset, ke_axis),
         old_and_new_axis_names=("t_pixels", "kinetic"),
         new_axis=ke_axis,
         dataset=dataset,
-        prep_name=lambda: "kinetic_spectrum",  # type: ignore
+        prep_name=lambda: "kinetic_spectrum",
     )

@@ -18,7 +18,7 @@ logger = setup_logger(__name__, LOGLEVEL)
 
 
 @update_provenance("Calculate mean and standard deviation for observation axis")
-@lift_dataarray_to_generic  # type: ignore
+@lift_dataarray_to_generic
 def mean_and_deviation(
     data: xr.DataArray,  # data.name is used.
     axis: str = "",

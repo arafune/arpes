@@ -365,7 +365,7 @@ class SpectralFunction:
         """Calculates the spectral function weighted by the thermal occupation."""
         spectral = self.spectral_function()
         spectral.values = spectral.values * np.expand_dims(
-            fermi_dirac(x=self.omega, width=K_BOLTZMANN_MEV_KELVIN * self.temperature),  # type: ignore
+            fermi_dirac(x=self.omega, width=K_BOLTZMANN_MEV_KELVIN * self.temperature),
             axis=1,
         )
         return spectral

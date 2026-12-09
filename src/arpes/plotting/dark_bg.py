@@ -161,7 +161,7 @@ def dark_background(
         transparent: if True, set figure background to 'none'.
     """
     params = get_dark_mode_params(overrides, transparent=transparent)
-    with plt.rc_context(cast("dict[str, object]", params)):  # type: ignore
+    with plt.rc_context(cast("dict[str, object]", params)):
         fig = plt.gcf() if fig is None else fig
 
         yield

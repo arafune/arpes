@@ -399,7 +399,7 @@ def select_disk(
     )
 
     masked_coords = {d: cs[mask] for d, cs in raveled.items()}
-    return masked_coords, masked_coords["data"], dist[mask]  # type: ignore
+    return masked_coords, masked_coords["data"], dist[mask]
 
 
 def _radius(

@@ -155,12 +155,12 @@ def relative_change(
     spectrum = data if isinstance(data, xr.DataArray) else normalize_to_spectrum(data)
     assert isinstance(spectrum, xr.DataArray)
     if normalize_delay:
-        spectrum = normalize_dim(spectrum, "delay")  # type: ignore
+        spectrum = normalize_dim(spectrum, "delay")
 
     # Determine t0 and pre-t0 region
     delay_start: float = np.min(spectrum.coords["delay"]).values.item()
     if t0 is None:
-        t0 = find_t_for_max_intensity(spectrum)  # type: ignore
+        t0 = find_t_for_max_intensity(spectrum)
     assert t0 is not None
     assert t0 - buffer_fs > delay_start
 

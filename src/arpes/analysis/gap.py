@@ -109,7 +109,7 @@ def normalize_by_fermi_dirac(  # noqa: PLR0913
         Data after normalization by the Fermi occupation factor.
     """
     reference_data = data if reference_data is None else reference_data
-    broadening_fit = determine_broadened_fermi_distribution(reference_data, **kwargs)  # type: ignore
+    broadening_fit = determine_broadened_fermi_distribution(reference_data, **kwargs)
     broadening = broadening_fit.params["conv_width"].value if broadening is None else broadening
 
     if plot:

@@ -118,7 +118,7 @@ def flip_axis(
     )
 
 
-@lift_dataarray_to_generic  # type: ignore
+@lift_dataarray_to_generic
 def normalize_dim(
     arr: xr.DataArray,
     dim_or_dims: str | list[str],
@@ -232,7 +232,7 @@ def dim_normalizer(
     def normalize(arr: xr.DataArray) -> xr.DataArray:
         if dim_name not in arr.dims:
             return arr
-        return normalize_dim(arr, dim_name)  # type: ignore
+        return normalize_dim(arr, dim_name)
 
     return normalize
 
@@ -295,7 +295,7 @@ def transform_dataarray_axis(  # noqa: PLR0913
             old_axis: int = old_axis,
         ) -> tuple[float, ...]:
             """Mapping function for geometric_transform."""
-            arr = func(coords, axis=old_axis)  # type: ignore
+            arr = func(coords, axis=old_axis)
             return tuple(float(x) for x in arr)
 
         output = geometric_transform(
@@ -323,7 +323,7 @@ def transform_dataarray_axis(  # noqa: PLR0913
         if remove_old:
             del ds[name]
         else:
-            assert prep_name(name) != name, "You must make sure names don't collide"  # type: ignore
+            assert prep_name(name) != name, "You must make sure names don't collide"
 
     new_ds = xr.merge([ds, *new_dataarrays])
 

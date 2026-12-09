@@ -99,7 +99,7 @@ def estimate_prior_adjustment(
 
 
 @update_provenance("Resample cycle dimension")
-@lift_dataarray_to_generic  # type: ignore
+@lift_dataarray_to_generic
 def resample_cycle(
     data: xr.DataArray,
     prior_adjustment: float = 1,
@@ -129,7 +129,7 @@ def resample_cycle(
 
 
 @update_provenance("Resample with prior adjustment")
-@lift_dataarray_to_generic  # type: ignore
+@lift_dataarray_to_generic
 def resample(
     data: xr.DataArray,
     prior_adjustment: float = 1,
@@ -152,7 +152,7 @@ def resample(
 
 
 @update_provenance("Resample electron-counted data")
-@lift_dataarray_to_generic  # type: ignore
+@lift_dataarray_to_generic
 def resample_true_counts(data: xr.DataArray) -> xr.DataArray:
     """Resamples histogrammed data where each count represents an actual electron.
 
@@ -181,7 +181,7 @@ def resample_true_counts(data: xr.DataArray) -> xr.DataArray:
 
 
 @update_provenance("Bootstrap true electron counts")
-@lift_dataarray_to_generic  # type: ignore
+@lift_dataarray_to_generic
 def bootstrap_counts(
     data: xr.DataArray,
     n_samples: int = 1000,
@@ -211,11 +211,11 @@ def bootstrap_counts(
     desc_fragment = f" {name}"
 
     resampled_sets = [
-        resample_true_counts(data)  # type: ignore
+        resample_true_counts(data)
         for _ in tqdm(range(n_samples), desc=f"Resampling{desc_fragment}...")
     ]
 
-    resampled_arr = np.stack([s.values for s in resampled_sets], axis=0)  # type: ignore
+    resampled_arr = np.stack([s.values for s in resampled_sets], axis=0)
     std = np.std(resampled_arr, axis=0)
     std = xr.DataArray(std, data.coords, tuple(data.dims))
     mean = np.mean(resampled_arr, axis=0)
@@ -374,7 +374,7 @@ def bootstrap(
         resample_indices = [
             i
             for i, arg in enumerate(args)
-            if isinstance(arg, (xr.DataArray, xr.Dataset)) and i not in skip  # type: ignore
+            if isinstance(arg, (xr.DataArray, xr.Dataset)) and i not in skip
         ]
 
         runs = []
@@ -384,7 +384,7 @@ def bootstrap(
 
         # examine kwargs to determine which to resample
         resample_kwargs = [
-            k for k, v in kwargs.items() if isinstance(v, xr.DataArray) and k not in skip  # type: ignore
+            k for k, v in kwargs.items() if isinstance(v, xr.DataArray) and k not in skip
         ]
         logger.info(
             f"Resampling kwargs: {','.join(resample_kwargs)}"

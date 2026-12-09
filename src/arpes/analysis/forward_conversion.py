@@ -132,10 +132,10 @@ def convert_coordinate_forward(
     coords_around_target = {
         k: np.linspace(v - 0.08, v + 0.08, 100, dtype=np.float64) for k, v in near_target.items()
     }
-    if is_dict_kspacecoords(coords_around_target):  # type: ignore
+    if is_dict_kspacecoords(coords_around_target):
         kdata_close = convert_to_kspace(
             data,
-            coords=coords_around_target,  # type: ignore
+            coords=coords_around_target,
         )
     else:
         msg = "Incorrect coordinate."

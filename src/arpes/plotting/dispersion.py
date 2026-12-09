@@ -480,7 +480,7 @@ def labeled_fermi_surface(  # noqa: PLR0913
             ax.plot(*coords, marker=".", color=marker_color)
             ax.annotate(
                 label_for_symmetry_point(point_name),
-                coords,  # type: ignore
+                coords,
                 color=marker_color,
                 xycoords="data",
                 textcoords="offset points",

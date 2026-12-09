@@ -672,7 +672,7 @@ class GenericDataArrayAccessor(GenericAccessorBase[xr.DataArray]):
         type_assigned = False
         for coord in self.iter_coords(axes):
             value = self._obj.sel(coord, method="nearest")
-            new_value = fn(value, coord)  # type: ignore
+            new_value = fn(value, coord)
 
             if dtype is None:
                 if not type_assigned:

@@ -104,14 +104,14 @@ class ARPESAngleProperty[DataType]:
         Returns:
             xr.DataArray:The DataArray in which angle units are converted.
         """
-        return angle_unit.switched_angle_unit(self._obj)  # type: ignore
+        return angle_unit.switched_angle_unit(self._obj)
 
     def switch_angle_unit(self) -> None:
         """Switch angle unit (radians <-> degrees) in place.
 
         Change the value of angle related objects/variables in attrs and coords
         """
-        return angle_unit.switch_angle_unit(self._obj)  # type: ignore
+        return angle_unit.switch_angle_unit(self._obj)
 
     def lookup_coord(self, name: str) -> xr.DataArray | float:
         """Return the coordinates, if not return np.nan."""
@@ -986,7 +986,7 @@ class ARPESProvenanceProperty[DataType]:
         assert self.history is not None
         for a_history in reversed(self.history):
             if "parent_id" in a_history:
-                return a_history["parent_id"]  # type: ignore
+                return a_history["parent_id"]
         return None
 
 

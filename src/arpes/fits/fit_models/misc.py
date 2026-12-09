@@ -64,7 +64,7 @@ class FermiVelocityRenormalizationModel(Model):
         """Placeholder for parameter estimation."""
         if isinstance(x, xr.DataArray):
             x = x.values
-        if isinstance(data, XrTypes):  # type: ignore
+        if isinstance(data, XrTypes):
             data = np.asarray(data.values)
         pars = self.make_params()
 
@@ -125,7 +125,7 @@ class LogRenormalizationModel(Model):
         **kwargs: float,
     ) -> lf.Parameters:
         """Placeholder for actually making parameter estimates here."""
-        if isinstance(data, XrTypes):  # type: ignore
+        if isinstance(data, XrTypes):
             data = np.asarray(data.values)
         if isinstance(x, xr.DataArray):
             x = x.values

@@ -179,7 +179,7 @@ class Interpretation:
                 n_rows = math.ceil(n_items**0.5)
                 layout = (n_rows, n_rows)
 
-            items = self.top_losses()[:n_items]  # type: ignore
+            items = self.top_losses()[:n_items]
         else:
             n_items = len(items)
             n_rows = math.ceil(n_items**0.5)

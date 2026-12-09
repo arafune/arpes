@@ -153,7 +153,7 @@ def magnify_circular_regions_plot(  # noqa: PLR0913
 
     for c, ec, point in zip(color, edgecolor, magnified_points, strict=True):
         patch = matplotlib.patches.Ellipse(
-            point,  # type: ignore
+            point,
             width,
             height,
             color=c,
