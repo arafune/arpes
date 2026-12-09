@@ -619,7 +619,7 @@ class GenericDataArrayAccessor(GenericAccessorBase[xr.DataArray]):
         self,
         axes: list[str] | str,
         fn: Callable[[DataType, dict[Hashable, float]], DataType],
-        dtype: DTypeLike = None,
+        dtype: DTypeLike | None = None,
     ) -> xr.DataArray:
         """Apply a function along specified axes of the DataArray, creating a new DataArray.
 
@@ -689,7 +689,7 @@ class GenericDataArrayAccessor(GenericAccessorBase[xr.DataArray]):
         self,
         axes: str | list[str],
         transform_fn: Callable,
-        dtype: DTypeLike = None,
+        dtype: DTypeLike | None = None,
         *args: Incomplete,
         **kwargs: Incomplete,
     ) -> xr.DataArray:

@@ -35,12 +35,12 @@ def round_coordinates_impl(
     assert isinstance(data, xr.DataArray | xr.Dataset)
     rounded = {
         k: v.item()
-        for k, v in data.sel(coords_to_round, method="nearest").coords.items()
+        for k, v in data.sel(coords_to_round, method="nearest").coords.items()  # type: ignore[invalid-argument-type]
         if k in coords_to_round
     }
 
     if as_indices:
-        rounded = {k: data.coords[k].to_index().get_loc(v) for k, v in rounded.items()}
+        rounded = {k: data.coords[k].to_index().get_loc(v) for k, v in rounded.items()}  # type: ignore[invalid-argument-type]
 
     return rounded
 
@@ -123,7 +123,7 @@ def apply_over_impl(
     else:
         combined_selections = {**(selections or {}), **selections_kwargs}
 
-    selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[arg-type]
+    selected: xr.DataArray | xr.Dataset = data.sel(**(combined_selections))  # type: ignore[attr-defined]
     transformed = fn(selected)
 
     if isinstance(transformed, xr.DataArray | xr.Dataset):

@@ -80,7 +80,7 @@ def read_igor_binary_wave(raw_bytes: bytes) -> xr.DataArray:
     Returns:
         The array read from the bytestream as an `xr.DataArray`.
     """
-    header = np.fromstring(
+    header = np.frombuffer(
         raw_bytes[: igor_wave_header_dtype.itemsize],
         dtype=igor_wave_header_dtype,
     ).item()
@@ -99,7 +99,7 @@ def read_igor_binary_wave(raw_bytes: bytes) -> xr.DataArray:
     # <u8 0
     offset = -1
 
-    wave_data = np.fromstring(
+    wave_data = np.frombuffer(
         raw_bytes[
             igor_wave_header_dtype.itemsize + offset : igor_wave_header_dtype.itemsize
             + n_points * point_size
@@ -230,14 +230,14 @@ def read_experiment(reference_path: Path | str, **kwargs: Incomplete) -> xr.Data
     """
     if isinstance(reference_path, Path):
         reference_path = str(reference_path.absolute())
-    return igor.load(reference_path, **kwargs)
+    return igor.load(reference_path, **kwargs)  # type: ignore[attr-defined]
 
 
 def read_single_ibw(reference_path: Path | str) -> Wave:
     """Uses igor.igorpy to load an .ibw file."""
     if isinstance(reference_path, Path):
         reference_path = str(reference_path.absolute())
-    return igor.load(reference_path)
+    return igor.load(reference_path)  # type: ignore[attr-defined]
 
 
 def read_single_pxt(
@@ -254,14 +254,19 @@ def read_single_pxt(
     if not byte_order:
         for try_byte_order in [">", "=", "<"]:
             try:
-                loaded = igor.load(reference_path, initial_byte_order=try_byte_order)
+                loaded = igor.load(reference_path, initial_byte_order=try_byte_order)  # type: ignore[attr-defined]
                 break
             except Exception:
                 logger.exception("Exception occurs")
     else:
-        loaded = igor.load(reference_path, initial_byte_order=byte_order)
+        loaded = igor.load(reference_path, initial_byte_order=byte_order)  # type: ignore[attr-defined]
+
+    if loaded is None:
+        msg = f"Failed to load Igor file: {reference_path}"
+        raise RuntimeError(msg)
+
     if raw:
-        return loaded
+        return loaded  # type: ignore[return-value]
     children = [c for c in loaded.children if isinstance(c, igor.Wave)]
     if len(children) == 0:
         return wave_to_xarray(wave=children[0])
@@ -271,8 +276,8 @@ def read_single_pxt(
             stacklevel=2,
         )
         return wave_to_xarray(children[0])
-    children: dict[Hashable, xr.DataArray] = {c.name: wave_to_xarray(wave=c) for c in children}
-    return xr.Dataset(data_vars=dict(children.items()))
+    wave_dict: dict[Hashable, xr.DataArray] = {c.name: wave_to_xarray(wave=c) for c in children}
+    return xr.Dataset(data_vars=dict(wave_dict.items()))
 
 
 def find_ses_files_associated(reference_path: Path, separator: str = "S") -> list[Path]:
@@ -351,4 +356,4 @@ def read_separated_pxt(
         f.coords[scan_coord] = f.attrs[scan_coord]
 
     frames.sort(key=lambda x: x.coords[scan_coord])
-    return xr.concat(frames, scan_coord)
+    return xr.concat(frames, dim=scan_coord)

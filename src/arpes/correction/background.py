@@ -47,7 +47,11 @@ def remove_incoherent_background(
     logger.debug(f"fermi_level: {fermi_level}")
 
     background = data.sel(eV=slice(fermi_level + 0.1, None))
-    density = background.sum("eV") / (np.logical_not(np.isnan(background)) * 1).sum("eV")
+    # Compute density: sum of non-nan values / count of non-nan values
+    not_nan = np.logical_not(np.isnan(background.values)) * 1
+    density = background.sum("eV") / xr.DataArray(
+        not_nan, background.coords, background.dims,
+    ).sum("eV")
     new = data - density
     if set_zero:
         new.values[new.values < 0] = 0

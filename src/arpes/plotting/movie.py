@@ -6,7 +6,7 @@ import contextlib
 import warnings
 from logging import DEBUG, INFO
 from pathlib import Path
-from typing import TYPE_CHECKING, ParamSpec, TypeVar, Unpack
+from typing import TYPE_CHECKING, Any, ParamSpec, TypeVar, Unpack
 
 import matplotlib as mpl
 import numpy as np
@@ -472,7 +472,7 @@ P = ParamSpec("P")
 R = TypeVar("R")
 
 
-def plot_movie[**P](*args: P.args, **kwargs: P.kwargs) -> R:
+def plot_movie(*args: Any, **kwargs: Any) -> Path | HTML | Figure | FuncAnimation:
     """Deprecated alias for movie(...).
 
     Emits a DeprecationWarning recommending arpes.plotting.movie.movie and
@@ -483,7 +483,7 @@ def plot_movie[**P](*args: P.args, **kwargs: P.kwargs) -> R:
         DeprecationWarning,
         stacklevel=2,
     )
-    return movie(*args, **kwargs)
+    return movie(*args, **kwargs)  # type: ignore[return-value]
 
 
 plot_movie_and_evolution = evolution_movie

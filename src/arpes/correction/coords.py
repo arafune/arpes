@@ -5,12 +5,11 @@ from __future__ import annotations
 import warnings
 from collections import Counter
 from logging import DEBUG, INFO
-from typing import TYPE_CHECKING, LiteralString, get_args
+from typing import TYPE_CHECKING, LiteralString
 
 import numpy as np
 import xarray as xr
 
-from arpes._typing.attrs_property import CoordsOffset
 from arpes.debug import setup_logger
 
 if TYPE_CHECKING:
@@ -19,11 +18,27 @@ if TYPE_CHECKING:
     from _typeshed import Incomplete
     from numpy.typing import NDArray
 
+    from arpes._typing.attrs_property import CoordsOffset
     from arpes.provenance import Provenance
 
 LOGLEVELS = (DEBUG, INFO)
 LOGLEVEL = LOGLEVELS[1]
 logger = setup_logger(__name__, LOGLEVEL)
+
+# Valid CoordsOffset values - directly defined since get_args doesn't work with
+# `from __future__ import annotations` and PEP 695 type aliases
+VALID_COORDS_OFFSET = (
+    "alpha_offset",
+    "beta_offset",
+    "chi_offset",
+    "phi_offset",
+    "psi_offset",
+    "theta_offset",
+    "delay_offset",
+    "eV_offset",
+    "beta",
+    "theta",
+)
 
 
 __all__ = (
@@ -187,12 +202,12 @@ def corrected_coords(
         xr.DataArray: The data array with corrected coordinates.
     """
     if isinstance(correction_types, str):
-        correction_types = (correction_types,)
+        correction_types = (correction_types,)  # type: ignore[assignment]
 
     corrected_data = data.copy(deep=True)
 
     for correction_type in correction_types:
-        assert correction_type in get_args(CoordsOffset.__value__)
+        assert correction_type in VALID_COORDS_OFFSET
 
         if "_offset" in correction_type:
             coord_name: LiteralString = correction_type.split("_offset")[0]
@@ -221,7 +236,7 @@ def corrected_coords(
         # provenance
         provenance_: Provenance = corrected_data.attrs.get("provenance", {})
         provenance_corrected_cords: list[CoordsOffset] = provenance_.get("coords_correction", [])
-        provenance_corrected_cords.append(correction_type)
+        provenance_corrected_cords.append(correction_type)  # type: ignore[arg-type]
         provenance_["coords_correction"] = provenance_corrected_cords
         corrected_data.attrs["provenance"] = provenance_
 

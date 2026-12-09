@@ -141,14 +141,17 @@ def _gradient_modulus(
     values: NDArray[np.floating] = spectrum.values
     gradient_vector = np.zeros(shape=(8, *values.shape))
 
-    gradient_vector[0, :-delta, :] = _vector_diff(values, (delta, 0))
-    gradient_vector[1, :, :-delta] = _vector_diff(values, (0, delta))
-    gradient_vector[2, delta:, :] = _vector_diff(values, (-delta, 0))
-    gradient_vector[4, :-delta, :-delta] = _vector_diff(values, (delta, delta))
-    gradient_vector[3, :, delta:] = _vector_diff(values, (0, -delta))
-    gradient_vector[5, :-delta, delta:] = _vector_diff(values, (delta, -delta))
-    gradient_vector[6, delta:, :-delta] = _vector_diff(values, (-delta, delta))
-    gradient_vector[7, delta:, delta:] = _vector_diff(values, (-delta, -delta))
+    # Cast delta to DELTA type for type checker
+    d = cast("DELTA", delta)
+    neg_d = cast("DELTA", -delta)  # type: ignore[arg-type]
+    gradient_vector[0, :-d, :] = _vector_diff(values, (d, cast("DELTA", 0)))
+    gradient_vector[1, :, :-d] = _vector_diff(values, (cast("DELTA", 0), d))
+    gradient_vector[2, d:, :] = _vector_diff(values, (neg_d, cast("DELTA", 0)))
+    gradient_vector[4, :-d, :-d] = _vector_diff(values, (d, d))
+    gradient_vector[3, :, d:] = _vector_diff(values, (cast("DELTA", 0), neg_d))
+    gradient_vector[5, :-d, d:] = _vector_diff(values, (d, neg_d))
+    gradient_vector[6, d:, :-d] = _vector_diff(values, (neg_d, d))
+    gradient_vector[7, d:, d:] = _vector_diff(values, (neg_d, neg_d))
 
     return spectrum.G.with_values(np.linalg.norm(gradient_vector, axis=0))
 
@@ -186,14 +189,11 @@ def curvature1d(
 
     if "id" in arr.attrs:
         filterd_arr.attrs["id"] = str(arr.attrs["id"]) + "_CV"
-        provenance_context: Provenance = cast(
-            "Provenance",
-            {
+        provenance_context: Provenance = {
                 "what": "Maximum Curvature",
                 "by": "1D",
                 "alpha": alpha,
-            },
-        )
+            }
         provenance(filterd_arr, arr, provenance_context)
     return filterd_arr
 
@@ -254,16 +254,13 @@ def curvature2d(
 
     if "id" in curv.attrs:
         del curv.attrs["id"]
-        provenance_context: Provenance = cast(
-            "Provenance",
-            {
+        provenance_context: Provenance = {
                 "what": "Curvature",
                 "by": "2D_with_weight",
                 "dims": dims,
                 "alpha": alpha,
                 "weight2d": weight2d,
-            },
-        )
+            }
         provenance(curv, arr, provenance_context)
     return curv
 
@@ -310,15 +307,12 @@ def dn_along_axis(
 
     if "id" in dn_arr.attrs:
         dn_arr.attrs["id"] = str(dn_arr.attrs["id"]) + f"_dy{order}"
-        provenance_context: Provenance = cast(
-            "Provenance",
-            {
+        provenance_context: Provenance = {
                 "what": f"{order}th derivative",
                 "by": "dn_along_axis",
                 "axis": dim,
                 "order": order,
-            },
-        )
+            }
 
         provenance(
             dn_arr,

@@ -37,12 +37,12 @@ def calculate_background_hull(
     points = np.stack((arr.coords["eV"], arr.values), axis=1)
     hull = ConvexHull(points)
 
-    vertices: NDArray[np.float64] = np.array(hull.vertices)
+    vertices: NDArray[np.intp] = np.array(hull.vertices, dtype=np.intp)
     index_of_zero = np.argwhere(vertices == 0)[0][0]
     vertices = np.roll(vertices, -index_of_zero)
     xis = [*list(vertices[: np.argwhere(vertices == len(arr) - 1)[0][0]]), len(arr) - 1]
 
-    support = points[xis]
+    support = points[np.array(xis, dtype=np.intp)]
     interp1d(support[:, 0], support[:, 1], fill_value="extrapolate")(points[:, 0])
     return arr.G.with_values(interp1d(support[:, 0], support[:, 1])(points[:, 0]))
 

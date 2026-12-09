@@ -69,20 +69,27 @@ def load_data(
         The loaded data. Ideally, data which is loaded through the plugin system should be highly
         compliant with the PyARPES data model and should work seamlessly with PyARPES analysis code.
     """
+    file_path: str | Path | int = file
     try:
-        file = int(str(file))  # type: ignore[assignment]  # pragma: no cover
+        file_path_int: int = int(str(file))  # pragma: no cover
         warnings.warn(
             "This functionality, the data specified by number,  will be removed.",
             DeprecationWarning,
             stacklevel=2,
         )
+        file_path = file_path_int
     except ValueError:
-        assert isinstance(file, (str | Path))
-        file = str(Path(file).absolute())
+        assert isinstance(file, (str, Path))
+        file_path = str(Path(file).absolute())
+
+    # Ensure file_path is str for ScanDesc
+    file_path_str = str(file_path) if isinstance(file_path, int) else file_path
+
+    location_str = location if location is not None else ""
 
     desc: ScanDesc = {
-        "file": file,  # type:ignore[typeddict-item]
-        "location": location,  # type:ignore[typeddict-item]
+        "file": file_path_str,
+        "location": location_str,
     }
 
     if location is None:

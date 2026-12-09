@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 from functools import wraps
-from typing import TYPE_CHECKING, Literal, TypedDict, Unpack, cast
+from typing import TYPE_CHECKING, Any, Literal, TypedDict, Unpack
 
-import sklearn
 import xarray as xr
 from sklearn.decomposition import NMF, PCA, FactorAnalysis, FastICA
 from sklearn.pipeline import make_pipeline
@@ -17,6 +16,7 @@ from arpes.utilities import normalize_to_spectrum
 
 if TYPE_CHECKING:
     import numpy as np
+    import sklearn
     from numpy.typing import NDArray
     from sklearn.base import BaseEstimator
 
@@ -41,9 +41,9 @@ class PCAParam(TypedDict, total=False):
 
 
 class FastICAParam(TypedDict, total=False):
-    n_composition: float | None
+    n_composition: float | int | Literal["mle", "auto"] | None
     algorithm: Literal["Parallel", "deflation"]
-    whiten: bool | Literal["unit-variance", "arbitrary-variance"]
+    whiten: bool | str
     fun: Literal["logosh", "exp", "cube"]
     fun_args: dict[str, float] | None
     max_iter: int
@@ -75,13 +75,48 @@ class FactorAnalysisParam(TypedDict, total=False):
     max_iter: int
     noise_variance_init: NDArray[np.float64] | None
     svd_method: Literal["lapack", "randomized"]
-    iterated_power: int
+    iterated_power: int | Literal["auto"]
     rotation: Literal["varimax", "quartimax"] | None
     random_state: int | None
 
 
-class DecompositionParam(PCAParam, FastICAParam, NMFParam, FactorAnalysisParam):  # type: ignore[misc]
-    pass
+class DecompositionParam(TypedDict, total=False):
+    """Union of decomposition parameters with compatible types for all methods."""
+    # Common across all
+    n_composition: int | float | Literal["auto", "mle"] | None
+    tol: float
+    random_state: int | None
+    max_iter: int
+
+    # PCA specific
+    copy: bool
+    whiten: str | bool
+    svd_solver: Literal["auto", "full", "arpack", "randomiozed"]
+    iterated_power: int | Literal["auto"]
+    n_oversamples: int
+    power_interation_normalizer: Literal["auto", "QR", "LU", "none"]
+
+    # FastICA specific
+    algorithm: Literal["Parallel", "deflation"]
+    fun: Literal["logosh", "exp", "cube"]
+    fun_args: dict[str, float] | None
+    w_int: NDArray[np.float64]
+    whiten_solver: Literal["eigh", "svd"]
+
+    # NMF specific
+    init: Literal["random", "nndsvd", "nndsvda", "nndsvdar", "custom"] | None
+    solver: Literal["cd", "mu"]
+    beta_loss: float | Literal["frobenius", "kullback-leibler", "itakura-saito"]
+    alpha_W: float
+    alpha_H: float
+    l1_ratio: float
+    verbose: int
+    shuffle: bool
+
+    # FactorAnalysis specific
+    noise_variance_init: NDArray[np.float64] | None
+    svd_method: Literal["lapack", "randomized"]
+    rotation: Literal["varimax", "quartimax"] | None
 
 
 def decomposition_along(
@@ -90,7 +125,7 @@ def decomposition_along(
     *,
     decomposition_cls: type[BaseEstimator],
     correlation: bool = False,
-    **kwargs: Unpack[DecompositionParam],
+    **kwargs: Any,
 ) -> tuple[xr.DataArray, sklearn.base.BaseEstimator]:
     """Change the basis of multidimensional data according to `sklearn` decomposition classes.
 
@@ -141,10 +176,10 @@ def decomposition_along(
             msg,
         )
 
-    pipeline = sklearn.Pipeline = (
-        make_pipeline(StandardScaler(), decomposition_cls(**kwargs))
+    pipeline: sklearn.Pipeline = (
+        make_pipeline(StandardScaler(), decomposition_cls(**kwargs))  # type: ignore[unknown-argument,misc]
         if correlation
-        else make_pipeline(decomposition_cls(**kwargs))
+        else make_pipeline(decomposition_cls(**kwargs))  # type: ignore[unknown-argument,misc]
     )
     pipeline.fit(flattened_data.values.T)
     decomp = pipeline.steps[-1][1]
@@ -161,16 +196,13 @@ def decomposition_along(
     if stacked:
         into = into.unstack("fit_axis")
 
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "sklearn decomposition",
             "by": "decomposition_along",
             "axes": axes,
             "correlation": False,
             "decomposition_cls": decomposition_cls.__name__,
-        },
-    )
+        }
 
     provenance(into, data, provenance_context)
 

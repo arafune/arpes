@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from logging import DEBUG, INFO
-from typing import TYPE_CHECKING, Unpack, cast
+from typing import TYPE_CHECKING, Unpack
 
 import numpy as np
 
@@ -50,7 +50,7 @@ def default_plot_kwargs(**kwargs: Unpack[ProfileViewParam]) -> ProfileViewParam:
     kwargs.setdefault("height", 300)
     kwargs.setdefault("cmap", "viridis")
     kwargs.setdefault("log", False)
-    return cast("ProfileViewParam", kwargs)
+    return kwargs
 
 
 def get_image_options(

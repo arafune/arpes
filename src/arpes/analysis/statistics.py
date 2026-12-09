@@ -23,7 +23,7 @@ def mean_and_deviation(
     data: xr.DataArray,  # data.name is used.
     axis: str = "",
     name: str = "",
-) -> xr.Dataset:
+) -> xr.DataArray | xr.Dataset:  # type: ignore[return-value]
     """Calculates the mean and standard deviation of a DataArray along an axis.
 
     The reduced axis corresponds to individual observations of a tensor/array valued quantity.

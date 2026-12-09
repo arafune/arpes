@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, TypeVar, cast
+from typing import TYPE_CHECKING, TypeVar
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -130,14 +130,11 @@ def apply_direct_fermi_edge_correction(
 
     if "id" in corrected_arr.attrs:
         del corrected_arr.attrs["id"]
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "Shifted Fermi edge to align at 0 along hv axis",
             "by": "apply_photon_energy_fermi_edge_correction",
             "correction": correction,  # TODO: NEED check
-        },
-    )
+        }
 
     provenance(corrected_arr, arr, provenance_context)
 
@@ -216,7 +213,8 @@ def build_quadratic_fermi_edge_correction(
     )
 
     size_phi = len(arr.coords["phi"])
-    not_nanny = (np.logical_not(np.isnan(arr)) * 1).sum("eV") > size_phi * 0.30
+    not_nan_values = np.logical_not(np.isnan(arr.values)) * 1
+    not_nanny = xr.DataArray(not_nan_values, arr.coords, arr.dims).sum("eV") > size_phi * 0.30
     condition = np.logical_and(edge_fit.F.s("center") < fit_limit, not_nanny)
 
     quadratic_corr = QuadraticModel().fit(edge_fit.F.p("center"), weights=condition * 2)
@@ -283,14 +281,11 @@ def apply_photon_energy_fermi_edge_correction(
 
     if "id" in corrected_arr.attrs:
         del corrected_arr.attrs["id"]
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "Shifted Fermi edge to align at 0 along hv axis",
             "by": "apply_photon_energy_fermi_edge_correction",
             "correction": list(correction_values.values),
-        },
-    )
+        }
 
     provenance(corrected_arr, arr, provenance_context)
 
@@ -339,14 +334,11 @@ def apply_quadratic_fermi_edge_correction(
 
     if "id" in corrected_arr.attrs:
         del corrected_arr.attrs["id"]
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "what": "Shifted Fermi edge to align at 0",
             "by": "apply_quadratic_fermi_edge_correction",
             "correction": correction.best_values,
-        },
-    )
+        }
 
     provenance(corrected_arr, arr, provenance_context)
 

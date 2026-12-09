@@ -162,7 +162,7 @@ def magnify_circular_regions_plot(  # noqa: PLR0913
             linewidth=2,
             zorder=4,
         )
-        patchfake = matplotlib.patches.Ellipse((point[1], point[0]), radius, radius)
+        patchfake = matplotlib.patches.Ellipse((point[1], point[0]), radius, radius)  # type: ignore[index,arg-type]
         ax.add_patch(patch)
         mask = np.logical_or(mask, patchfake.contains_points(pts))
 

@@ -12,7 +12,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from logging import DEBUG, INFO
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 import numba
 import numpy as np
@@ -294,7 +294,8 @@ class Interpolator:
             3: interpolate_3d,
             2: interpolate_2d,
         }[self.data.ndim]
-        interpolator(
+        # Numba expects unpacked scalars, not lists
+        args: tuple[Any, ...] = (
             self.data,
             output,
             *self.lower_corner,
@@ -302,4 +303,5 @@ class Interpolator:
             *self.shape,
             *xi,
         )
+        interpolator(*args)  # type: ignore[invalid-argument-type]
         return output

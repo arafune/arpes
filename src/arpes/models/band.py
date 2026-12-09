@@ -43,11 +43,11 @@ class Band:
     def __init__(
         self,
         label: str,
-        data: xr.Dataset | None = None,
+        data: xr.Dataset | xr.DataArray | None = None,
     ) -> None:
         """Set the data but don't perform any calculation eagerly."""
         self.label = label
-        self._data: xr.Dataset | None = data
+        self._data: xr.Dataset | xr.DataArray | None = data
 
     @property
     def velocity(self) -> xr.DataArray:
@@ -102,7 +102,7 @@ class Band:
         clean: bool = True,
     ) -> xr.DataArray | NDArray[np.floating]:
         """Converts the underlying data into an array representation."""
-        assert isinstance(self._data, xr.Dataset)
+        assert isinstance(self._data, xr.DataArray | xr.Dataset)
         if not clean:
             return self._data[var_name].values
 
@@ -186,7 +186,9 @@ class MultifitBand(Band):
 
     def get_dataarray(self, var_name: str, *, clean: bool = True) -> xr.DataArray:
         """Converts the underlying data into an array representation."""
-        assert isinstance(self._data, xr.DataArray | xr.Dataset)
+        if not isinstance(self._data, (xr.DataArray, xr.Dataset)):
+            msg = f"Expected xr.DataArray or xr.Dataset, got {type(self._data)}"
+            raise TypeError(msg)
         full_var_name = self.label + var_name
         if not clean:
             pass

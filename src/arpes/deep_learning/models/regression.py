@@ -4,17 +4,28 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-import pytorch_lightning as pl
-from torch import Tensor, nn, optim
-from torch.nn import Linear, functional
-
 if TYPE_CHECKING:
+    import pytorch_lightning as pl
     from _typeshed import Incomplete
+    from torch import Tensor, nn, optim
+    from torch.nn import Linear, functional
+else:
+    try:
+        import pytorch_lightning as pl
+        from torch import Tensor, nn, optim
+        from torch.nn import Linear, functional
+    except ImportError:
+        pl = None  # type: ignore[assignment]
+        Tensor = None  # type: ignore[assignment, misc]
+        nn = None  # type: ignore[assignment, misc]
+        optim = None  # type: ignore[assignment, misc]
+        Linear = None  # type: ignore[assignment, misc]
+        functional = None  # type: ignore[assignment, misc]
 
 __all__ = ["BaselineRegression", "LinearRegression"]
 
 
-class LinearRegression(pl.LightningModule):
+class LinearRegression(pl.LightningModule):  # type: ignore[name-defined, misc]
     """Linear regression, the simplest baseline."""
 
     input_dimensions = 200 * 200
@@ -23,10 +34,10 @@ class LinearRegression(pl.LightningModule):
     def __init__(self) -> None:
         """Generate network components and use the mean squared error loss."""
         super().__init__()
-        self.linear = nn.Linear(self.input_dimensions, self.output_dimensions)
-        self.criterion = functional.mse_loss
+        self.linear = nn.Linear(self.input_dimensions, self.output_dimensions)  # type: ignore[union-attr]
+        self.criterion = functional.mse_loss  # type: ignore[union-attr]
 
-    def forward(self, x: Incomplete) -> Linear:
+    def forward(self, x: Incomplete) -> Linear:  # type: ignore[name-defined]
         """Calculate the model output for the minibatch `x`."""
         flat_x = x.view(x.size(0), -1)
         return self.linear(flat_x)

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from logging import DEBUG, INFO
 from pathlib import Path
-from typing import TYPE_CHECKING, ClassVar, cast
+from typing import TYPE_CHECKING, ClassVar
 
 import h5py
 import numpy as np
@@ -150,13 +150,10 @@ class IgorExportEndstation(SESEndstation):
             dims=dimension_labels,
             attrs=attrs,
         )
-        provenance_context: Provenance = cast(
-            "Provenance",
-            {
+        provenance_context: Provenance = {
                 "what": "Loaded SES dataset from HDF5.",
                 "by": "load_SES",
-            },
-        )
+            }
         provenance_from_file(dataset_contents["spectrum"], str(data_loc), provenance_context)
 
         return xr.Dataset(

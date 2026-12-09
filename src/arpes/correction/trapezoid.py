@@ -362,7 +362,7 @@ def trapezoid(
         arr=data,
         dim_order=converted_dims,
         corners=trapezoid_corners,
-        rectangle_phis=rectangle_phis,
+        rectangle_phis=list(rectangle_phis),
     )
     c: dict[str, dict[str, float]] = _corners(trapezoid_corners)
 

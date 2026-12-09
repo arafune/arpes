@@ -14,7 +14,7 @@ from collections.abc import Callable, Hashable, Iterable, Iterator, Sequence
 from datetime import UTC
 from logging import DEBUG, INFO
 from pathlib import Path
-from typing import TYPE_CHECKING, Protocol, Unpack, cast, runtime_checkable
+from typing import TYPE_CHECKING, Protocol, Unpack, runtime_checkable
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
@@ -478,7 +478,8 @@ def pcolormesh_mask(
     }
 
     for k, v in default_kwargs.items():
-        kwargs.setdefault(k, v)  # type: ignore[misc]
+        if isinstance(v, (str, float, int, bool)):
+            kwargs.setdefault(k, v)
 
     if "cmap" in kwargs and isinstance(kwargs["cmap"], str):
         kwargs["cmap"] = mpl.colormaps.get_cmap(cmap=kwargs["cmap"])
@@ -522,7 +523,8 @@ def imshow_mask(
         "interpolation": "none",
     }
     for k, v in default_kwargs.items():
-        kwargs.setdefault(k, v)  # type: ignore[misc]
+        if isinstance(v, (str, float, int, bool, tuple, list)):
+            kwargs.setdefault(k, v)
 
     if "cmap" in kwargs and isinstance(kwargs["cmap"], str):
         kwargs["cmap"] = mpl.colormaps.get_cmap(cmap=kwargs["cmap"])
@@ -573,7 +575,8 @@ def imshow_arr(
         "extent": (y[0], y[-1], x[0], x[-1]),
     }
     for k, v in default_kwargs.items():
-        kwargs.setdefault(k, v)  # type: ignore[misc]
+        if isinstance(v, (str, float, int, bool, tuple, list)):
+            kwargs.setdefault(k, v)
     assert "alpha" in kwargs
     assert "cmap" in kwargs
     assert "vmin" in kwargs
@@ -904,15 +907,12 @@ def savefig(
 
     full_path = path_for_plot(desired_path)
     provenance_path = str(full_path) + ".provenance.json"
-    provenance_context: Provenance = cast(
-        "Provenance",
-        {
+    provenance_context: Provenance = {
             "VERSION": VERSION,
             "time": dt.datetime.now(UTC).isoformat(),
             "jupyter_notebook_name": get_notebook_name(),
             "name": "savefig",
-        },
-    )
+        }
 
     def extract_provenance(for_data: XrTypes) -> Provenance:
         return for_data.attrs.get("provenance", {})

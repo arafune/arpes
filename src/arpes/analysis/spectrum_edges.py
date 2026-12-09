@@ -181,8 +181,8 @@ def find_spectrum_angular_edges_full(
     # down to this region
     # we will then find the appropriate edge for each slice, and do a fit to the edge locations
     energy_edge = find_spectrum_energy_edges(data)
-    low_edge: np.floating = np.min(energy_edge) + energy_division
-    high_edge: np.floating = np.max(energy_edge) - energy_division
+    low_edge = np.min(energy_edge) + energy_division
+    high_edge = np.max(energy_edge) - energy_division
 
     if high_edge - low_edge < 3 * energy_division:
         # Doesn't look like the automatic inference of the energy edge was valid
