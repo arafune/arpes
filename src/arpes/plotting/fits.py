@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import lmfit as lf
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.axes import Axes
+from numpy.typing import NDArray
 
 from .utils import simple_ax_grid
 
@@ -14,10 +16,6 @@ __all__ = (
 )
 
 from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    import lmfit as lf
-    from numpy.typing import NDArray
 
 
 def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes:
@@ -54,18 +52,18 @@ def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes
 
     ax.scatter(
         x,
-        model_result.data or [],
+        model_result.data if model_result.data is not None else [],
         s=10,
         edgecolors="blue",
         marker="s",
         c="white",
         linewidth=1.5,
     )
-    ax.plot(x, model_result.best_fit or [], color="red", linewidth=1.5)
+    ax.plot(x, model_result.best_fit if model_result.best_fit is not None else [], color="red", linewidth=1.5)
 
     ax2.scatter(
         x,
-        model_result.residual or [],
+        model_result.residual if model_result.residual is not None else [],
         edgecolors="green",
         alpha=0.5,
         s=12,
@@ -93,6 +91,4 @@ def plot_fits(
     axs = axs or simple_ax_grid(n_results, sharex="col", sharey="row")[1]
 
     for axi, model_result in zip(axs, model_results, strict=False):
-        # Ensure model_result is a ModelResult object
-        if isinstance(model_result, lf.model.ModelResult):
-            plot_fit(model_result, ax=axi)
+        plot_fit(model_result, ax=axi)

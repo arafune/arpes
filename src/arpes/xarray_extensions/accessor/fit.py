@@ -284,10 +284,8 @@ class ARPESFitToolsAccessor:
         )
         band_names = self.band_names
         
-        # Ensure data is Dataset for MultifitBand
-        data = self._obj if isinstance(self._obj, xr.Dataset) else None
-
-        return {label: MultifitBand(label=label, data=data) for label in band_names}
+        # Pass the data array itself, which will be used by MultifitBand
+        return {label: MultifitBand(label=label, data=self._obj) for label in band_names}  # type: ignore[arg-type]
 
     @property
     def band_names(self) -> set[str]:

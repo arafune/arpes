@@ -5,7 +5,7 @@ from __future__ import annotations
 import warnings
 from collections import Counter
 from logging import DEBUG, INFO
-from typing import TYPE_CHECKING, LiteralString, get_args
+from typing import TYPE_CHECKING, LiteralString
 
 import numpy as np
 import xarray as xr
@@ -24,6 +24,21 @@ if TYPE_CHECKING:
 LOGLEVELS = (DEBUG, INFO)
 LOGLEVEL = LOGLEVELS[1]
 logger = setup_logger(__name__, LOGLEVEL)
+
+# Valid CoordsOffset values - directly defined since get_args doesn't work with
+# `from __future__ import annotations` and PEP 695 type aliases
+VALID_COORDS_OFFSET = (
+    "alpha_offset",
+    "beta_offset",
+    "chi_offset",
+    "phi_offset",
+    "psi_offset",
+    "theta_offset",
+    "delay_offset",
+    "eV_offset",
+    "beta",
+    "theta",
+)
 
 
 __all__ = (
@@ -191,9 +206,8 @@ def corrected_coords(
 
     corrected_data = data.copy(deep=True)
 
-    valid_offsets = get_args(CoordsOffset)
     for correction_type in correction_types:
-        assert correction_type in valid_offsets
+        assert correction_type in VALID_COORDS_OFFSET
 
         if "_offset" in correction_type:
             coord_name: LiteralString = correction_type.split("_offset")[0]
