@@ -43,6 +43,9 @@ def plot_fit(model_result: lf.model.ModelResult, ax: Axes | None = None) -> Axes
     if x_val is None:
         msg = "Could not find independent variable in userkws"
         raise ValueError(msg)
+    # Convert to array-like for plotting
+    if not isinstance(x_val, (list, tuple, np.ndarray)):
+        x_val = [x_val]
     x = np.asarray(x_val)
     ax2 = ax.twinx()
     assert isinstance(ax2, Axes)
@@ -90,4 +93,6 @@ def plot_fits(
     axs = axs or simple_ax_grid(n_results, sharex="col", sharey="row")[1]
 
     for axi, model_result in zip(axs, model_results, strict=False):
-        plot_fit(model_result, ax=axi)
+        # Ensure model_result is a ModelResult object
+        if isinstance(model_result, lf.model.ModelResult):
+            plot_fit(model_result, ax=axi)
