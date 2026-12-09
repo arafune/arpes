@@ -84,15 +84,15 @@ def iter_leaves(
 
 
 def lift_dataarray_to_generic[**P](
-    func: Callable[Concatenate[xr.DataArray, P], DataType],
-) -> Callable[Concatenate[DataType, P], DataType]:
+    func: Callable[Concatenate[xr.DataArray, P], xr.DataArray | xr.Dataset],
+) -> Callable[Concatenate[xr.DataArray | xr.Dataset, P], xr.DataArray | xr.Dataset]:
     """A functorial decorator that lifts functions to operate over xarray types.
 
     one that will operate either over xr.DataArrays or xr.Datasets.
     """
 
     @functools.wraps(func)
-    def func_wrapper(data: DataType, *args: P.args, **kwargs: P.kwargs) -> DataType:
+    def func_wrapper(data: xr.DataArray | xr.Dataset, *args: P.args, **kwargs: P.kwargs) -> xr.DataArray | xr.Dataset:
         if isinstance(data, xr.DataArray):
             return func(data, *args, **kwargs)
         assert isinstance(data, xr.Dataset)
