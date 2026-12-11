@@ -1,0 +1,11 @@
+% normalem.sty - Restore normal emphasis for ulem
+% This is a wrapper to handle ulem's normalem option
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{normalem}[2024/01/01 Wrapper for ulem normalem mode]
+
+% If ulem is already loaded with [normalem], this does nothing
+% If ulem is loaded without [normalem], we need to restore \em and \emph
+\let\emph\textit
+\let\em\itshape
+
+\endinput
