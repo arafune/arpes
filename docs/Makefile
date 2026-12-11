@@ -19,6 +19,12 @@ help:
 %: Makefile
 	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
+# Custom latexpdf target to handle normalem.sty
+.PHONY: latexpdf
+latexpdf: 
+	@mkdir -p $(BUILDDIR)/latex
+	@cp $(SOURCEDIR)/_latex/normalem.sty $(BUILDDIR)/latex/normalem.sty 2>/dev/null || true
+	@$(SPHINXBUILD) -M latexpdf "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
 .PHONY: clean
 clean:
